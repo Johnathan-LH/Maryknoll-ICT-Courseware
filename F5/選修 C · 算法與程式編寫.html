@@ -10206,6 +10206,1840 @@ document.addEventListener('DOMContentLoaded', () => {
 </html>
 
 </script>
+<script type="text/x-chapter" id="src-ch7">
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修 C 第 7 章 · 排序算法與數據合併技巧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#f6f1fb; --floor-dot:#e7dcf3; --paper:#fffdf8; --paper2:#f3ecf8;
+  --ink:#22183a; --ink2:#594c73; --steel:#3b2a6b; --steel2:#5b47a0;
+  --yellow:#ffd36e; --yellow-soft:#fff0c9; --orange:#d9482b; --ok:#1d6b3c; --bad:#b4231b;
+  --card:#efe6fa; --card-dark:#3b2a6b; --code:#1d1630; --codefg:#efeaf8; --codedim:#9b90b4;
+  --coral:#e4572e; --plum:#3b2a6b; --wood:#c99257;
+  --mono:"IBM Plex Mono",Consolas,Menlo,"Courier New",monospace;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+  --stencil:"Fredoka","Arial Rounded MT Bold",sans-serif;
+  --fs-scale:1;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:calc(clamp(16px, .6vw + 10.5px, 23px) * var(--fs-scale)); scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; color:var(--ink); font-family:var(--sans); line-height:1.6; overflow-x:hidden;
+  background-color:var(--floor);
+  background-image:repeating-linear-gradient(180deg, transparent 0 22px, var(--floor-dot) 22px 23px, transparent 23px 30px, var(--floor-dot) 30px 31px, transparent 31px 38px, var(--floor-dot) 38px 39px, transparent 39px 46px, var(--floor-dot) 46px 47px, transparent 47px 54px, var(--floor-dot) 54px 55px, transparent 55px 120px);}
+code,pre,.mono,kbd,samp,textarea.mono,input.mono{font-family:var(--mono); font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0}
+h1,h2,h3,h4{line-height:1.25; margin:.2em 0 .5em}
+a{color:inherit}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px dashed var(--orange); outline-offset:3px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.hazard{background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+
+/* ===== 系列橫額 ===== */
+.series{background:var(--ink); color:#f3f1ea; font-size:.82rem; display:flex; align-items:center; gap:1rem; padding:.35rem 1rem; flex-wrap:wrap}
+.series a{color:var(--yellow); text-decoration:none; font-weight:700}
+.series a:hover,.series a:focus-visible{text-decoration:underline}
+.series .tools{margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap}
+.tog{background:transparent; color:#f3f1ea; border:2px solid #77746a; padding:.1rem .6rem; cursor:pointer; font-size:.8rem; min-height:36px}
+.tog[aria-pressed="true"]{border-color:var(--yellow); color:var(--yellow)}
+
+/* ===== 封面 ===== */
+.hero{max-width:1100px; margin:0 auto; padding:1.6rem 1rem .8rem; text-align:center}
+.hero .kicker{font-family:var(--stencil); letter-spacing:.14em; color:var(--ink2); font-size:1rem}
+.hero h1{font-size:clamp(2rem,3.6vw,3.2rem); font-weight:900; margin:.1em 0 .2em; letter-spacing:.06em}
+.hero h1 .plate{display:inline-block; background:var(--yellow); border:3px solid var(--ink); padding:0 .3em; margin-right:.25em}
+.hero p{margin:.2rem auto; max-width:44em; color:var(--ink2)}
+
+/* ===== 分區按鈕 ===== */
+.zones{display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; padding:.8rem 1rem; position:sticky; top:0; z-index:40; background:var(--floor); border-bottom:3px solid var(--ink)}
+.zone{position:relative; background:var(--paper); border:3px solid var(--ink); padding:.35rem 1rem; cursor:pointer; text-align:left; min-height:52px}
+.zone b{display:block; font-size:1.02rem}
+.zone small{font-family:var(--stencil); letter-spacing:.12em; color:var(--ink2)}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:4px 4px 0 var(--ink)}
+.zone[aria-current="true"] b::before{content:"▶ "}
+.zone .badge{position:absolute; top:-.75rem; right:-.5rem; background:var(--ink); color:var(--yellow); font-size:.72rem; padding:0 .4rem; font-weight:700; font-family:var(--mono)}
+
+main{max-width:1180px; margin:0 auto; padding:0 1rem 3rem}
+.sec{display:none; scroll-margin-top:6rem}
+.sec.on{display:block}
+.sec-banner{text-align:center; margin:1.4rem 0 .6rem}
+.sec-banner h2{display:inline-block; font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:900; margin:0; border-bottom:6px solid var(--yellow); padding:0 .2em}
+.sec-banner p{margin:.4rem 0 0; color:var(--ink2)}
+.chips{display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 1.2rem}
+.chips button{background:transparent; border:2px dashed var(--ink2); padding:.25rem .8rem; cursor:pointer; min-height:42px}
+.chips button:hover{border-style:solid; background:var(--paper)}
+
+/* ===== 每個重點一張卡 ===== */
+.card{background:var(--paper); border:3px solid var(--ink); margin:2rem 0 1.6rem; position:relative; padding:1.5rem 1.2rem 1.1rem; scroll-margin-top:6.5rem; min-width:0}
+.card-tag{position:absolute; top:-1rem; left:1rem; background:var(--yellow); border:3px solid var(--ink); padding:0 .7rem; font-weight:900; font-size:1.02rem}
+.book{border-left:8px solid var(--ink); background:var(--paper2); padding:.45rem .9rem; margin:0 0 1rem}
+.book::before{content:"課本"; display:inline-block; font-size:.75rem; font-weight:900; background:var(--ink); color:#fff; padding:0 .35rem; margin-bottom:.2rem}
+.book ul{margin:.1rem 0 0; padding-left:1.2em}
+.book li{margin:.15rem 0}
+.book table{border-collapse:collapse; margin:.5rem 0 .2rem; font-size:.95rem}
+.book th,.book td{border:2px solid var(--ink); padding:.2rem .6rem; text-align:left; vertical-align:top}
+.book th{background:var(--ink); color:#fff}
+.try{font-weight:900; margin:.2rem 0 .5rem}
+.try::before{content:"試一試 ▸ "; color:var(--ink2)}
+.takeaway{border:2px solid var(--ink); background:#fffdf5; padding:.45rem .8rem; margin-top:1rem; font-weight:700}
+.takeaway::before{content:"重點："; background:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.hint{font-size:.9rem; color:var(--ink2)}
+.ctl{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.callout{border:2px solid var(--ink); background:var(--yellow-soft); padding:.5rem .8rem; margin:.6rem 0}
+
+/* 按鈕 */
+.btn{background:var(--yellow); color:var(--ink); border:3px solid var(--ink); padding:.3rem .8rem; min-height:44px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:.35em; touch-action:manipulation}
+.btn:active{transform:translate(1px,1px)}
+.btn.alt{background:var(--paper)}
+.btn.dark{background:var(--steel); color:#fff}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.chk{display:inline-flex; align-items:center; gap:.4em; border:2px solid var(--ink); padding:.2rem .6rem; background:var(--paper); cursor:pointer; min-height:44px}
+.chk input{width:1.2em; height:1.2em; accent-color:var(--ink)}
+.chk.bug{border-style:dashed; background:#f5d2c3}
+.field{display:inline-flex; align-items:center; gap:.4em; flex-wrap:wrap}
+.field input,.field select{border:2px solid var(--ink); background:#fff; padding:.25rem .45rem; min-height:40px; max-width:100%}
+
+/* ===== 程式碼 ===== */
+.codebox{background:var(--code); color:var(--codefg); border:3px solid var(--ink); overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; font-size:.92rem}
+.codetab{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none}
+.codetab td{padding:.08rem .5rem; vertical-align:top; white-space:pre; border-bottom:1px solid #2a2d30}
+.codetab .gut{width:1.6em; text-align:center; color:var(--yellow); font-family:var(--sans); font-weight:900}
+.codetab .ln{width:2.2em; text-align:right; color:var(--codedim); user-select:none}
+.codetab .pc{border-left:2px dashed #555; color:#d9d6c8}
+.codetab tr.cur td{background:var(--yellow); color:var(--ink)}
+.codetab tr.cur td *{color:var(--ink)!important}
+.codetab tr.cur .ln{color:var(--ink); font-weight:700}
+.codetab tr.err td{background:#f3c7b4; color:var(--ink); text-decoration:underline wavy var(--bad)}
+.codetab tr.err td *{color:var(--ink)!important}
+.codetab tr.err .gut{text-decoration:none}
+.codetab th{font-family:var(--sans); font-size:.8rem; text-align:left; color:var(--yellow); padding:.2rem .5rem; border-bottom:2px solid #555; font-weight:700}
+.k{color:#ffcc66; font-weight:600}.b{color:#8fd3ff}.s{color:#b6e39a}.c{color:#a5a39a; font-style:italic}.n{color:#ffa98a}.cn{color:#ffd8f0; text-decoration:underline dotted}
+.pk{color:#ffcc66; font-weight:600}.arr{color:#fff; font-weight:700; font-family:var(--sans); font-size:1.1em}
+.pre{margin:0; padding:.6rem .8rem; white-space:pre; overflow-x:auto}
+
+/* ===== 逐步執行器 ===== */
+.stepper{min-width:0}
+.st-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:1rem; align-items:start}
+.st-codehead{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.3rem; flex-wrap:wrap}
+.st-codehead b{font-size:.95rem}
+.viewsw{display:none}
+.stepper.novars .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.novars .console{min-height:2.4rem}
+.st-side{display:flex; flex-direction:column; gap:.8rem; min-width:0}
+.vars{display:flex; flex-wrap:wrap; gap:.55rem; min-height:4.2rem; align-content:flex-start}
+.vars .empty{color:var(--ink2); font-size:.9rem}
+.crate{border:3px solid var(--card-dark); background:var(--card); min-width:5.5rem; max-width:100%; position:relative; padding:0 .55rem .35rem; box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.crate .lbl{margin:-2px -.55rem .2rem; background:#fffdf5; border:2px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; font-size:.78rem; padding:0 .35rem; white-space:nowrap; font-weight:600; overflow-wrap:normal}
+.crate .val{font-family:var(--mono); font-variant-ligatures:none; font-size:1.05rem; font-weight:600; word-break:break-all; color:var(--ink)}
+.crate.chg{outline:3px solid var(--ink); outline-offset:2px}
+.crate.chg::after{content:"★ 剛更新"; position:absolute; right:-.3rem; bottom:-1.05rem; font-size:.7rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; font-weight:700}
+.crate.anim{animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-10px)} to{transform:none}}
+.console{background:#0f1011; color:#e8e6df; border:3px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; padding:.4rem .6rem; min-height:3.2rem; font-size:.95rem; white-space:pre-wrap; word-break:break-all}
+.console .pr{color:var(--yellow)}
+.console .er{color:#ffb4a0; font-weight:600}
+.console .new{text-decoration:underline; text-decoration-color:var(--yellow); text-underline-offset:3px}
+.boxtitle{font-weight:900; font-size:.92rem; display:flex; align-items:center; gap:.4rem; margin-bottom:.25rem}
+.note{border:3px solid var(--ink); background:#fffdf5; padding:.5rem .8rem; margin:.8rem 0 .6rem; min-height:2.8rem; display:flex; gap:.6rem}
+.note::before{content:"解說"; font-weight:900; background:var(--ink); color:var(--yellow); padding:0 .4rem; height:fit-content; white-space:nowrap}
+.note.err{background:#f6d7ca; border-style:dashed}
+.note.err::before{content:"✘ 錯誤"}
+.ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.ctrl .cnt{font-family:var(--mono); font-variant-ligatures:none; font-weight:600; padding:0 .4rem; border:2px solid var(--ink); background:#fff; min-height:44px; display:flex; align-items:center}
+.ctrl label{display:inline-flex; align-items:center; gap:.3rem; font-size:.9rem}
+.ctrl input[type=range]{width:7rem; accent-color:var(--ink)}
+.trace-wrap{overflow-x:auto; margin-top:.5rem; border:2px solid var(--ink); background:#fff; max-height:20rem; overflow-y:auto}
+details.trace-box{margin-top:.8rem}
+details.trace-box > summary{cursor:pointer; font-weight:900; padding:.3rem 0; list-style:none}
+details.trace-box > summary::before{content:"▶ "} details.trace-box[open] > summary::before{content:"▼ "}
+.trace{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none; font-size:.9rem}
+.trace th{position:sticky; top:0; background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.3rem .5rem; text-align:center; font-size:.82rem; white-space:nowrap}
+.trace td{border:1px solid #9a968a; padding:.2rem .5rem; text-align:center; white-space:nowrap}
+.trace tr.cur td{background:var(--yellow-soft); font-weight:700; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink)}
+.trace tr.cur td:first-child::before{content:"▶ "}
+.trace tr.fut{display:none}
+.trace td.er{color:var(--bad); font-weight:700}
+.predict{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem .8rem; margin-bottom:.8rem}
+.predict .q{font-weight:900; margin-bottom:.4rem}
+.predict .q::before{content:"① 先預測 "; background:var(--ink); color:var(--yellow); padding:0 .35rem; margin-right:.3rem}
+.predict .opts{display:flex; flex-wrap:wrap; gap:.5rem}
+.opt{border:2px solid var(--ink); background:#fff; padding:.3rem .7rem; cursor:pointer; min-height:44px; text-align:left; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap}
+.opt[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.opt[aria-pressed="true"]::before{content:"☛ "}
+.verdict{margin-top:.5rem; font-weight:700}
+.verdict.ok::before{content:"✔ "; } .verdict.no::before{content:"✘ "}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.stamp{display:inline-block; border:3px solid currentColor; padding:.05rem .5rem; font-weight:900; transform:rotate(-2deg); letter-spacing:.05em}
+.stamp.ok{color:var(--ok)} .stamp.no{color:var(--bad); border-style:dashed}
+
+/* ===== 重構工作台 ===== */
+.refopts{display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 .7rem}
+.shipcheck{display:grid; grid-template-columns:repeat(3,minmax(0,auto)); gap:.6rem; align-items:center; border:3px solid var(--ink); background:#fff; padding:.5rem .8rem; margin:.6rem 0}
+.shipcheck .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.25rem; font-weight:700; border:2px solid var(--ink); padding:.1rem .6rem; background:var(--paper)}
+.meter{display:flex; gap:3px; align-items:center}
+.meter i{width:1.1rem; height:1.1rem; border:2px solid var(--ink); display:inline-block}
+.meter i.on{background:var(--ink)}
+
+/* ===== 整理前後 ===== */
+.ba{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ba h4{margin:0 0 .3rem; font-size:1rem}
+.steps-list{list-style:none; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.4rem}
+.steps-list li{border:2px solid var(--ink2); padding:.1rem .6rem; font-size:.92rem; background:#fff}
+.steps-list li.done{border-color:var(--ink); background:var(--ink); color:var(--yellow)}
+.steps-list li.done::before{content:"✔ "}
+.steps-list li.now{outline:3px solid var(--yellow); outline-offset:1px}
+.result{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; border:2px solid var(--ink); background:#fff; padding:.5rem .8rem; margin-top:.8rem}
+.result .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.2rem; font-weight:700; border:2px solid var(--ink); padding:0 .6rem; background:var(--paper)}
+.chg-line{background:rgba(242,194,20,.28); box-shadow:-6px 0 0 var(--yellow)}
+.cmt{border:2px solid var(--ink); background:#fff; padding:.6rem .8rem; margin:.6rem 0}
+.cmt .copts{display:grid; gap:.4rem; margin-top:.4rem}
+.cmt .why{margin-top:.4rem; font-weight:700}
+.cmt .why.ok{color:var(--ok)} .cmt .why.no{color:var(--bad)}
+.cmt .why.ok::before{content:"✔ "} .cmt .why.no::before{content:"✘ "}
+/* ===== 標籤機 ===== */
+.labeler{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ship-label{background:#fffdf5; border:3px solid var(--ink); padding:.6rem .8rem; clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.ship-label .bar{height:26px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px); margin:.3rem 0}
+.ship-label input{width:100%; font-size:1.3rem; padding:.3rem .5rem; border:3px solid var(--ink)}
+.checks{list-style:none; padding:0; margin:.5rem 0}
+.checks li{padding:.25rem .3rem .25rem 2.1rem; position:relative; border-bottom:1px dashed #a8a395}
+.checks li::before{position:absolute; left:.2rem; top:.2rem; font-weight:900; width:1.5rem; text-align:center; border:2px solid var(--ink); line-height:1.25}
+.checks li.ok::before{content:"✔"; background:var(--ink); color:#fff}
+.checks li.no::before{content:"✘"; background:#fff; color:var(--bad); border-style:dashed}
+.checks li.na::before{content:"–"}
+.pyreact{border:2px solid var(--ink); background:var(--code); color:var(--codefg); padding:.4rem .6rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap; word-break:break-all}
+
+/* ===== 風格巡倉 / 找錯 ===== */
+.linepick{list-style:none; margin:0; padding:0; background:var(--code); border:3px solid var(--ink)}
+.linepick li{display:flex; align-items:stretch; border-bottom:1px solid #2e3134}
+.linepick button{flex:1; text-align:left; background:transparent; color:var(--codefg); border:0; padding:.25rem .5rem; cursor:pointer; white-space:pre; overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; min-height:40px; display:flex; gap:.6rem; align-items:center}
+.linepick .ln{color:var(--codedim); width:1.8em; text-align:right; flex:0 0 auto}
+.linepick .flag{flex:0 0 auto; width:4.6rem; font-family:var(--sans); font-size:.78rem; font-weight:900; text-align:center}
+.linepick li.sel button{background:#3a3016; box-shadow:inset 6px 0 0 var(--yellow)}
+.linepick li.sel .flag::before{content:"⚑ 已標記"; color:var(--yellow)}
+.linepick li.r-ok .flag::before{content:"✔ 正確"!important; color:#9fe0a8}
+.linepick li.r-no .flag::before{content:"✘ 判斷錯"!important; color:#ffb4a0}
+.linepick li.r-ok button,.linepick li.r-no button{box-shadow:none}
+.explist{list-style:none; padding:0; margin:.6rem 0 0}
+.explist li{border:2px solid var(--ink); background:#fff; padding:.35rem .6rem; margin:.35rem 0}
+.explist li b.badtag{background:var(--ink); color:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.explist li b.goodtag{border:2px solid var(--ink); padding:0 .3rem; margin-right:.3rem}
+
+/* ===== 貨格 ===== */
+.yard{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem; display:flex; flex-wrap:wrap; gap:.6rem; min-height:4.5rem}
+.parcel{border:3px solid var(--card-dark); background:var(--card); padding:.35rem .6rem .4rem; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; max-width:20rem; position:relative; box-shadow:2px 2px 0 rgba(0,0,0,.3); font-weight:700; font-size:.95rem}
+.parcel small{display:block; font-weight:400; font-family:var(--mono); font-variant-ligatures:none; font-size:.8rem}
+.parcel.sel{outline:4px solid var(--ink); outline-offset:2px}
+.parcel.sel::after{content:"已選取"; position:absolute; top:-.9rem; right:.3rem; background:var(--ink); color:var(--yellow); font-size:.7rem; padding:0 .3rem}
+.parcel.done{cursor:default; background:#d9c49d; border-style:solid}
+.parcel.done::before{content:"✔ "; font-weight:900}
+.parcel.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ghost{position:fixed; pointer-events:none; z-index:999; opacity:.92; transform:rotate(-3deg)}
+.racks{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,1.3fr); gap:.8rem; margin-top:.8rem}
+.rack{border:4px solid var(--steel); border-top-width:10px; background:linear-gradient(#bdb8aa,#bdb8aa) bottom/100% 6px no-repeat, var(--paper2); padding:.4rem .4rem .8rem}
+.rack h4{margin:0 0 .4rem; font-size:.95rem; background:var(--steel); color:#fff; padding:.1rem .4rem; display:inline-block}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr)); gap:.45rem}
+.slot{border:3px dashed var(--ink2); min-height:5.2rem; background:#ece8dc; padding:.3rem; display:flex; flex-direction:column; gap:.3rem; cursor:pointer; position:relative}
+.slot .sname{font-weight:900; font-size:.95rem}
+.slot .sname i{font-style:normal; font-family:var(--mono); font-variant-ligatures:none; font-size:.75rem; font-weight:400; display:block}
+.slot.hov{border-style:solid; background:var(--yellow-soft)}
+.slot.ready{border-color:var(--ink)}
+.slot .parcel{font-size:.78rem; padding:.2rem .4rem; max-width:none}
+
+/* ===== 堆疊 / 隊列 ===== */
+.sq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.stackviz{display:flex; flex-direction:column-reverse; align-items:center; gap:4px; min-height:13rem; border:3px solid var(--ink); border-top:0; background:var(--paper2); padding:.4rem; justify-content:flex-start}
+.pallet{width:70%; text-align:center; background:var(--card); border:3px solid var(--card-dark); font-weight:900; padding:.15rem; position:relative}
+.pallet.top::after{content:"◀ 頂 (top)"; position:absolute; left:100%; margin-left:.4rem; white-space:nowrap; font-size:.8rem; background:var(--ink); color:var(--yellow); padding:0 .3rem}
+.queueviz{display:flex; gap:6px; align-items:center; min-height:5.5rem; border:3px solid var(--ink); background:var(--paper2); padding:.4rem; overflow-x:auto}
+.truck{flex:0 0 auto; border:3px solid var(--ink); background:#fff; padding:.2rem .5rem; font-weight:700; position:relative; margin-top:1.2rem}
+.truck .pos{position:absolute; top:-1.3rem; left:0; font-size:.72rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; white-space:nowrap}
+.oplog{max-height:9rem; overflow-y:auto; margin-top:.5rem}
+
+/* ===== 作用範圍倉 ===== */
+.scope{border:3px solid var(--ink); background:#fff; padding:.6rem; margin-top:.8rem}
+.board{border:4px double var(--ink); background:#f6eecf; padding:.4rem .6rem .6rem}
+.board h4,.bayx h4,.mainx h4{margin:0 0 .4rem; font-size:.98rem; display:flex; gap:.4rem; flex-wrap:wrap; align-items:center}
+.pin{font-size:.75rem; border:2px solid var(--ink); padding:0 .3rem; font-weight:700; background:#fff}
+.scope-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:.7rem; margin-top:.7rem}
+.mainx{border:3px solid var(--ink); padding:.5rem; background:var(--paper2); position:relative}
+.bayx{border:4px solid var(--ink); background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.04) 30px 31px), var(--paper2); padding:.5rem; position:relative; min-height:9rem}
+.bayx.closed{background:repeating-linear-gradient(90deg,#9ea3a8 0 6px,#b8bcc0 6px 12px)}
+.bayx.closed .shelf{visibility:hidden}
+.door{font-weight:900; font-size:.8rem; padding:0 .4rem; border:2px solid var(--ink); background:#fff}
+.here{background:var(--ink); color:var(--yellow); font-size:.78rem; padding:0 .4rem; font-weight:900}
+.shelf{display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; padding:.3rem 0 .5rem; border-bottom:6px solid var(--steel2); margin-bottom:.4rem; min-height:3.6rem}
+.shelf > .sl{flex:0 0 100%; font-size:.78rem; font-weight:700}
+.crate.g{border-style:double; border-width:5px}
+.crate.p{border-style:dashed}
+.crate.in{animation:boxin .7s ease-out}
+@keyframes boxin{from{transform:translateX(-160%) rotate(-6deg); opacity:.2} to{transform:none; opacity:1}}
+.waybill{border:2px dashed var(--ink); background:#fffdf5; padding:.2rem .5rem; font-family:var(--mono); font-variant-ligatures:none; font-size:.85rem; display:inline-block; margin:.2rem 0}
+.lookup{margin-top:.6rem; border:3px dashed var(--bad); background:#f8e0d6; padding:.4rem .6rem; font-weight:700}
+.legend{display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85rem; margin-top:.5rem}
+.legend span{display:inline-flex; align-items:center; gap:.3rem}
+.legend i{display:inline-block; width:1.6rem; height:1rem; background:var(--card)}
+
+/* ===== 練習 ===== */
+.drill{border:4px solid var(--ink); background:var(--paper); margin:1.6rem 0}
+.drill > .dh{display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; padding:.5rem .9rem; background:var(--steel); color:#fff}
+.drill > .dh h3{margin:0; font-size:1.2rem}
+.score{margin-left:auto; display:flex; gap:.6rem; flex-wrap:wrap; font-weight:700}
+.score span{background:var(--ink); padding:.05rem .5rem; border:2px solid var(--yellow)}
+.qs{padding:.8rem; display:grid; gap:1rem}
+.q{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; min-width:0}
+.q .qh{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-bottom:.4rem}
+.q .qn{font-family:var(--stencil); font-weight:900; font-size:1.3rem; background:var(--yellow); border:2px solid var(--ink); padding:0 .4rem; line-height:1.3}
+.q .qt{font-size:.8rem; font-weight:700; border:2px solid var(--ink); padding:0 .4rem}
+.q .qstat{margin-left:auto; font-size:.85rem; font-weight:700}
+.q .stem{margin:.2rem 0 .5rem; font-weight:700}
+.q .opts{display:grid; gap:.4rem}
+.q .opt{font-family:var(--sans); width:100%}
+.q .opt.mono{font-family:var(--mono)}
+.q .opt.right{border-width:4px; background:#e1f0e3}
+.q .opt.right::after{content:"  ✔ 正確答案"; font-weight:900; color:var(--ok); font-family:var(--sans)}
+.q .opt.wrong{border-style:dashed; background:#f8e0d6}
+.q .opt.wrong::after{content:"  ✘ 你的選擇"; font-weight:900; color:var(--bad); font-family:var(--sans)}
+.q .acts{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem}
+.fb{margin-top:.6rem; border-left:8px solid var(--ink); padding:.4rem .7rem; background:var(--paper2)}
+.fb.ok{border-left-style:solid} .fb.no{border-left-style:dashed; background:#f8e6de}
+.fb .vd{font-weight:900}
+.fb.ok .vd{color:var(--ok)} .fb.no .vd{color:var(--bad)}
+.fb.ok .vd::before{content:"✔ "} .fb.no .vd::before{content:"✘ "}
+.tt{border-collapse:collapse; font-family:var(--mono); font-variant-ligatures:none; margin:.4rem 0; max-width:100%}
+.tt-wrap{overflow-x:auto}
+.tt th{background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.25rem .5rem; font-size:.85rem; white-space:nowrap}
+.tt td{border:2px solid var(--ink); padding:.15rem .3rem; text-align:center}
+.tt td.given{background:var(--paper2)}
+.tt input{width:6.2rem; font-family:var(--mono); font-variant-ligatures:none; text-align:center; border:2px solid var(--ink2); padding:.2rem; min-height:38px; font-size:.95rem}
+.tt input.wide{width:9rem}
+.tt td.cok{background:#e1f0e3} .tt td.cok::after{content:" ✔"; color:var(--ok); font-weight:900}
+.tt td.cno{background:#f8e0d6} .tt td.cno::after{content:" ✘"; color:var(--bad); font-weight:900}
+.fillcode{background:var(--code); color:var(--codefg); border:3px solid var(--ink); padding:.5rem .7rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre; overflow-x:auto; line-height:2}
+.fillcode input{font-family:var(--mono); font-variant-ligatures:none; background:#fff; color:var(--ink); border:3px solid var(--yellow); width:7.5rem; padding:0 .3rem; font-size:.95rem; min-height:34px}
+.fillcode input.cok{border-color:#7fd08a; border-style:solid; background:#e1f0e3}
+.fillcode input.cno{border-color:#ff9b80; border-style:dashed; background:#f8e0d6}
+.parsons{list-style:none; margin:0; padding:0; border:3px solid var(--ink); background:var(--code)}
+.parsons li{display:flex; align-items:center; gap:.3rem; border-bottom:1px solid #2e3134; color:var(--codefg); background:var(--code); touch-action:none}
+.parsons li.dragging{opacity:.35}
+.parsons li.dropmark{box-shadow:inset 0 4px 0 var(--yellow)}
+.parsons .grip{cursor:grab; padding:.3rem .5rem; color:var(--yellow); font-weight:900; user-select:none; -webkit-user-select:none; min-height:44px; display:flex; align-items:center}
+.parsons code{flex:1; white-space:pre; overflow-x:auto; padding:.2rem 0}
+.parsons .mv{display:flex; gap:2px}
+.parsons .mv button{background:#33373b; color:#fff; border:2px solid #5a6066; width:40px; height:40px; cursor:pointer; font-size:.9rem}
+.parsons li.pok{box-shadow:inset 6px 0 0 #7fd08a} .parsons li.pok code::after{content:"   ✔"; color:#9fe0a8; font-family:var(--sans)}
+.parsons li.pno{box-shadow:inset 6px 0 0 #ff9b80} .parsons li.pno code::after{content:"   ✘ 位置不對"; color:#ffb4a0; font-family:var(--sans)}
+.typed{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center}
+.typed input{font-family:var(--mono); font-variant-ligatures:none; border:3px solid var(--ink); padding:.3rem .5rem; min-height:44px; width:14rem; max-width:100%}
+
+.report{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.manifest{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; position:relative}
+.manifest .big{font-family:var(--stencil); font-weight:900; font-size:2.6rem; line-height:1}
+.bar2{height:14px; border:2px solid var(--ink); background:#fff; margin:.4rem 0}
+.bar2 i{display:block; height:100%; background:repeating-linear-gradient(-45deg,var(--ink) 0 5px,var(--steel2) 5px 10px)}
+.map{width:100%; border-collapse:collapse; font-size:.92rem}
+.map th,.map td{border:2px solid var(--ink); padding:.3rem .5rem; vertical-align:top; text-align:left}
+.map th{background:var(--ink); color:#fff}
+.map-wrap{overflow-x:auto}
+details.teacher > summary{cursor:pointer; font-weight:900; padding:.5rem .8rem; background:var(--ink); color:var(--yellow); list-style:none}
+details.teacher > summary::before{content:"▶ "} details.teacher[open] > summary::before{content:"▼ "}
+footer{max-width:1180px; margin:0 auto; padding:1rem; font-size:.85rem; color:var(--ink2)}
+
+/* ===== 響應式 ===== */
+@media (max-width: 1100px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:1 / -1; grid-row:1}
+}
+@media (max-width: 820px){
+  .report,.ba{grid-template-columns:minmax(0,1fr)}
+  .grid2,.labeler,.sq,.scope-row{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:auto; grid-row:auto}
+  .viewsw{display:inline-flex}
+  .codetab.only-py .pc,.codetab.only-py th.pch{display:none}
+  .codetab.only-pc .py,.codetab.only-pc th.pyh{display:none}
+  
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+body.big{--fs-scale:1.15}
+
+/* ===== 第 7 章：木琴音樂工作坊 ===== */
+.hero .kicker{font-family:var(--stencil); letter-spacing:.15em; color:var(--coral)}
+.hero h1 .plate{background:var(--plum); color:#fff; border:none; border-radius:18px; padding:.08em .6em; box-shadow:0 6px 0 var(--coral)}
+.zones{background:var(--paper)}
+.zone{border-radius:12px; border-color:var(--plum)}
+.zone small{font-family:var(--stencil); letter-spacing:.06em; color:var(--coral)}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:0 4px 0 var(--plum)}
+.zone b{font-size:.98rem}
+.sec-banner h2{border-bottom:none; text-decoration:underline wavy var(--coral); text-underline-offset:10px}
+.card{border-radius:16px; border-color:var(--plum)}
+.card-tag{background:var(--plum); color:#fff; border-color:var(--plum); border-radius:999px; font-family:var(--sans)}
+.book{border-left-color:var(--coral)} .book::before{background:var(--coral)}
+.takeaway::before{content:"♪ 重點："; background:var(--yellow)}
+.try::before{content:"敲一敲 ▸ "}
+.btn{border-radius:10px} .btn.dark{background:var(--plum)}
+.codetab tr.cur td{background:var(--yellow)}
+.drill{border-radius:16px; overflow:hidden} .drill > .dh{background:var(--plum)}
+.q .stem{white-space:pre-line}
+.stepper.wide .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.wide .st-side{flex-direction:row; flex-wrap:wrap}
+.stepper.wide .st-side > div{flex:1 1 18rem; min-width:0}
+/* 音條 */
+.xylo{background:linear-gradient(#5a3c25,#3f2a1a); border-radius:14px; padding:2.2rem .8rem .6rem; overflow-x:auto; position:relative; border:3px solid var(--ink)}
+.bars{display:flex; align-items:flex-end; gap:6px; min-width:max-content; margin:0 auto; width:max-content; height:12.5rem; position:relative}
+.bar{width:3rem; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%}
+.bar .b{width:100%; border-radius:6px; background:linear-gradient(90deg,#d9a564,#f0c98f 45%,#c58b4c); border:2px solid #2b1a0d; display:flex; align-items:flex-start; justify-content:center; padding-top:.2rem; font-family:var(--mono); font-weight:800; color:#2b1a0d; position:relative; min-height:2.5rem}
+.bar .b::before,.bar .b::after{content:""; position:absolute; left:50%; width:.45rem; height:.45rem; border-radius:50%; background:#2b1a0d; transform:translateX(-50%)}
+.bar .b::before{top:auto; bottom:.35rem} .bar .b::after{display:none}
+.bar .ix{font-family:var(--mono); font-size:.78rem; color:#f3e3cc; margin-top:.2rem}
+.bar.sorted .b{background:linear-gradient(90deg,#7a5ac8,#a68be6 45%,#6a4bb6); color:#fff; border-color:#1c1238}
+.bar.sorted .b::before{background:#fff}
+.bar.cmp .b{outline:4px solid var(--yellow); outline-offset:2px}
+.bar.swap .b{outline:4px dashed var(--coral); outline-offset:2px}
+.bar.key .b{transform:translateY(-1.6rem); outline:4px solid #fff; outline-offset:2px}
+.bar.min .b{box-shadow:0 0 0 4px #fff, 0 0 0 7px var(--ink)}
+.bar .mark{position:absolute; top:-2.1rem; font-family:var(--sans); font-size:.75rem; font-weight:900; background:#fff; color:var(--ink); border:2px solid var(--ink); border-radius:6px; padding:0 .3rem; white-space:nowrap; z-index:2}
+.bar .mark.c{background:var(--yellow)} .bar .mark.s{background:var(--coral); color:#fff} .bar .mark.k{background:#fff}
+.divider{width:0; border-left:4px dashed #fff; align-self:stretch; position:relative; margin:0 2px}
+.divider span{position:absolute; top:-1.9rem; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:.75rem; font-weight:900; color:#fff; background:rgba(0,0,0,.35); padding:0 .3rem; border-radius:4px}
+.counters{display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 .3rem}
+.counters span{font-family:var(--mono); font-weight:800; background:var(--plum); color:#fff; border-radius:999px; padding:.1rem .7rem}
+.counters span.c{background:var(--yellow); color:var(--ink)} .counters span.s{background:var(--coral)}
+.passtab{border-collapse:collapse; font-family:var(--mono); font-variant-ligatures:none; font-size:.9rem; margin-top:.5rem; width:100%}
+.passtab th,.passtab td{border:2px solid var(--plum); padding:.15rem .5rem; text-align:center}
+.passtab th{background:var(--plum); color:#fff; font-family:var(--sans)}
+.presets{display:flex; flex-wrap:wrap; gap:.4rem}
+.race3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem}
+.race3 .xylo{padding-top:1.8rem}
+.race3 .bars{height:8.5rem} .race3 .xylo{padding-top:2.4rem}
+.race3 .bar{width:1.7rem} .race3 .bar .b{font-size:.7rem; min-height:2.1rem} .race3 .bar .b::before{bottom:.25rem; width:.35rem; height:.35rem}
+.race3 h4{margin:.2rem 0 .3rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.3rem}
+.chartbox{background:#fff; border:2px solid var(--plum); border-radius:12px; padding:.4rem}
+.chartbox svg{width:100%; height:auto; display:block}
+.ntable{border-collapse:collapse; width:100%; font-family:var(--mono); font-size:.9rem}
+.ntable th,.ntable td{border:2px solid var(--plum); padding:.2rem .4rem; text-align:center}
+.ntable th{background:var(--plum); color:#fff; font-family:var(--sans)}
+.mrow{display:flex; align-items:flex-end; gap:5px; flex-wrap:nowrap; min-width:max-content}
+.mlabel{color:#f3e3cc; font-weight:900; margin-right:.5rem; align-self:center; min-width:4.6rem}
+.tree{display:grid; gap:.5rem}
+.tree .lv{display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap}
+.tree .grp{display:flex; gap:3px; border:2px solid var(--plum); border-radius:8px; padding:.2rem .3rem; background:#fff}
+.tree .grp span{font-family:var(--mono); font-weight:800; min-width:1.8rem; text-align:center; background:var(--card); border-radius:4px}
+.tree .grp span.pv{background:var(--coral); color:#fff}
+.tree .lvl{font-size:.8rem; color:var(--ink2); text-align:center; font-weight:700}
+@media (max-width: 900px){ .race3{grid-template-columns:minmax(0,1fr)} }
+</style>
+</head>
+<body>
+<div class="series" role="banner">
+  <span>第 7 章 · 木琴音樂工作坊</span>
+  <span class="tools">
+    <button class="tog" id="sndBtn" aria-pressed="false">🔇 音效：關</button>
+    <button class="tog" id="bigBtn" aria-pressed="false">A+ 放大字體</button>
+  </span>
+</div>
+
+<header class="hero">
+  <div class="kicker">XYLOPHONE WORKSHOP</div>
+  <h1><span class="plate">木琴音樂工作坊</span></h1>
+  <p>每一條<b>音條的高低就是數值</b>。排序就是把音條由矮到高排好，敲出一段上行的音階。白色虛線把<b>已排序部分</b>（紫色音條）和<b>未排序部分</b>（木色音條）分開。開啟音效，還可以聽到被比較的音條。</p>
+</header>
+
+<nav class="zones" aria-label="工作室">
+  <button class="zone" data-go="s71"><b>7.1 排序算法</b><small>BASICS</small><span class="badge" data-score="71"></span></button>
+  <button class="zone" data-go="s72"><b>7.2 冒泡排序法</b><small>BUBBLE</small><span class="badge" data-score="72"></span></button>
+  <button class="zone" data-go="s73"><b>7.3 插入排序法</b><small>INSERTION</small><span class="badge" data-score="73"></span></button>
+  <button class="zone" data-go="s74"><b>7.4 選擇排序法</b><small>SELECTION</small><span class="badge" data-score="74"></span></button>
+  <button class="zone" data-go="s75"><b>7.5 何時用哪種？</b><small>COMPARE</small><span class="badge" data-score="75"></span></button>
+  <button class="zone" data-go="s76"><b>7.6–7.7 合併與分治</b><small>MERGE</small><span class="badge" data-score="76"></span></button>
+</nav>
+
+<main>
+<\!-- ================= 7.1 ================= -->
+<section class="sec" id="s71">
+  <div class="sec-banner"><h2>7.1 排序算法</h2><p>遞增與遞減 · 基於比較 · 原地排序 · 時間和空間複雜度</p></div>
+  <div class="chips"><button data-jump="c71a">① 甚麼是排序</button><button data-jump="c71b">② 原地排序與複雜度</button><button data-jump="drill71">🎯 練習</button></div>
+
+  <article class="card" id="c71a">
+    <div class="card-tag">① 排序與基於比較的排序</div>
+    <div class="book"><ul>
+      <li><b>排序</b>是將項目按特定次序（<b>遞增或遞減</b>）排列的過程。</li>
+      <li><b>基於比較的排序</b>（如冒泡排序法、插入排序法及選擇排序法）透過<b>比較一對對的數值</b>來運作。</li></ul></div>
+    <p class="try">點選兩條音條作一次「比較」，看看哪條較高、次序對不對。再按遞增或遞減排好。</p>
+    <div class="ctl"><button class="btn alt" id="b71Asc">↗ 遞增排列</button><button class="btn alt" id="b71Desc">↘ 遞減排列</button><button class="btn alt" id="b71Shuf">🔀 打亂</button><span class="counters" id="b71Cnt" style="margin:0"></span></div>
+    <div class="xylo"><div class="bars" id="b71Bars"></div></div>
+    <div class="note" id="b71Note">點選兩條音條作比較。</div>
+    <div class="takeaway">基於比較的排序：每一步只問「這兩個數，哪個較大？」，再決定要不要調換位置。</div>
+  </article>
+
+  <article class="card" id="c71b">
+    <div class="card-tag">② 原地排序、時間和空間複雜度</div>
+    <div class="book"><ul>
+      <li><b>原地排序</b>會直接修改原有的列表，而不需要佔用大量額外記憶體（空間複雜度為 <b>O(1)</b>）。</li>
+      <li>效率的量度標準為<b>時間複雜度</b>（運算次數與輸入數據規模的關係）以及<b>空間複雜度</b>（記憶體使用量）。</li></ul></div>
+    <div class="grid2">
+      <div>
+        <div class="boxtitle">原地排序：只改動同一個列表</div>
+        <div class="codebox"><pre class="pre" id="inplaceCode"></pre></div>
+        <div class="console" id="inplaceOut" style="margin-top:.4rem"></div>
+        <p class="hint">notes 和 sorted_notes 指向同一個列表——排序沒有建立新列表，額外只用了幾個變量（i、j、temp），不論 n 多大都一樣，所以是 O(1)。</p>
+      </div>
+      <div>
+        <div class="boxtitle">時間複雜度：比較次數隨 n 增加</div>
+        <div class="ctl"><label class="field">n <input type="range" id="b71N" min="2" max="40" value="8" style="width:10rem"></label><b id="b71Nv"></b></div>
+        <div id="b71Cost"></div>
+        <p class="hint">冒泡、插入、選擇排序最壞情況都要比較約 n(n − 1) ÷ 2 次：n 加倍，比較次數約變成 4 倍——這就是 O(n²)。</p>
+      </div>
+    </div>
+    <div class="takeaway">時間複雜度看「運算次數怎樣隨 n 增長」；空間複雜度看「要多少額外記憶體」。三種基本排序都是原地排序，空間 O(1)。</div>
+  </article>
+
+  <div class="drill" id="drill71"></div>
+</section>
+
+<\!-- ================= 7.2 ================= -->
+<section class="sec" id="s72">
+  <div class="sec-banner"><h2>7.2 冒泡排序法</h2><p>比較相鄰項目 · 最大的浮到末端 · 提早停止</p></div>
+  <div class="chips"><button data-jump="c72a">① 逐步執行</button><button data-jump="drill72">🎯 練習</button></div>
+  <article class="card" id="c72a">
+    <div class="card-tag">① 冒泡排序法</div>
+    <div class="book"><ul>
+      <li>重複<b>比較相鄰的項目</b>，若它們的次序錯誤便將其<b>互換</b>。</li>
+      <li>在每次遍歷後，未排序部分中<b>最大的項目會移到末端</b>正確的位置上。</li>
+      <li><b>時間複雜度</b>：最壞及平均情況為 <b>O(n²)</b>；最佳情況為 <b>O(n)</b>（具備<b>提早停止機制</b>）。</li></ul></div>
+    <p class="try">揀一組數據，先預測，再逐行執行。開關「提早停止」，用「已排序」數據比較遍歷次數。</p>
+    <div class="ctl presets" data-for="bb"></div>
+    <div class="ctl"><label class="field">notes <input class="mono" id="bbList" value="5, 1, 4, 2, 8" size="18"></label><label class="chk"><input type="checkbox" id="bbEarly" checked> 提早停止（swapped 標記）</label></div>
+    <div id="bbStepper"></div>
+    <div class="takeaway">每次遍歷把最大的音條「冒」到最右；某次遍歷完全沒有互換，表示已經排好，可以提早停止——已排序的數據只需一次遍歷，O(n)。</div>
+  </article>
+  <div class="drill" id="drill72"></div>
+</section>
+
+<\!-- ================= 7.3 ================= -->
+<section class="sec" id="s73">
+  <div class="sec-banner"><h2>7.3 插入排序法</h2><p>取出鍵值 · 插入已排序部分 · 接近排序時很快</p></div>
+  <div class="chips"><button data-jump="c73a">① 逐步執行</button><button data-jump="drill73">🎯 練習</button></div>
+  <article class="card" id="c73a">
+    <div class="card-tag">① 插入排序法</div>
+    <div class="book"><ul>
+      <li>每次取下一個項目（<b>鍵值</b>）並將其<b>插入到正確的位置</b>，從而逐一建立已排序的部分。</li>
+      <li>對於<b>接近完成排序的數據</b>或小型列表非常有效率。</li>
+      <li><b>時間複雜度</b>：最壞及平均情況為 <b>O(n²)</b>；最佳情況為 <b>O(n)</b>。</li></ul></div>
+    <p class="try">提起來的白框音條就是鍵值 key。比較「接近排序」和「反序」兩組數據的比較次數。</p>
+    <div class="ctl presets" data-for="in"></div>
+    <div class="ctl"><label class="field">notes <input class="mono" id="inList" value="7, 3, 5, 1" size="18"></label></div>
+    <div id="inStepper"></div>
+    <div class="takeaway">像整理手上的撲克牌：拿起一張，在左邊已排好的牌中由右向左找位置，較大的讓開一格。數據差不多排好時，每張牌只需比較一次。</div>
+  </article>
+  <div class="drill" id="drill73"></div>
+</section>
+
+<\!-- ================= 7.4 ================= -->
+<section class="sec" id="s74">
+  <div class="sec-banner"><h2>7.4 選擇排序法</h2><p>找出最小 · 與未排序部分第一個互換 · 互換次數最少</p></div>
+  <div class="chips"><button data-jump="c74a">① 逐步執行</button><button data-jump="drill74">🎯 練習</button></div>
+  <article class="card" id="c74a">
+    <div class="card-tag">① 選擇排序法</div>
+    <div class="book"><ul>
+      <li>重複從未排序部分中<b>找出最小的項目</b>，並將其與<b>未排序部分的第一個項目互換</b>。</li>
+      <li>能將<b>互換次數減至最低</b>（最多互換 <b>n − 1</b> 次）。</li>
+      <li><b>時間複雜度</b>：所有情況（最佳、平均、最壞）皆為 <b>O(n²)</b>。</li></ul></div>
+    <p class="try">「最小」標記會在未排序部分中移動。用「已排序」數據試試：比較次數有沒有減少？</p>
+    <div class="ctl presets" data-for="se"></div>
+    <div class="ctl"><label class="field">notes <input class="mono" id="seList" value="29, 10, 14, 37, 13" size="18"></label></div>
+    <div id="seStepper"></div>
+    <div class="takeaway">每一輪都要看完整個未排序部分才知道誰最小，所以即使數據已排序，比較次數也不會減少；但每輪最多只互換一次。</div>
+  </article>
+  <div class="drill" id="drill74"></div>
+</section>
+
+<\!-- ================= 7.5 ================= -->
+<section class="sec" id="s75">
+  <div class="sec-banner"><h2>7.5 何時使用哪種排序算法？</h2><p>並排比賽 · 增長趨勢 · 視乎情況</p></div>
+  <div class="chips"><button data-jump="c75a">① 三種排序並排</button><button data-jump="c75b">② 增長趨勢</button><button data-jump="c75c">③ 揀選排序法</button><button data-jump="drill75">🎯 練習</button></div>
+
+  <article class="card" id="c75a">
+    <div class="card-tag">① 三種排序並排比賽</div>
+    <div class="book"><ul><li>各種算法有各自的特性，要<b>視乎情況</b>使用。</li></ul></div>
+    <p class="try">同一組數據交給三種排序法。每按一次「下一步」，三者各做一次比較；即時統計比較次數、互換（或移動）次數和遍歷次數。</p>
+    <div class="ctl presets" data-for="rc"></div>
+    <div class="ctl"><label class="field">n <select id="rcN"><option>6</option><option selected>8</option><option>10</option><option>12</option></select></label><button class="btn" id="rcStep">下一步</button><button class="btn dark" id="rcPlay">⏵ 自動播放</button><button class="btn alt" id="rcReset">⟲</button></div>
+    <div class="race3" id="rcBox"></div>
+    <div class="takeaway">已排序：冒泡（提早停止）和插入只需 n − 1 次比較；反序：三者都要大量比較；選擇排序的比較次數永遠不變，但互換最少。</div>
+  </article>
+
+  <article class="card" id="c75b">
+    <div class="card-tag">② 增長趨勢：最佳、最壞情況</div>
+    <p class="try">揀數據類型，看比較次數怎樣隨 n 增長。</p>
+    <div class="ctl"><label class="field">數據 <select id="grType"><option value="rev">反序（最壞情況）</option><option value="sorted">已排序（最佳情況）</option><option value="rand">隨機（平均情況）</option></select></label></div>
+    <div class="grid2"><div class="chartbox" id="grChart"></div><div style="overflow-x:auto"><table class="ntable" id="grTable"></table></div></div>
+    <div class="takeaway">O(n²)：n 加倍，比較次數約變 4 倍；O(n)：n 加倍，比較次數約變 2 倍。選擇排序在三種數據下都一樣。</div>
+  </article>
+
+  <article class="card" id="c75c">
+    <div class="card-tag">③ 揀選排序法</div>
+    <div class="book">
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>算法</th><th>主要特徵</th><th>最佳使用情境</th></tr></thead>
+        <tbody>
+          <tr><td>冒泡排序法</td><td>互換相鄰項目；將最大值移向末端</td><td>教學用途；檢測已排序的列表</td></tr>
+          <tr><td>插入排序法</td><td>將鍵值插入已排序的子列表中</td><td>小型或接近完成排序的列表</td></tr>
+          <tr><td>選擇排序法</td><td>選擇最小值並互換至前端</td><td>寫入記憶體成本較高時</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="try">每個情境，揀最合適的排序法。</p>
+    <div id="scnBox"></div>
+    <div class="takeaway">接近排序 → 插入；寫入成本高 → 選擇（互換最少）；檢查是否已排序／教學 → 冒泡；大型數據 → 合併或快速排序。</div>
+  </article>
+  <div class="drill" id="drill75"></div>
+</section>
+
+<\!-- ================= 7.6–7.7 ================= -->
+<section class="sec" id="s76">
+  <div class="sec-banner"><h2>7.6 合併兩個列表 · 7.7 更快的排序算法</h2><p>兩個指標 · O(M+N) · 分治 · O(n log n)</p></div>
+  <div class="chips"><button data-jump="c76a">① 合併兩個列表</button><button data-jump="c76b">② 合併排序與快速排序</button><button data-jump="drill76">🎯 練習</button></div>
+
+  <article class="card" id="c76a">
+    <div class="card-tag">① 合併兩個已排序的列表</div>
+    <div class="book"><ul><li><b>合併</b>使用<b>兩個指標</b>將兩個已排序的列表結合成一個（時間複雜度為 <b>O(M+N)</b>）。</li></ul></div>
+    <p class="try">兩隊已排序的音條，i 和 j 各指着一隊的最前面。每次把較矮的一條放進 result。</p>
+    <div class="ctl"><label class="field">a <input class="mono" id="mgA" value="2, 5, 9" size="12"></label><label class="field">b <input class="mono" id="mgB" value="3, 4, 10" size="12"></label></div>
+    <div id="mgStepper"></div>
+    <div class="takeaway">每一步比較 a[i] 和 b[j]，較小的放進 result，該指標前進一格；一隊用完，便把另一隊餘下的全部抄過去。共 M + N 步。</div>
+  </article>
+
+  <article class="card" id="c76b">
+    <div class="card-tag">② 更快的排序：分治算法（認識程度）</div>
+    <div class="book"><ul><li><b>合併排序法</b>及<b>快速排序法</b>是<b>分治算法</b>，對於大型數據集通常較快（時間複雜度為 <b>O(n log n)</b>）。</li></ul></div>
+    <p class="try">按「下一步」看「拆開 → 合起」的過程。<span class="ext">認識程度：只需明白概念，不用寫程式</span></p>
+    <div class="ctl"><button class="btn alt" data-dc="merge" aria-pressed="true">合併排序法</button><button class="btn alt" data-dc="quick" aria-pressed="false">快速排序法</button><button class="btn" id="dcNext">下一步 ▶</button><button class="btn alt" id="dcPrev">◀</button><button class="btn alt" id="dcReset">⟲</button></div>
+    <div class="note" id="dcNote"></div>
+    <div class="tree" id="dcTree"></div>
+    <div class="callout" id="dcCount"></div>
+    <div class="takeaway">分治：把大問題拆成一半、一半再一半（約 log n 層），每層處理全部 n 個項目，所以約 n log n 步——n 很大時遠少於 n²。</div>
+  </article>
+  <div class="drill" id="drill76"></div>
+</section>
+
+<section class="card" id="report" style="margin-top:3rem">
+  <div class="card-tag">✔ 演奏報告</div>
+  <div class="report" id="reportCards"></div>
+  <div class="ctl" style="margin-top:.8rem"><span class="hint" id="reportTotal"></span><button class="btn alt" id="clearAll" style="margin-left:auto">清除本裝置上的紀錄</button></div>
+  <details class="teacher" style="margin-top:1rem">
+    <summary>教師用：課本重點 → 對應的互動或練習</summary>
+    <div class="map-wrap" style="padding-top:.5rem"><table class="map" id="mapTable"></table></div>
+  </details>
+</section>
+</main>
+<footer>木琴音樂工作坊 · DSE ICT 選修單元 C 第 7 章 · 呂Sir 的 ICT 互動課件</footer>
+<script>
+const CONFIG = { INDEX_URL: "./", STORAGE_KEY: "electiveC-ch7-progress-v1" };
+const SECTIONS = [
+  { id: '71', name: '7.1 排序算法', anchor: '#s71' },
+  { id: '72', name: '7.2 冒泡排序法', anchor: '#s72' },
+  { id: '73', name: '7.3 插入排序法', anchor: '#s73' },
+  { id: '74', name: '7.4 選擇排序法', anchor: '#s74' },
+  { id: '75', name: '7.5 何時用哪種排序', anchor: '#s75' },
+  { id: '76', name: '7.6–7.7 合併與分治', anchor: '#s76' }
+];
+const QUESTIONS = [
+  /* ---------- 7.1 ---------- */
+  { id: 'q1', sec: '71', type: 'mc', tag: '概念', stem: '把 [8, 3, 5] 排列成 [8, 5, 3]，這是：',
+    options: [
+      { t: '遞增排序', why: '遞增是由小到大，結果應是 [3, 5, 8]。' },
+      { t: '遞減排序', ok: 1, why: '由大到小排列，是遞減。' },
+      { t: '合併', why: '合併是把兩個已排序的列表結合成一個。' },
+      { t: '檢索', why: '檢索是尋找目標值，不會改變次序。' }] },
+  { id: 'q2', sec: '71', type: 'mc', tag: '概念', stem: '以下哪一項「不是」基於比較的排序算法？',
+    options: [
+      { t: '冒泡排序法', why: '冒泡排序比較相鄰的一對數值。' },
+      { t: '插入排序法', why: '插入排序比較鍵值與已排序部分的數值。' },
+      { t: '選擇排序法', why: '選擇排序比較數值以找出最小值。' },
+      { t: '線性檢索', ok: 1, why: '線性檢索是檢索算法，不是排序算法。' }] },
+  { id: 'q3', sec: '71', type: 'mc', tag: '概念', stem: '冒泡、插入、選擇排序都是原地排序。這表示它們的空間複雜度是：',
+    options: [
+      { t: 'O(1)', ok: 1, why: '直接修改原有列表，只需幾個額外變量，不隨 n 增加。' },
+      { t: 'O(n)', why: 'O(n) 表示要額外一個與數據同樣大的空間；原地排序不需要。' },
+      { t: 'O(n²)', why: 'O(n²) 是它們最壞情況的時間複雜度，不是空間複雜度。' },
+      { t: 'O(log n)', why: '原地排序只用常數的額外空間。' }] },
+
+  /* ---------- 7.2 ---------- */
+  { id: 'q4', sec: '72', type: 'trace', tag: '填寫追蹤表', stem: '用具備提早停止機制的冒泡排序法排序 [5, 1, 4, 2, 8]。完成每次遍歷之後的追蹤表，並寫出總共的遍歷次數。',
+    code: 'def bubble_sort(nums):\n    n = len(nums)\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if nums[j] > nums[j + 1]:\n                nums[j], nums[j + 1] = nums[j + 1], nums[j]\n                swapped = True\n        if not swapped:\n            break',
+    cols: ['遍歷', '遍歷後的列表', '本次互換次數'], wide: 1,
+    rows: [
+      { c: [{ g: '1' }, { a: ['[1,4,2,5,8]'] }, { a: ['3'] }], why: '5 與 1、4、2 各互換一次，5 < 8 不換：[1, 4, 2, 5, 8]。' },
+      { c: [{ g: '2' }, { a: ['[1,2,4,5,8]'] }, { a: ['1'] }], why: '只有 4 > 2 要互換：[1, 2, 4, 5, 8]。' },
+      { c: [{ g: '3' }, { a: ['[1,2,4,5,8]'] }, { a: ['0'] }], why: '沒有任何互換，swapped 仍是 False，提早停止。' }],
+    output: { a: ['3'], why: '第 3 次遍歷沒有互換便停止，共 3 次遍歷（不用做第 4 次）。' } },
+  { id: 'q5', sec: '72', type: 'mc', tag: '概念', stem: '冒泡排序法在最佳情況下達到 O(n)，需要甚麼條件？',
+    options: [
+      { t: '列表已排序，並且具備提早停止機制', ok: 1, why: '第一次遍歷沒有互換便停止，只需 n − 1 次比較。' },
+      { t: '列表是反序', why: '反序是最壞情況，O(n²)。' },
+      { t: '列表只有雙數個項目', why: '項目數目的單雙與效率無關。' },
+      { t: '已排序便足夠，不需要提早停止', why: '沒有提早停止，即使已排序也會做足 n − 1 次遍歷，仍是 O(n²)。' }] },
+  { id: 'q6', sec: '72', type: 'fill', tag: '程式碼填空', stem: '完成提早停止機制。',
+    code: 'for i in range(n - 1):\n    swapped = False\n    for j in range(n - 1 - i):\n        if nums[j] > nums[j + 1]:\n            nums[j], nums[j + 1] = nums[j + 1], nums[j]\n            swapped = [[0]]\n    if not swapped:\n        [[1]]',
+    blanks: [
+      { a: ['True'], wrong: { 'False': '有互換便應記錄 True；設為 False 會令程式在第一次遍歷後便停止。', 'true': 'Python 的布爾值首字母要大寫：True。', '1': '標記應使用布爾值 True。' }, model: 'True', why: '本次遍歷有互換，標記設為 True。' },
+      { a: ['break'], wrong: { 'continue': 'continue 只會跳到下一次遍歷，不會停止。', 'return': 'return 也會離開，但課本以 break 跳出循環；這裏函數之後還要 return nums。', 'pass': 'pass 甚麼也不做。' }, model: 'break', why: '沒有互換表示已排好，用 break 提早停止。' }] },
+  { id: 'q7', sec: '72', type: 'find', tag: '找錯', stem: '執行以下冒泡排序時出現 IndexError: list index out of range。點選出錯的一行。',
+    lines: [
+      { c: 'def bubble_sort(nums):', why: '函數定義正確。' },
+      { c: '    n = len(nums)', why: '正確。' },
+      { c: '    for i in range(n - 1):', why: '外循環最多 n − 1 次遍歷，正確。' },
+      { c: '        for j in range(n - i):', ok: 1, why: '第一次遍歷時 j 會去到 n − 1，nums[j + 1] 便是 nums[n]，不存在。應為 range(n - 1 - i)。' },
+      { c: '            if nums[j] > nums[j + 1]:', why: '錯誤在這行出現，但原因是上一行 j 的範圍多了一個。' },
+      { c: '                nums[j], nums[j + 1] = nums[j + 1], nums[j]', why: '互換的寫法正確。' }] },
+
+  /* ---------- 7.3 ---------- */
+  { id: 'q8', sec: '73', type: 'trace', tag: '填寫追蹤表', stem: '用插入排序法排序 [7, 3, 5, 1]。完成每次插入後的追蹤表，並寫出最後結果。',
+    code: 'def insertion_sort(nums):\n    for i in range(1, len(nums)):\n        key = nums[i]\n        j = i - 1\n        while j >= 0 and nums[j] > key:\n            nums[j + 1] = nums[j]\n            j = j - 1\n        nums[j + 1] = key',
+    cols: ['i', 'key', '插入後的列表'], wide: 1,
+    rows: [
+      { c: [{ g: '1' }, { a: ['3'] }, { a: ['[3,7,5,1]'] }], why: 'key = 3，7 向右移，3 放到最前。' },
+      { c: [{ g: '2' }, { a: ['5'] }, { a: ['[3,5,7,1]'] }], why: 'key = 5，7 向右移，3 < 5 停止，5 放在 3 之後。' },
+      { c: [{ g: '3' }, { a: ['1'] }, { a: ['[1,3,5,7]'] }], why: 'key = 1，7、5、3 都向右移，1 放到最前。' }],
+    output: { a: ['[1,3,5,7]'], why: '排序完成。' } },
+  { id: 'q9', sec: '73', type: 'mc', tag: '情境選擇', stem: '插入排序法在哪一種數據上最有效率？',
+    options: [
+      { t: '反序的大型列表', why: '反序是插入排序的最壞情況：每個鍵值都要移到最前。' },
+      { t: '接近完成排序的列表', ok: 1, why: '每個鍵值只需比較一兩次便找到位置，接近 O(n)。' },
+      { t: '任何數據都一樣', why: '插入排序的表現取決於數據的次序。' },
+      { t: '只有一個項目的列表', why: '一個項目不用排序；題目問的是哪類數據令插入排序特別有效率。' }] },
+  { id: 'q10', sec: '73', type: 'parsons', tag: '排列程式碼', stem: '排列 for 循環內的程式碼，完成插入排序（已縮排好）。',
+    lines: [
+      { c: '        key = nums[i]', why: '先取出鍵值。' },
+      { c: '        j = i - 1', why: '由鍵值左邊的項目開始比較。' },
+      { c: '        while j >= 0 and nums[j] > key:', why: '左邊的項目較大便繼續。' },
+      { c: '            nums[j + 1] = nums[j]', why: '較大的項目向右移一格。' },
+      { c: '            j = j - 1', why: '再看更左邊的一個。' },
+      { c: '        nums[j + 1] = key', why: '循環結束後，把鍵值放進騰出的位置。' }] },
+  { id: 'q11', sec: '73', type: 'mc', tag: '預測輸出', stem: '用插入排序法排序已排序的 [1, 2, 3, 4, 5]。nums[j] > key 共被比較多少次？',
+    options: [
+      { t: '4 次', ok: 1, why: '每個鍵值（共 4 個）只與左邊一個比較，發現已在正確位置。這是最佳情況 O(n)。' },
+      { t: '10 次', why: '10 = 5 × 4 ÷ 2 是最壞情況（反序）的次數。' },
+      { t: '0 次', why: '每個鍵值至少要與左邊比較一次，才知道不用移動。' },
+      { t: '5 次', why: '鍵值由 i = 1 開始，只有 4 個。' }] },
+
+  /* ---------- 7.4 ---------- */
+  { id: 'q12', sec: '74', type: 'trace', tag: '填寫追蹤表', stem: '用選擇排序法排序 [29, 10, 14, 37, 13]。完成每一輪的追蹤表，並寫出總互換次數。',
+    code: 'def selection_sort(nums):\n    n = len(nums)\n    for i in range(n - 1):\n        min_idx = i\n        for j in range(i + 1, n):\n            if nums[j] < nums[min_idx]:\n                min_idx = j\n        if min_idx != i:\n            nums[i], nums[min_idx] = nums[min_idx], nums[i]',
+    cols: ['i', 'min_idx', '這一輪後的列表'], wide: 1,
+    rows: [
+      { c: [{ g: '0' }, { a: ['1'] }, { a: ['[10,29,14,37,13]'] }], why: '最小的是 10（索引 1），與 29 互換。' },
+      { c: [{ g: '1' }, { a: ['4'] }, { a: ['[10,13,14,37,29]'] }], why: '未排序部分 [29, 14, 37, 13] 中最小的是 13（索引 4），與 29 互換。' },
+      { c: [{ g: '2' }, { a: ['2'] }, { a: ['[10,13,14,37,29]'] }], why: '最小的 14 已在索引 2，不用互換。' },
+      { c: [{ g: '3' }, { a: ['4'] }, { a: ['[10,13,14,29,37]'] }], why: '29 < 37，29（索引 4）與 37 互換。' }],
+    output: { a: ['3'], why: '第 1、2、4 輪各互換一次，共 3 次（少於 n − 1 = 4）。' } },
+  { id: 'q13', sec: '74', type: 'mc', tag: '概念', stem: '用選擇排序法排序 n 個項目，最多需要互換多少次？',
+    options: [
+      { t: 'n − 1 次', ok: 1, why: '每一輪最多互換一次，共 n − 1 輪。' },
+      { t: 'n² 次', why: 'O(n²) 是比較次數的級別，不是互換次數。' },
+      { t: 'n(n − 1) ÷ 2 次', why: '這是比較次數。' },
+      { t: '0 次', why: '數據未排序時總要互換。' }] },
+  { id: 'q14', sec: '74', type: 'mc', tag: '預測輸出', stem: '用選擇排序法排序已排序的 [1, 2, 3, 4, 5, 6]。共要比較多少次？',
+    options: [
+      { t: '5 次', why: '選擇排序沒有提早停止：每輪都要看完未排序部分。' },
+      { t: '15 次', ok: 1, why: '5 + 4 + 3 + 2 + 1 = 15 = 6 × 5 ÷ 2。所有情況皆為 O(n²)。' },
+      { t: '0 次', why: '要比較才知道誰最小。' },
+      { t: '36 次', why: '每輪只與未排序部分比較，不是 6 × 6。' }] },
+
+  /* ---------- 7.5 ---------- */
+  { id: 'q15', sec: '75', type: 'mc', tag: '情境選擇', stem: '一份已按學號排好的名單，新加入了兩位同學在末端。要重新排好，最合適的是：',
+    options: [
+      { t: '冒泡排序法', why: '可以，但新項目在末端時，冒泡排序每次遍歷只能把它向前移一格。' },
+      { t: '插入排序法', ok: 1, why: '列表接近完成排序，插入排序最有效率。' },
+      { t: '選擇排序法', why: '選擇排序不論數據如何都要 O(n²) 次比較。' },
+      { t: '不用排序', why: '新同學在末端，次序已經亂了。' }] },
+  { id: 'q16', sec: '75', type: 'mc', tag: '情境選擇', stem: '數據儲存在每次寫入都有損耗的記憶體上，希望寫入次數越少越好。最合適的是：',
+    options: [
+      { t: '冒泡排序法', why: '冒泡排序可能互換很多次。' },
+      { t: '插入排序法', why: '插入排序要不斷移動項目，寫入次數多。' },
+      { t: '選擇排序法', ok: 1, why: '最多只互換 n − 1 次：寫入記憶體成本較高時最合適。' },
+      { t: '三者寫入次數一樣', why: '三者的互換／移動次數差別很大。' }] },
+  { id: 'q17', sec: '75', type: 'mc', tag: '概念', stem: '根據課本，冒泡排序法的最佳使用情境是：',
+    options: [
+      { t: '教學用途；檢測已排序的列表', ok: 1, why: '概念簡單；配合提早停止，對已排序的列表一次遍歷便能確認。' },
+      { t: '大型數據集', why: '大型數據應使用合併或快速排序。' },
+      { t: '寫入記憶體成本較高時', why: '這是選擇排序法的最佳情境。' },
+      { t: '小型或接近完成排序的列表', why: '這是插入排序法的最佳情境。' }] },
+  { id: 'q18', sec: '75', type: 'mc', tag: '情境選擇', stem: '要排序 500 萬條隨機次序的記錄。以下哪一種最合適？',
+    options: [
+      { t: '冒泡排序法', why: 'O(n²)：約 10¹³ 次比較，太慢。' },
+      { t: '插入排序法', why: '隨機數據是 O(n²)，太慢。' },
+      { t: '選擇排序法', why: '所有情況都是 O(n²)，太慢。' },
+      { t: '合併排序法或快速排序法', ok: 1, why: '分治算法 O(n log n)，對大型數據集通常快得多。' }] },
+
+  /* ---------- 7.6–7.7 ---------- */
+  { id: 'q19', sec: '76', type: 'trace', tag: '填寫追蹤表', stem: '合併 a = [2, 5, 9] 和 b = [3, 4, 10]。完成每次比較的追蹤表，並寫出合併結果。',
+    code: 'while i < len(a) and j < len(b):\n    if a[i] <= b[j]:\n        result.append(a[i])\n        i = i + 1\n    else:\n        result.append(b[j])\n        j = j + 1\n# 之後把餘下的項目抄到 result',
+    cols: ['a[i]', 'b[j]', '放進 result'],
+    rows: [
+      { c: [{ g: '2' }, { g: '3' }, { a: ['2'] }], why: '2 <= 3，放 2，i 前進。' },
+      { c: [{ a: ['5'] }, { g: '3' }, { a: ['3'] }], why: 'a[1] = 5 > 3，放 3，j 前進。' },
+      { c: [{ g: '5' }, { a: ['4'] }, { a: ['4'] }], why: 'b[1] = 4 < 5，放 4。' },
+      { c: [{ g: '5' }, { a: ['10'] }, { a: ['5'] }], why: '5 <= 10，放 5。' },
+      { c: [{ a: ['9'] }, { g: '10' }, { a: ['9'] }], why: '9 <= 10，放 9，a 用完。' }],
+    output: { a: ['[2,3,4,5,9,10]'], why: 'a 用完後，把 b 餘下的 10 抄過去。' } },
+  { id: 'q20', sec: '76', type: 'mc', tag: '概念', stem: '合併兩個已排序的列表（長度分別是 M 和 N），時間複雜度是：',
+    options: [
+      { t: 'O(M+N)', ok: 1, why: '每一步放一個項目進 result，共 M + N 步。' },
+      { t: 'O(M × N)', why: '不用把每一對都比較；兩個指標只會向前走。' },
+      { t: 'O(1)', why: '要逐個放入，步數隨 M、N 增加。' },
+      { t: 'O(n²)', why: '合併只需線性時間。' }] },
+  { id: 'q21', sec: '76', type: 'fill', tag: '程式碼填空', stem: '完成合併時「a 較小」的情況。',
+    code: 'if a[i] <= b[j]:\n    result.append(a[[[0]]])\n    [[1]] = i + 1',
+    blanks: [
+      { a: ['i'], wrong: { 'j': 'a 用的指標是 i；j 是 b 的指標。', '0': 'a[0] 永遠是第一個項目；要用目前指標 i。' }, model: 'i', why: '放入 a 目前指着的項目 a[i]。' },
+      { a: ['i'], wrong: { 'j': '放進 result 的是 a 的項目，所以前進的是 i。', 'result': 'result 是列表，不是指標。' }, model: 'i', why: 'a 的指標 i 前進一格。' }] },
+  { id: 'q22', sec: '76', type: 'mc', tag: '概念', stem: '合併排序法和快速排序法對大型數據集通常較快，因為：',
+    options: [
+      { t: '它們是分治算法，時間複雜度為 O(n log n)', ok: 1, why: '把問題一半一半地拆開，約 log n 層，每層處理 n 個項目。' },
+      { t: '它們不需要比較數值', why: '兩者都是基於比較的排序。' },
+      { t: '它們的時間複雜度是 O(1)', why: '排序至少要看每個項目一次，不可能是 O(1)。' },
+      { t: '它們只適用於已排序的數據', why: '它們適用於任何數據。' }] }
+];
+const MAPPING = [
+  ['7.1 (1) 排序：遞增或遞減', '7.1 ① 遞增／遞減按鈕', 'Q1'],
+  ['7.1 (2) 基於比較的排序（冒泡、插入、選擇）', '7.1 ① 點選兩條音條作比較', 'Q2'],
+  ['7.1 (3) 原地排序，空間 O(1)', '7.1 ② notes is sorted_notes → True', 'Q3'],
+  ['7.1 (4) 時間複雜度、空間複雜度', '7.1 ② n 滑桿與比較次數；7.5 ② 增長圖', 'Q3、Q14'],
+  ['7.2 (1)(2) 冒泡：比較相鄰、互換；最大的移到末端', '7.2 ① 逐步執行（比較、互換標記、分界線、每次遍歷後的追蹤表）', 'Q4、Q7'],
+  ['7.2 (3) 最壞／平均 O(n²)；最佳 O(n)（提早停止）', '7.2 ① 開關提早停止、四種數據；7.5 ①②', 'Q5、Q6'],
+  ['7.3 (1) 插入：取鍵值插入正確位置', '7.3 ① 逐步執行（鍵值提起、移動次數）', 'Q8、Q10'],
+  ['7.3 (2)(3) 接近排序或小型列表有效率；O(n²)／最佳 O(n)', '7.3 ① 接近排序 vs 反序；7.5 ②', 'Q9、Q11'],
+  ['7.4 (1) 選擇：找最小並與未排序部分第一個互換', '7.4 ① 逐步執行（最小標記）', 'Q12'],
+  ['7.4 (2)(3) 互換最多 n − 1 次；所有情況 O(n²)', '7.4 ① 已排序數據比較次數不變；7.5 ①', 'Q13、Q14'],
+  ['7.5 視乎情況使用', '7.5 ① 三種排序並排比賽；③ 情境揀選', 'Q15、Q16、Q18'],
+  ['7.7 表：主要特徵及最佳使用情境', '7.5 ③ 課本表格及情境', 'Q15、Q16、Q17'],
+  ['7.6 合併：兩個指標，O(M+N)', '7.6 ① 合併逐步執行（i、j 指標、result）', 'Q19、Q20、Q21'],
+  ['7.7 合併排序、快速排序：分治，O(n log n)', '7.7 ② 拆開 → 合起的樹狀圖（認識程度）', 'Q18、Q22']
+];
+<\/script>
+<script>
+
+/* ================= 共用工具 ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function parseIntList(s, max = 12) {
+  const out = [];
+  String(s).split(/[,，\s]+/).forEach(t => { if (t === '') return; const n = Number(t); if (Number.isInteger(n) && Math.abs(n) <= 9999) out.push(n); });
+  return out.slice(0, max);
+}
+function clampInt(v, lo, hi, d) { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; }
+
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || '{}') || {}; } catch (e) { return {}; } },
+  get(k, d) { const o = this.read(); return (o && k in o) ? o[k] : d; },
+  set(k, v) { try { const o = this.read(); o[k] = v; localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(o)); } catch (e) { /* 寫入失敗也照常運作 */ } },
+  clear() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+};
+
+const Sound = {
+  on: false, ctx: null,
+  beep(f = 600, d = .06, type = 'square', vol = .06) {
+    if (!this.on) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + d + .02);
+    } catch (e) {}
+  },
+  step() { this.beep(520, .04); }, ok() { this.beep(880, .14, 'triangle', .09); }, bad() { this.beep(170, .2, 'sawtooth', .05); }
+};
+
+/* ================= Python 值的表示（與 Python 3 repr 一致） ================= */
+const PY = {
+  int: n => String(n),
+  float(x) {
+    if (Number.isNaN(x)) return 'nan';
+    if (!Number.isFinite(x)) return x > 0 ? 'inf' : '-inf';
+    if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+    const a = Math.abs(x);
+    if (a >= 1e16 || a < 1e-4) {
+      let [m, e] = x.toExponential().split('e');
+      const sign = e[0] === '-' ? '-' : '+'; let d = e.replace(/^[+-]/, ''); if (d.length < 2) d = '0' + d;
+      return m + 'e' + sign + d;
+    }
+    if (Number.isInteger(x)) return x.toFixed(0) + '.0';
+    return String(x);
+  },
+  str(s) {
+    s = String(s);
+    const q = (s.includes("'") && !s.includes('"')) ? '"' : "'";
+    let b = s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t').replace(/\r/g, '\\r');
+    if (q === "'") b = b.replace(/'/g, "\\'");
+    return q + b + q;
+  },
+  bool: b => b ? 'True' : 'False',
+  list: arr => '[' + arr.join(', ') + ']'
+};
+function noisyFloat(s) { const m = /\.(\d+)/.exec(s); return !!(m && m[1].length >= 10); }
+
+/* ================= 語法顯示 ================= */
+const PY_KW = new Set(['def', 'return', 'for', 'in', 'if', 'elif', 'else', 'while', 'class', 'True', 'False', 'None', 'and', 'or', 'not', 'import', 'with', 'as', 'pass', 'global']);
+const PY_BI = new Set(['print', 'len', 'int', 'float', 'str', 'range', 'input', 'self', 'append', 'pop', 'sum']);
+function hlPy(src) {
+  const re = /("""[\s\S]*?"""|"[^"]*"|'[^']*'|#[^\n]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); const t = m[0];
+    if (t[0] === '#') out += `<span class="c">${esc(t)}</span>`;
+    else if (t[0] === '"' || t[0] === "'") out += `<span class="s">${esc(t)}</span>`;
+    else if (/^\d/.test(t)) out += `<span class="n">${esc(t)}</span>`;
+    else if (PY_KW.has(t)) out += `<span class="k">${t}</span>`;
+    else if (PY_BI.has(t)) out += `<span class="b">${t}</span>`;
+    else if (/^[A-Z][A-Z0-9_]+$/.test(t)) out += `<span class="cn">${t}</span>`;
+    else out += esc(t);
+    last = m.index + t.length;
+  }
+  return out + esc(src.slice(last));
+}
+const PC_KW = /\b(FUNCTION|END|RETURN|FOR|EACH|IN|NEXT|IF|THEN|ELSE|OUTPUT|WHILE|DO|TYPE|ENDTYPE|NEW|AND|OR|NOT|TRUE|FALSE|OPEN|READ|WRITE|APPEND|AS|CLOSE|REPLACE|WITH|SPLIT|TRIM|INT|LENGTH|DOWNTO|TO|SWAP|EXIT|APPEND)\b/g;
+function hlPc(src) {
+  const ci = src.indexOf('//');
+  const code = ci >= 0 ? src.slice(0, ci) : src, com = ci >= 0 ? src.slice(ci) : '';
+  let h = esc(code).replace(PC_KW, '<span class="pk">$1</span>').replace(/←/g, '<span class="arr">←</span>');
+  return h + (com ? `<span class="c">${esc(com)}</span>` : '');
+}
+
+/* ================= 執行記錄器 ================= */
+class Rec {
+  constructor(startNote) { this.steps = []; this.v = {}; this.out = []; this.touched = new Set(); this.push(null, startNote || '按「▶ 下一步」開始逐行執行。'); }
+  set(k, val) { this.v[k] = val; this.touched.add(k); }
+  del(...ks) { ks.forEach(k => delete this.v[k]); }
+  print(s) { this.out.push(String(s)); }
+  push(line, note, extra = {}) {
+    const prev = this.steps[this.steps.length - 1];
+    const vars = Object.assign({}, this.v), changed = [];
+    for (const k in vars) if (this.touched.has(k) || !prev || prev.vars[k] !== vars[k]) changed.push(k);
+    const newOut = prev ? this.out.slice(prev.out.length) : [];
+    this.steps.push(Object.assign({ line, vars, out: this.out.slice(), newOut, note, changed: prev ? changed : [] }, extra));
+    this.touched = new Set();
+  }
+}
+
+/* ================= 逐步執行器 ================= */
+class Stepper {
+  /* prog: { rows(p), cols(p), run(p), predict?(p), explain?(p), varLabel?(k) }  getP: () => params  hooks: { onStep(step, i, steps) } */
+  constructor(root, prog, getP, hooks = {}) {
+    this.root = root; this.prog = prog; this.getP = getP; this.hooks = hooks; this.timer = null; this.view = 'py';
+    root.classList.add('stepper'); if (hooks.breakpoints) root.classList.add('bp-on'); if (hooks.wide) root.classList.add('wide'); if (hooks.noVars) root.classList.add('novars');
+    root.innerHTML = `
+      <div class="st-pred"></div>
+      <div class="st-grid">
+        <div>
+          <div class="st-codehead"><b>程式碼（Python ｜ 偽代碼）</b>
+            <span class="viewsw" role="group" aria-label="切換顯示"><button class="btn alt" data-v="py" aria-pressed="true">Python</button><button class="btn alt" data-v="pc" aria-pressed="false">偽代碼</button></span></div>
+          <div class="codebox"><table class="codetab only-py"><thead><tr><th></th><th></th><th class="pyh">Python</th><th class="pch">偽代碼</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="st-side">
+          <div${hooks.noVars ? ' hidden' : ''}><div class="boxtitle">📦 變量（貨箱）</div><div class="vars"></div></div>
+          <div><div class="boxtitle">🖨 輸出</div><div class="console" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <div class="note" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn alt" data-a="reset" title="重設">⟲ 重設</button>
+        <button class="btn alt" data-a="prev" title="上一步">◀ 上一步</button>
+        <button class="btn" data-a="next" title="下一步">▶ 下一步</button>
+        <button class="btn dark" data-a="play" aria-pressed="false">⏵ 自動播放</button>
+        ${hooks.breakpoints ? '<button class="btn alt" data-a="bp">⏩ 執行到斷點</button>' : ''}
+        <label>速度 <input type="range" min="1" max="5" value="3" data-a="speed" aria-label="自動播放速度"></label>
+        <span class="cnt" aria-live="off"></span>
+      </div>
+      <div class="hook"></div>
+      <details class="trace-box"${hooks.traceOpen ? ' open' : ''}><summary>📋 追蹤表 <span class="hint">（只記下該步改變了的值；▶ 為目前一步）</span></summary>
+      <div class="trace-wrap"><table class="trace"></table></div></details>`;
+    this.$ = s => root.querySelector(s);
+    root.querySelector('.ctrl').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'next') { this.stop(); this.step(1); } else if (a === 'prev') { this.stop(); this.step(-1); }
+      else if (a === 'reset') { this.stop(); this.go(0); } else if (a === 'bp') { this.stop(); this.runToBp(); } else if (a === 'play') { this.timer ? this.stop() : this.play(); }
+    });
+    root.querySelector('.viewsw').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; this.view = b.dataset.v;
+      $$('.viewsw button', root).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const t = this.$('.codetab'); t.classList.toggle('only-py', this.view === 'py'); t.classList.toggle('only-pc', this.view === 'pc');
+    });
+    this.bps = new Set();
+    if (hooks.breakpoints) root.querySelector('.codetab tbody').addEventListener('click', e => {
+      const td = e.target.closest('td.ln'); if (!td || !td.textContent) return;
+      const id = td.parentElement.dataset.id; this.bps.has(id) ? this.bps.delete(id) : this.bps.add(id); this.paintBps();
+    });
+    this.rebuild();
+  }
+  paintBps() {
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = this.bps.has(tr.dataset.id); tr.classList.toggle('bp', on); tr.querySelector('.ln').setAttribute('aria-pressed', on); });
+    if (this.hooks.onBp) this.hooks.onBp(this);
+  }
+  runToBp() {
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    // 斷點：在該行「執行之前」暫停 → 顯示上一步的狀態，並標示即將執行的行
+    let k = this.i + 1;
+    if (this.pauseLine != null) k = this.i + 2;
+    while (k < this.steps.length && !this.bps.has(this.steps[k].line)) k++;
+    if (this.bps.size === 0 || k >= this.steps.length) {
+      this.go(this.steps.length - 1);
+      this.$('.note').textContent = (this.bps.size === 0 ? '未設定斷點：先點選左邊的行號（出現 ●）。' : '之後再沒有經過斷點的步驟，') + '程式已執行到最後。';
+      return;
+    }
+    this.go(k - 1);
+    this.pauseLine = this.steps[k].line;
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = tr.dataset.id === this.pauseLine; tr.classList.toggle('pause', on); if (on) tr.querySelector('.gut').textContent = '⏸'; });
+    this.$('.note').textContent = `⏸ 在斷點暫停：第 ${this.lineNo[this.pauseLine]} 行「即將執行」，還未執行。右邊是此刻的變量，檢查後再按「⏩ 執行到斷點」繼續。`;
+  }
+  rebuild() {
+    this.stop();
+    this.p = this.getP();
+    this.rows = this.prog.rows(this.p).filter(Boolean);
+    this.cols = this.prog.cols(this.p);
+    this.steps = this.prog.run(this.p);
+    this.pred = this.prog.predict ? this.prog.predict(this.p) : null;
+    this.choice = null; this.skipPred = false;
+    // Python 行號
+    let n = 0; this.lineNo = {};
+    this.rows.forEach(r => { if (r.py !== '' || r.blank) { n++; this.lineNo[r.id] = n; } });
+    const tb = this.$('.codetab tbody');
+    tb.innerHTML = this.rows.map(r => `<tr data-id="${r.id}"><td class="gut"></td><td class="ln">${this.lineNo[r.id] || ''}</td><td class="py">${hlPy(r.py)}</td><td class="pc">${hlPc(r.pc || '')}</td></tr>`).join('');
+    // 追蹤表
+    const th = `<thead><tr><th>步</th><th>行</th>${this.cols.map(c => `<th>${esc(c)}</th>`).join('')}<th>輸出</th></tr></thead>`;
+    const body = this.steps.slice(1).map((s, i) => `<tr class="fut"><td>${i + 1}</td><td>${this.lineNo[s.line] || '–'}</td>${this.cols.map(c => {
+      const v = s.changed.includes(c) && c in s.vars ? s.vars[c] : ''; return `<td>${esc(v)}</td>`; }).join('')}<td class="${s.err ? 'er' : ''}">${esc(s.newOut.join(' ⏎ '))}</td></tr>`).join('');
+    this.$('.trace').innerHTML = th + '<tbody>' + body + '</tbody>';
+    this.renderPred();
+    if (this.hooks.breakpoints) { const valid = new Set(this.rows.map(r => r.id)); this.bps.forEach(b => { if (!valid.has(b)) this.bps.delete(b); }); this.paintBps(); }
+    this.go(0);
+  }
+  renderPred() {
+    const box = this.$('.st-pred');
+    if (!this.pred) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="predict"><div class="q">${this.pred.q}</div><div class="opts">${this.pred.options.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false">${esc(o.t)}</button>`).join('')}</div><div class="verdict" aria-live="polite"></div></div>`;
+    box.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      this.choice = +b.dataset.i;
+      $$('.opt', box).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const v = box.querySelector('.verdict'); v.className = 'verdict'; v.textContent = '已記下你的預測。現在逐行執行，看看結果。';
+      if (this.i === this.steps.length - 1) this.revealPred();
+    });
+  }
+  revealPred() {
+    if (!this.pred) return;
+    const v = this.$('.st-pred .verdict'); if (!v) return;
+    if (this.choice == null) { v.className = 'verdict'; v.textContent = '（你沒有作預測）' + (this.pred.options.find(o => o.ok) ? ` 正確答案：${this.pred.options.find(o => o.ok).t}` : ''); return; }
+    const o = this.pred.options[this.choice];
+    v.className = 'verdict ' + (o.ok ? 'ok' : 'no');
+    v.textContent = (o.ok ? '預測正確！' : '預測不正確。') + ' ' + (o.why || '');
+    o.ok ? Sound.ok() : Sound.bad();
+  }
+  step(d) {
+    if (d > 0 && this.i === 0 && this.pred && this.choice == null && !this.skipPred) {
+      this.skipPred = true;
+      const v = this.$('.st-pred .verdict'); if (v) { v.className = 'verdict'; v.textContent = '先作預測，再執行！（再按一次「下一步」可略過預測）'; }
+      return;
+    }
+    this.go(this.i + d);
+  }
+  go(i) {
+    i = Math.max(0, Math.min(this.steps.length - 1, i)); this.pauseLine = null; $$('.codetab tr.pause', this.root).forEach(tr => tr.classList.remove('pause'));
+    const moved = i !== this.i; this.i = i;
+    const s = this.steps[i];
+    // 程式碼高亮
+    $$('.codetab tbody tr', this.root).forEach(tr => {
+      const on = tr.dataset.id === s.line; tr.classList.toggle('cur', on && !s.err); tr.classList.toggle('err', on && !!s.err);
+      tr.querySelector('.gut').textContent = on ? (s.err ? '✘' : '▶') : '';
+    });
+    const cur = this.root.querySelector('.codetab tr.cur, .codetab tr.err');
+    if (cur && moved) { const box = this.root.querySelector('.codebox'); const top = cur.offsetTop - box.clientHeight / 2; if (box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, top); }
+    // 變量
+    const vb = this.$('.vars'); const keys = Object.keys(s.vars);
+    const order = this.cols.filter(c => keys.includes(c)).concat(keys.filter(k => !this.cols.includes(k)));
+    vb.innerHTML = order.length ? order.map(k => {
+      const lab = this.prog.varLabel ? this.prog.varLabel(k) : ''; const chg = s.changed.includes(k);
+      return `<div class="crate${chg ? ' chg' : ''}${chg && !REDUCED ? ' anim' : ''}"><div class="lbl">${esc(k)}${lab ? ' · ' + lab : ''}</div><div class="val">${esc(s.vars[k])}</div></div>`;
+    }).join('') : '<span class="empty">（未有任何變量）</span>';
+    // 輸出
+    const con = this.$('.console'); const old = s.out.length - s.newOut.length;
+    con.innerHTML = s.out.length ? s.out.map((o, k) => {
+      const er = /^(Traceback|\s+File|\w*Error)/.test(o) || (s.err && k >= old);
+      return `<div class="${er ? 'er' : ''} ${k >= old ? 'new' : ''}"><span class="pr">${er ? '✘' : '&gt;'}</span> ${esc(o)}</div>`;
+    }).join('') : '<span class="hint" style="color:#999">（未有輸出）</span>';
+    // 解說
+    const nt = this.$('.note'); nt.classList.toggle('err', !!s.err); nt.textContent = s.note || '';
+    // 追蹤表
+    $$('.trace tbody tr', this.root).forEach((tr, k) => { tr.classList.toggle('fut', k + 1 > i); tr.classList.toggle('cur', k + 1 === i); });
+    const ct = this.root.querySelector('.trace tr.cur'); const tw = this.$('.trace-wrap');
+    if (ct && moved) tw.scrollTop = Math.max(0, ct.offsetTop - tw.clientHeight + ct.offsetHeight + 8);
+    // 計數
+    this.$('.cnt').textContent = `第 ${i} / ${this.steps.length - 1} 步`;
+    this.root.querySelector('[data-a=prev]').disabled = i === 0;
+    this.root.querySelector('[data-a=next]').disabled = i === this.steps.length - 1;
+    if (moved && i > 0) Sound.step();
+    if (i === this.steps.length - 1 && moved) { this.revealPred(); if (s.err) Sound.bad(); }
+    if (this.hooks.onStep) this.hooks.onStep(s, i, this.steps, this);
+  }
+  play() {
+    if (this.i === this.steps.length - 1) this.go(0);
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    const b = this.root.querySelector('[data-a=play]'); b.setAttribute('aria-pressed', 'true'); b.textContent = '⏸ 暫停';
+    const tick = () => {
+      if (this.i >= this.steps.length - 1) { this.stop(); return; }
+      this.go(this.i + 1);
+      const sp = +this.root.querySelector('[data-a=speed]').value;
+      this.timer = setTimeout(tick, [0, 2000, 1400, 900, 550, 300][sp]);
+    };
+    this.timer = setTimeout(tick, 150);
+  }
+  stop() {
+    if (this.timer) clearTimeout(this.timer); this.timer = null;
+    const b = this.root && this.root.querySelector('[data-a=play]'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '⏵ 自動播放'; }
+  }
+}
+
+/* 拖放工具（滑鼠與觸控通用） */
+function makeDraggable(node, { onDrop, onTap, ghostClass = '' }) {
+  let sx, sy, ghost = null, active = false, pid = null;
+  node.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (node.dataset.locked === '1') return;
+    sx = e.clientX; sy = e.clientY; active = true; pid = e.pointerId;
+    try { node.setPointerCapture(pid); } catch (er) {}
+  });
+  node.addEventListener('pointermove', e => {
+    if (!active) return;
+    if (!ghost && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+      ghost = node.cloneNode(true); ghost.classList.add('ghost'); if (ghostClass) ghost.classList.add(ghostClass);
+      ghost.style.width = node.offsetWidth + 'px'; document.body.appendChild(ghost);
+    }
+    if (ghost) {
+      e.preventDefault();
+      ghost.style.left = (e.clientX - 20) + 'px'; ghost.style.top = (e.clientY - 20) + 'px';
+      const t = document.elementFromPoint(e.clientX, e.clientY); $$('.hov').forEach(x => x.classList.remove('hov'));
+      const slot = t && t.closest('[data-drop]'); if (slot) slot.classList.add('hov');
+    }
+  });
+  const end = e => {
+    if (!active) return; active = false;
+    try { node.releasePointerCapture(pid); } catch (er) {}
+    $$('.hov').forEach(x => x.classList.remove('hov'));
+    if (ghost) {
+      ghost.remove(); ghost = null;
+      const t = document.elementFromPoint(e.clientX, e.clientY); const slot = t && t.closest('[data-drop]');
+      if (slot && e.type === 'pointerup') onDrop(slot);
+    } else if (e.type === 'pointerup') onTap && onTap();
+  };
+  node.addEventListener('pointerup', end); node.addEventListener('pointercancel', end);
+  node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap && onTap(); } });
+}
+<\/script>
+<script>
+/* ================= 共用：音條、音效 ================= */
+const SCALE = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880, 1047, 1175, 1319];
+function noteOf(v, arr) { const s = [...new Set(arr)].sort((a, b) => a - b); const k = Math.max(0, s.indexOf(v)); return SCALE[Math.min(SCALE.length - 1, Math.round(k * (SCALE.length - 1) / Math.max(1, s.length - 1)))]; }
+function playNotes(vals, arr) { if (!Sound.on) return; vals.forEach((v, k) => setTimeout(() => Sound.beep(noteOf(v, arr), .22, 'sine', .1), k * 130)); }
+Sound.step = () => {};   // 本章改用音條音高
+function barsHTML(arr, st) {
+  st = st || {};
+  const lo = st.lo != null ? st.lo : Math.min(...arr, 0), hi = st.hi != null ? st.hi : Math.max(...arr, 1), span = hi - lo || 1;
+  const out = [];
+  arr.forEach((v, i) => {
+    if (st.divAt === i) out.push(`<div class="divider"><span>${esc(st.divLabel || '')}</span></div>`);
+    const sorted = st.sorted && st.sorted(i);
+    const cls = ['bar', sorted ? 'sorted' : '', st.cmp && st.cmp.includes(i) ? 'cmp' : '', st.swap && st.swap.includes(i) ? 'swap' : '', st.key === i ? 'key' : '', st.min === i ? 'min' : ''].join(' ');
+    let mark = '';
+    if (st.marks && st.marks[i]) mark = `<span class="mark ${st.marks[i][1] || ''}">${esc(st.marks[i][0])}</span>`;
+    else if (st.swap && st.swap.includes(i)) mark = '<span class="mark s">⇄ 互換</span>';
+    else if (st.cmp && st.cmp.includes(i)) mark = '<span class="mark c">比較</span>';
+    else if (st.key === i) mark = '<span class="mark k">鍵值 key</span>';
+    else if (st.min === i) mark = '<span class="mark">最小</span>';
+    out.push(`<div class="${cls}">${mark}<div class="b" style="height:${14 + 86 * (v - lo) / span}%">${esc(v)}</div><div class="ix">[${i}]</div></div>`);
+  });
+  if (st.divAt === arr.length) out.push(`<div class="divider"><span>${esc(st.divLabel || '')}</span></div>`);
+  return out.join('');
+}
+const PRESETS = { sorted: '1, 2, 3, 4, 5, 6', near: '1, 2, 4, 3, 5, 6', rev: '6, 5, 4, 3, 2, 1' };
+function randList(n, max) { const a = []; while (a.length < n) { const v = 1 + Math.floor(Math.random() * (max || 20)); if (!a.includes(v)) a.push(v); } return a; }
+function presetButtons(box, onPick) {
+  box.innerHTML = '<b>數據：</b>' + [['sorted', '已排序'], ['near', '接近排序'], ['rev', '反序'], ['rand', '隨機']].map(([k, t]) => `<button class="btn alt" data-pre="${k}">${t}</button>`).join('');
+  box.addEventListener('click', e => { const b = e.target.closest('[data-pre]'); if (b) onPick(b.dataset.pre); });
+}
+function presetValue(k, n) {
+  n = n || 6;
+  if (k === 'sorted') return Array.from({ length: n }, (_, i) => i + 1);
+  if (k === 'rev') return Array.from({ length: n }, (_, i) => n - i);
+  if (k === 'near') { const a = Array.from({ length: n }, (_, i) => i + 1); const k2 = Math.max(1, Math.floor(n / 2)); [a[k2 - 1], a[k2]] = [a[k2], a[k2 - 1]]; return a; }
+  return randList(n, Math.max(20, n * 2));
+}
+function sortHook(s, i, steps, st) {
+  const box = st.root.querySelector('.hook'); if (!s.bars) { box.innerHTML = ''; return; }
+  const c = s.cnt || {};
+  const passes = s.passes || [];
+  box.innerHTML = `<div class="counters"><span class="c">比較 ${c.c || 0} 次</span><span class="s">${esc(c.sLabel || '互換')} ${c.s || 0} 次</span><span>遍歷 ${c.p || 0} 次</span></div>
+    <div class="xylo"><div class="bars">${barsHTML(s.bars, s.st)}</div></div>
+    ${passes.length ? `<div style="overflow-x:auto"><table class="passtab"><tr><th>第幾次遍歷</th><th>遍歷後的列表</th><th>本次比較</th><th>本次${esc(c.sLabel || '互換')}</th></tr>${passes.map(p => `<tr><td>${p.p}</td><td>${esc(PY.list(p.arr.map(String)))}</td><td>${p.c}</td><td>${p.s}</td></tr>`).join('')}</table></div>` : ''}`;
+  if (s.cmpVals && i > 0 && st._lastI !== i) playNotes(s.cmpVals, s.bars);
+  st._lastI = i;
+}
+function listRow(name, list) { return { id: 'M1', py: `${name} = [${list.join(', ')}]`, pc: `${name} ← [${list.join(', ')}]` }; }
+
+/* ================= 7.1 ① 比較遊戲 ================= */
+let b71 = [5, 2, 8, 3, 9, 4], b71Pick = [], b71C = 0;
+function renderB71(st) {
+  $('#b71Bars').innerHTML = barsHTML(b71, Object.assign({ cmp: b71Pick }, st || {}));
+  $('#b71Cnt').innerHTML = `<span class="c">比較 ${b71C} 次</span>`;
+  $$('#b71Bars .bar').forEach((b, i) => { b.style.cursor = 'pointer'; b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', `索引 ${i} 數值 ${b71[i]}`); b.addEventListener('click', () => pickB71(i)); b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickB71(i); } }); });
+}
+function pickB71(i) {
+  if (b71Pick.includes(i)) b71Pick = b71Pick.filter(x => x !== i); else b71Pick.push(i);
+  if (b71Pick.length === 2) {
+    const [a, b] = b71Pick.slice().sort((x, y) => x - y); b71C++;
+    const va = b71[a], vb = b71[b];
+    $('#b71Note').textContent = `比較 notes[${a}] = ${va} 和 notes[${b}] = ${vb}：${va === vb ? '一樣高。' : (va < vb ? `${va} < ${vb}，以遞增次序來說，這一對的次序正確。` : `${va} > ${vb}，以遞增次序來說，這一對的次序錯了，需要調換。`)}`;
+    playNotes([va, vb], b71); renderB71({ marks: { [a]: [va < vb ? '較矮' : va > vb ? '較高' : '一樣', 'c'], [b]: [vb < va ? '較矮' : vb > va ? '較高' : '一樣', 'c'] } }); b71Pick = []; return;
+  }
+  $('#b71Note').textContent = '再點選一條音條。'; renderB71();
+}
+function initB71() {
+  renderB71();
+  $('#b71Asc').addEventListener('click', () => { b71 = b71.slice().sort((a, b) => a - b); b71Pick = []; renderB71({ sorted: () => true }); $('#b71Note').textContent = '遞增：由小到大，音階向上。'; playNotes(b71, b71); });
+  $('#b71Desc').addEventListener('click', () => { b71 = b71.slice().sort((a, b) => b - a); b71Pick = []; renderB71({ sorted: () => true }); $('#b71Note').textContent = '遞減：由大到小，音階向下。'; playNotes(b71, b71); });
+  $('#b71Shuf').addEventListener('click', () => { b71 = randList(6, 12); b71Pick = []; b71C = 0; renderB71(); $('#b71Note').textContent = '點選兩條音條作比較。'; });
+}
+function initB71b() {
+  $('#inplaceCode').innerHTML = hlPy('def bubble_sort(nums):\n    n = len(nums)\n    for i in range(n - 1):\n        for j in range(n - 1 - i):\n            if nums[j] > nums[j + 1]:\n                temp = nums[j]\n                nums[j] = nums[j + 1]\n                nums[j + 1] = temp\n    return nums\n\nnotes = [5, 1, 4]\nsorted_notes = bubble_sort(notes)\nprint(notes)\nprint(sorted_notes is notes)');
+  $('#inplaceOut').innerHTML = '<div><span class="pr">&gt;</span> [1, 4, 5]</div><div><span class="pr">&gt;</span> True</div>';
+  const r = () => { const n = clampInt($('#b71N').value, 2, 40, 8), w = n * (n - 1) / 2, w2 = 2 * n * (2 * n - 1) / 2; $('#b71Nv').textContent = `n = ${n}`;
+    $('#b71Cost').innerHTML = `<div class="counters"><span class="c">最壞情況比較 ${w} 次</span><span>n 加倍（${2 * n}）：${w2} 次（約 ${(w2 / w).toFixed(1)} 倍）</span><span>額外記憶體：幾個變量（不隨 n 改變）</span></div>`; };
+  $('#b71N').addEventListener('input', r); r();
+}
+
+/* ================= 7.2 冒泡排序 ================= */
+function bbP() { return { list: parseIntList($('#bbList').value, 10), early: $('#bbEarly').checked }; }
+const PROG_BB = {
+  rows(p) {
+    const r = [
+      { id: 'B1', py: 'def bubble_sort(nums):', pc: 'FUNCTION bubble_sort(nums)' },
+      { id: 'B2', py: '    n = len(nums)', pc: '  n ← LENGTH(nums)' },
+      { id: 'B3', py: '    for i in range(n - 1):', pc: '  FOR i ← 0 TO n - 2' }];
+    if (p.early) r.push({ id: 'B4', py: '        swapped = False', pc: '    swapped ← FALSE' });
+    r.push({ id: 'B5', py: '        for j in range(n - 1 - i):', pc: '    FOR j ← 0 TO n - 2 - i' },
+      { id: 'B6', py: '            if nums[j] > nums[j + 1]:', pc: '      IF nums[j] > nums[j + 1] THEN' },
+      { id: 'B7', py: '                nums[j], nums[j + 1] = nums[j + 1], nums[j]', pc: '        SWAP nums[j], nums[j + 1]' });
+    if (p.early) r.push({ id: 'B8', py: '                swapped = True', pc: '        swapped ← TRUE' });
+    r.push({ id: 'BE', py: '', pc: '      END IF\n    NEXT j' });
+    if (p.early) r.push({ id: 'B9', py: '        if not swapped:', pc: '    IF NOT swapped THEN' }, { id: 'B10', py: '            break', pc: '      EXIT FOR   // 提早停止' });
+    r.push({ id: 'BN', py: '', pc: '  NEXT i' }, { id: 'B11', py: '    return nums', pc: '  RETURN nums' }, { id: 'BF', py: '', pc: 'END FUNCTION' },
+      listRow('notes', p.list), { id: 'M2', py: 'bubble_sort(notes)', pc: 'bubble_sort(notes)' }, { id: 'M3', py: 'print(notes)', pc: 'OUTPUT notes' });
+    return r;
+  },
+  cols(p) { return p.early ? ['i', 'j', 'nums[j] > nums[j + 1]', 'swapped', 'nums'] : ['i', 'j', 'nums[j] > nums[j + 1]', 'nums']; },
+  run(p) {
+    const r = new Rec(), a = p.list.slice(), n = a.length; let C = 0, S = 0, P = 0, sortedFrom = n; const passes = [];
+    const X = (st, cmpVals) => ({ bars: a.slice(), st: Object.assign({ sorted: k => k >= sortedFrom, divAt: sortedFrom < n && sortedFrom > 0 ? sortedFrom : null, divLabel: '未排序 ┆ 已排序' }, st || {}), cnt: { c: C, s: S, p: P }, passes: passes.slice(), cmpVals });
+    const L = () => PY.list(a.map(String));
+    r.set('notes', L()); r.push('M1', '建立列表 notes。', X());
+    r.push('M2', '呼叫 bubble_sort(notes)；函數會直接修改這個列表（原地排序）。', X());
+    r.set('n', String(n)); r.set('nums', L()); r.push('B2', `n = ${n}。`, X());
+    for (let i = 0; i < n - 1; i++) {
+      P++; r.set('i', String(i)); r.push('B3', `第 ${i + 1} 次遍歷（i = ${i}）。`, X());
+      let swapped = false; const c0 = C, s0 = S;
+      if (p.early) { r.set('swapped', 'False'); r.push('B4', 'swapped 標記設為 False。', X()); }
+      for (let j = 0; j < n - 1 - i; j++) {
+        r.set('j', String(j)); r.push('B5', `j = ${j}：看相鄰的 nums[${j}] 和 nums[${j + 1}]。`, X({ cmp: [j, j + 1] }));
+        C++; const gt = a[j] > a[j + 1]; r.set('nums[j] > nums[j + 1]', PY.bool(gt));
+        r.push('B6', `${a[j]} > ${a[j + 1]} → ${PY.bool(gt)}。${gt ? '次序錯了，要互換。' : '次序正確，不用互換。'}`, X({ cmp: [j, j + 1] }, [a[j], a[j + 1]]));
+        if (gt) {
+          [a[j], a[j + 1]] = [a[j + 1], a[j]]; S++; swapped = true; r.set('nums', L());
+          r.push('B7', `互換：${a[j + 1]} 和 ${a[j]} 對調。`, X({ swap: [j, j + 1] }, [a[j], a[j + 1]]));
+          if (p.early) { r.set('swapped', 'True'); r.push('B8', '這次遍歷有互換，swapped = True。', X({ swap: [j, j + 1] })); }
+        }
+      }
+      sortedFrom = n - 1 - i;
+      if (i === n - 2) sortedFrom = 0;
+      passes.push({ p: P, arr: a.slice(), c: C - c0, s: S - s0 });
+      if (p.early) {
+        r.push('B9', `not swapped → ${PY.bool(!swapped)}。${swapped ? `最大的 ${a[n - 1 - i]} 已移到末端正確的位置。` : '這次遍歷完全沒有互換：列表已經排好！'}`, X());
+        if (!swapped) { sortedFrom = 0; r.push('B10', `提早停止，共 ${P} 次遍歷、${C} 次比較。`, X()); break; }
+      } else r.push('B5', `第 ${P} 次遍歷完成：未排序部分中最大的 ${a[n - 1 - i]} 已移到末端。`, X());
+    }
+    sortedFrom = 0;
+    r.push('B11', '傳回 nums。', X());
+    r.del('i', 'j', 'nums[j] > nums[j + 1]', 'swapped', 'n', 'nums'); r.set('notes', L());
+    r.print(L()); r.push('M3', `輸出排好的列表。共比較 ${C} 次、互換 ${S} 次、遍歷 ${P} 次。`, X());
+    return r.steps;
+  },
+  predict(p) {
+    const res = bubbleCount(p.list, p.early);
+    const n = p.list.length, raw = [res.p, n - 1, 1, n].map(x => ({ t: `${x} 次遍歷`, ok: x === res.p, why: x === res.p ? (p.early && res.p < n - 1 ? '某次遍歷沒有互換，便提早停止。' : `${p.early ? '' : '沒有提早停止，'}共做 n − 1 = ${n - 1} 次遍歷${p.early && res.p === n - 1 ? '（每次都有互換，或到最後一次才確定）' : ''}。`) : (x === 1 ? '只有已排序的數據配合提早停止，才會一次便停。' : x === n ? 'n 個項目最多只需 n − 1 次遍歷。' : p.early ? '要數到第一次「完全沒有互換」的遍歷。' : '沒有提早停止，一定做足 n − 1 次遍歷。') }));
+    const o = []; raw.forEach(x => { if (!o.some(y => y.t === x.t)) o.push(x); });
+    return { q: '冒泡排序會做多少次遍歷？', options: o };
+  }
+};
+function bubbleCount(list, early) { const a = list.slice(), n = a.length; let c = 0, s = 0, p = 0; for (let i = 0; i < n - 1; i++) { p++; let sw = false; for (let j = 0; j < n - 1 - i; j++) { c++; if (a[j] > a[j + 1]) { [a[j], a[j + 1]] = [a[j + 1], a[j]]; s++; sw = true; } } if (early && !sw) break; } return { c, s, p }; }
+
+/* ================= 7.3 插入排序 ================= */
+function insCount(list) { const a = list.slice(); let c = 0, s = 0; for (let i = 1; i < a.length; i++) { const key = a[i]; let j = i - 1; while (j >= 0) { c++; if (a[j] > key) { a[j + 1] = a[j]; s++; j--; } else break; } a[j + 1] = key; } return { c, s, p: Math.max(0, a.length - 1) }; }
+const PROG_IN = {
+  rows(p) {
+    return [
+      { id: 'I1', py: 'def insertion_sort(nums):', pc: 'FUNCTION insertion_sort(nums)' },
+      { id: 'I2', py: '    for i in range(1, len(nums)):', pc: '  FOR i ← 1 TO LENGTH(nums) - 1' },
+      { id: 'I3', py: '        key = nums[i]', pc: '    key ← nums[i]' },
+      { id: 'I4', py: '        j = i - 1', pc: '    j ← i - 1' },
+      { id: 'I5', py: '        while j >= 0 and nums[j] > key:', pc: '    WHILE j >= 0 AND nums[j] > key DO' },
+      { id: 'I6', py: '            nums[j + 1] = nums[j]', pc: '      nums[j + 1] ← nums[j]' },
+      { id: 'I7', py: '            j = j - 1', pc: '      j ← j - 1' },
+      { id: 'IE', py: '', pc: '    END WHILE' },
+      { id: 'I8', py: '        nums[j + 1] = key', pc: '    nums[j + 1] ← key' },
+      { id: 'IN', py: '', pc: '  NEXT i' },
+      { id: 'I9', py: '    return nums', pc: '  RETURN nums' },
+      { id: 'IF', py: '', pc: 'END FUNCTION' },
+      listRow('notes', p.list), { id: 'M2', py: 'insertion_sort(notes)', pc: 'insertion_sort(notes)' }, { id: 'M3', py: 'print(notes)', pc: 'OUTPUT notes' }];
+  },
+  cols() { return ['i', 'key', 'j', 'nums']; },
+  run(p) {
+    const r = new Rec(), a = p.list.slice(), n = a.length; let C = 0, S = 0, P = 0, sortedTo = Math.min(1, n); const passes = [];
+    const X = (st, cmpVals) => ({ bars: a.slice(), st: Object.assign({ sorted: k => k < sortedTo, divAt: sortedTo > 0 && sortedTo < n ? sortedTo : null, divLabel: '已排序 ┆ 未排序' }, st || {}), cnt: { c: C, s: S, p: P, sLabel: '移動' }, passes: passes.slice(), cmpVals });
+    const L = () => PY.list(a.map(String));
+    r.set('notes', L()); r.push('M1', '建立列表 notes。', X());
+    r.push('M2', '呼叫 insertion_sort(notes)。第一個項目自己便是「已排序部分」。', X());
+    r.set('nums', L()); r.push('I1', '進入函數。', X());
+    for (let i = 1; i < n; i++) {
+      P++; const c0 = C, s0 = S;
+      r.set('i', String(i)); r.push('I2', `i = ${i}：下一個要插入的是 nums[${i}]。`, X());
+      const key = a[i]; r.set('key', String(key)); r.push('I3', `提起鍵值 key = ${key}。`, X({ key: i }));
+      let j = i - 1, hole = i; r.set('j', String(j)); r.push('I4', `j = ${j}，由已排序部分的最右邊開始比較。`, X({ key: hole }));
+      while (true) {
+        if (j < 0) { r.push('I5', 'j >= 0 → False：已到最左邊，停止。', X({ key: hole })); break; }
+        C++; const gt = a[j] > key;
+        r.push('I5', `j >= 0 而且 nums[${j}] > key → ${a[j]} > ${key} → ${PY.bool(gt)}。${gt ? '這條較高，要向右讓開一格。' : '找到位置了。'}`, X({ key: hole, cmp: [j] }, [a[j], key]));
+        if (!gt) break;
+        a[j + 1] = a[j]; S++; hole = j; r.set('nums', L()); r.push('I6', `nums[${j + 1}] = nums[${j}]：${a[j + 1]} 向右移一格。`, X({ key: hole, swap: [j + 1] }));
+        j--; r.set('j', String(j)); r.push('I7', `j = ${j}。`, X({ key: hole }));
+      }
+      a[j + 1] = key; sortedTo = i + 1; r.set('nums', L());
+      passes.push({ p: P, arr: a.slice(), c: C - c0, s: S - s0 });
+      r.push('I8', `nums[${j + 1}] = key：把 ${key} 放進位置 ${j + 1}。已排序部分增加到 ${i + 1} 個。`, X({ marks: { [j + 1]: ['放入', 'k'] } }));
+    }
+    sortedTo = n;
+    r.push('I9', '傳回 nums。', X());
+    r.del('i', 'key', 'j', 'nums'); r.set('notes', L());
+    r.print(L()); r.push('M3', `輸出。共比較 ${C} 次、移動 ${S} 次、遍歷 ${P} 次。`, X());
+    return r.steps;
+  },
+  predict(p) {
+    const res = insCount(p.list), n = p.list.length;
+    const raw = [res.c, n - 1, n * (n - 1) / 2, 0].map(x => ({ t: `${x} 次比較`, ok: x === res.c, why: x === res.c ? `每個鍵值與左邊較大的項目逐一比較，共 ${res.c} 次。` : (x === n - 1 ? '只有已排序的數據，每個鍵值才只需比較一次。' : x === 0 ? '每個鍵值至少要和左邊比較一次。' : '這是最壞情況（反序）的次數。') }));
+    const o = []; raw.forEach(x => { if (!o.some(y => y.t === x.t)) o.push(x); });
+    return { q: '插入排序共要比較多少次（nums[j] > key 被計算的次數）？', options: o };
+  }
+};
+
+/* ================= 7.4 選擇排序 ================= */
+function selCount(list) { const a = list.slice(), n = a.length; let c = 0, s = 0; for (let i = 0; i < n - 1; i++) { let m = i; for (let j = i + 1; j < n; j++) { c++; if (a[j] < a[m]) m = j; } if (m !== i) { [a[i], a[m]] = [a[m], a[i]]; s++; } } return { c, s, p: Math.max(0, n - 1) }; }
+const PROG_SE = {
+  rows(p) {
+    return [
+      { id: 'S1', py: 'def selection_sort(nums):', pc: 'FUNCTION selection_sort(nums)' },
+      { id: 'S2', py: '    n = len(nums)', pc: '  n ← LENGTH(nums)' },
+      { id: 'S3', py: '    for i in range(n - 1):', pc: '  FOR i ← 0 TO n - 2' },
+      { id: 'S4', py: '        min_idx = i', pc: '    min_idx ← i' },
+      { id: 'S5', py: '        for j in range(i + 1, n):', pc: '    FOR j ← i + 1 TO n - 1' },
+      { id: 'S6', py: '            if nums[j] < nums[min_idx]:', pc: '      IF nums[j] < nums[min_idx] THEN' },
+      { id: 'S7', py: '                min_idx = j', pc: '        min_idx ← j' },
+      { id: 'SE', py: '', pc: '      END IF\n    NEXT j' },
+      { id: 'S8', py: '        if min_idx != i:', pc: '    IF min_idx ≠ i THEN' },
+      { id: 'S9', py: '            nums[i], nums[min_idx] = nums[min_idx], nums[i]', pc: '      SWAP nums[i], nums[min_idx]' },
+      { id: 'SN', py: '', pc: '    END IF\n  NEXT i' },
+      { id: 'S10', py: '    return nums', pc: '  RETURN nums' },
+      { id: 'SF', py: '', pc: 'END FUNCTION' },
+      listRow('notes', p.list), { id: 'M2', py: 'selection_sort(notes)', pc: 'selection_sort(notes)' }, { id: 'M3', py: 'print(notes)', pc: 'OUTPUT notes' }];
+  },
+  cols() { return ['i', 'j', 'min_idx', 'nums']; },
+  run(p) {
+    const r = new Rec(), a = p.list.slice(), n = a.length; let C = 0, S = 0, P = 0, sortedTo = 0; const passes = [];
+    const X = (st, cmpVals) => ({ bars: a.slice(), st: Object.assign({ sorted: k => k < sortedTo, divAt: sortedTo > 0 && sortedTo < n ? sortedTo : null, divLabel: '已排序 ┆ 未排序' }, st || {}), cnt: { c: C, s: S, p: P }, passes: passes.slice(), cmpVals });
+    const L = () => PY.list(a.map(String));
+    r.set('notes', L()); r.push('M1', '建立列表 notes。', X());
+    r.push('M2', '呼叫 selection_sort(notes)。', X());
+    r.set('n', String(n)); r.set('nums', L()); r.push('S2', `n = ${n}。`, X());
+    for (let i = 0; i < n - 1; i++) {
+      P++; const c0 = C, s0 = S;
+      r.set('i', String(i)); r.push('S3', `第 ${i + 1} 輪：要找出放在索引 ${i} 的最小值。`, X());
+      let m = i; r.set('min_idx', String(m)); r.push('S4', `先假設 nums[${i}] = ${a[i]} 最小。`, X({ min: m }));
+      for (let j = i + 1; j < n; j++) {
+        r.set('j', String(j)); r.push('S5', `j = ${j}。`, X({ min: m, cmp: [j] }));
+        C++; const lt = a[j] < a[m];
+        r.push('S6', `${a[j]} < ${a[m]} → ${PY.bool(lt)}。`, X({ min: m, cmp: [j, m] }, [a[j], a[m]]));
+        if (lt) { m = j; r.set('min_idx', String(m)); r.push('S7', `新的最小值：nums[${j}] = ${a[j]}。`, X({ min: m })); }
+      }
+      const need = m !== i;
+      r.push('S8', `min_idx != i → ${m} != ${i} → ${PY.bool(need)}。${need ? '' : '最小值已在正確位置，不用互換。'}`, X({ min: m }));
+      if (need) { [a[i], a[m]] = [a[m], a[i]]; S++; r.set('nums', L()); r.push('S9', `把最小的 ${a[i]} 與未排序部分的第一個項目互換。`, X({ swap: [i, m] }, [a[i], a[m]])); }
+      sortedTo = i + 1; if (i === n - 2) sortedTo = n;
+      passes.push({ p: P, arr: a.slice(), c: C - c0, s: S - s0 });
+    }
+    sortedTo = n;
+    r.push('S10', '傳回 nums。', X());
+    r.del('i', 'j', 'min_idx', 'n', 'nums'); r.set('notes', L());
+    r.print(L()); r.push('M3', `輸出。共比較 ${C} 次、互換 ${S} 次（最多 n − 1 = ${Math.max(0, n - 1)} 次）。`, X());
+    return r.steps;
+  },
+  predict(p) {
+    const res = selCount(p.list), n = p.list.length;
+    const raw = [res.s, n - 1, 0, res.c].map(x => ({ t: `${x} 次互換`, ok: x === res.s, why: x === res.s ? `每輪最多互換一次；最小值已在原位的那些輪不用互換。共 ${res.s} 次。` : (x === n - 1 ? (res.s < n - 1 ? '有些輪的最小值已在正確位置，不用互換。' : '') : x === 0 ? '數據不是已排序的，總要互換。' : '這是比較次數，不是互換次數。') }));
+    const o = []; raw.forEach(x => { if (!o.some(y => y.t === x.t)) o.push(x); });
+    return { q: '選擇排序共要互換多少次？', options: o };
+  }
+};
+let bbStepper, inStepper, seStepper;
+function initSorts() {
+  bbStepper = new Stepper($('#bbStepper'), PROG_BB, bbP, { onStep: sortHook, wide: true });
+  inStepper = new Stepper($('#inStepper'), PROG_IN, () => ({ list: parseIntList($('#inList').value, 10) }), { onStep: sortHook, wide: true });
+  seStepper = new Stepper($('#seStepper'), PROG_SE, () => ({ list: parseIntList($('#seList').value, 10) }), { onStep: sortHook, wide: true });
+  [['bb', bbStepper], ['in', inStepper], ['se', seStepper]].forEach(([k, st]) => {
+    presetButtons($(`.presets[data-for="${k}"]`), pre => { $(`#${k}List`).value = presetValue(pre, 6).join(', '); st.rebuild(); });
+    $(`#${k}List`).addEventListener('change', () => st.rebuild());
+  });
+  $('#bbEarly').addEventListener('change', () => bbStepper.rebuild());
+}
+
+/* ================= 7.5 ① 三種排序並排 ================= */
+function events(algo, list) {
+  const a = list.slice(), n = a.length, ev = []; let c = 0, s = 0, p = 0;
+  const push = (cmp, sw, sortedFn, div) => ev.push({ arr: a.slice(), cmp, sw, c, s, p, sorted: sortedFn, div });
+  if (algo === 'bb') { let from = n; for (let i = 0; i < n - 1; i++) { p++; let sw = false; for (let j = 0; j < n - 1 - i; j++) { c++; const gt = a[j] > a[j + 1]; if (gt) { [a[j], a[j + 1]] = [a[j + 1], a[j]]; s++; sw = true; } const f = from; push([j, j + 1], gt, k => k >= f, f); } from = n - 1 - i; if (!sw) { from = 0; break; } } push(null, false, () => true, null); }
+  if (algo === 'in') { for (let i = 1; i < n; i++) { p++; const key = a[i]; let j = i - 1; while (j >= 0) { c++; const gt = a[j] > key; if (gt) { a[j + 1] = a[j]; s++; a[j] = key; } const t = i; push([j, j + 1], gt, k => k <= t, t + 1); if (!gt) break; j--; } a[j + 1] = key; } push(null, false, () => true, null); }
+  if (algo === 'se') { for (let i = 0; i < n - 1; i++) { p++; let m = i; for (let j = i + 1; j < n; j++) { c++; if (a[j] < a[m]) m = j; const t = i; push([j, m], false, k => k < t, t); } if (m !== i) { [a[i], a[m]] = [a[m], a[i]]; s++; const t = i; push(null, true, k => k <= t, t + 1); } } push(null, false, () => true, null); }
+  return ev;
+}
+let RC7 = null, rc7Timer = null;
+function rc7Setup(pre) {
+  clearTimeout(rc7Timer); rc7Timer = null; $('#rcPlay').textContent = '⏵ 自動播放';
+  const n = +$('#rcN').value;
+  const list = presetValue(pre || (RC7 && RC7.pre) || 'rand', n);
+  RC7 = { pre: pre || (RC7 && RC7.pre) || 'rand', list, ev: { bb: events('bb', list), in: events('in', list), se: events('se', list) }, k: 0 };
+  rc7Render();
+}
+function rc7Render() {
+  const names = { bb: '冒泡（提早停止）', in: '插入', se: '選擇' }, sl = { bb: '互換', in: '移動', se: '互換' };
+  $('#rcBox').innerHTML = ['bb', 'in', 'se'].map(k => {
+    const ev = RC7.ev[k], idx = Math.min(RC7.k, ev.length - 1), e = RC7.k === 0 ? { arr: RC7.list, cmp: null, c: 0, s: 0, p: 0, sorted: () => false } : ev[idx], done = RC7.k >= ev.length;
+    return `<div><h4><span>${names[k]}</span>${done ? '<span class="stamp ok">✔ 完成</span>' : ''}</h4><div class="xylo"><div class="bars">${barsHTML(e.arr, { cmp: e.cmp || [], sorted: e.sorted })}</div></div>
+      <div class="counters"><span class="c">比較 ${e.c}</span><span class="s">${sl[k]} ${e.s}</span><span>遍歷 ${e.p}</span></div></div>`;
+  }).join('');
+}
+function rc7Step() { const max = Math.max(...Object.values(RC7.ev).map(e => e.length)); if (RC7.k >= max) return true; RC7.k++; rc7Render(); const e = RC7.ev.bb[Math.min(RC7.k - 1, RC7.ev.bb.length - 1)]; if (e.cmp) playNotes([e.arr[e.cmp[0]]], e.arr); return RC7.k >= max; }
+function initRace7() {
+  presetButtons($('.presets[data-for="rc"]'), pre => rc7Setup(pre));
+  $('#rcN').addEventListener('change', () => rc7Setup());
+  rc7Setup('rand');
+  $('#rcStep').addEventListener('click', () => { clearTimeout(rc7Timer); rc7Timer = null; $('#rcPlay').textContent = '⏵ 自動播放'; rc7Step(); });
+  $('#rcReset').addEventListener('click', () => { RC7.k = 0; clearTimeout(rc7Timer); rc7Timer = null; $('#rcPlay').textContent = '⏵ 自動播放'; rc7Render(); });
+  $('#rcPlay').addEventListener('click', () => {
+    if (rc7Timer) { clearTimeout(rc7Timer); rc7Timer = null; $('#rcPlay').textContent = '⏵ 自動播放'; return; }
+    if (REDUCED) { while (!rc7Step()); return; }
+    $('#rcPlay').textContent = '⏸ 暫停';
+    const loop = () => { if (rc7Step()) { rc7Timer = null; $('#rcPlay').textContent = '⏵ 自動播放'; } else rc7Timer = setTimeout(loop, 260); };
+    loop();
+  });
+}
+
+/* ================= 7.5 ② 增長趨勢 ================= */
+const GN = [5, 10, 20, 40, 80];
+function seeded(seed) { let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
+function grData(type, n) {
+  if (type === 'sorted') return Array.from({ length: n }, (_, i) => i + 1);
+  if (type === 'rev') return Array.from({ length: n }, (_, i) => n - i);
+  const rnd = seeded(n * 7 + 3), a = Array.from({ length: n }, (_, i) => i + 1);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function renderGrowth() {
+  const type = $('#grType').value;
+  const rows = GN.map(n => { const d = grData(type, n); return { n, bb: bubbleCount(d, true).c, in: insCount(d).c, se: selCount(d).c }; });
+  const W = 520, H = 330, l = 56, rg = 92, t = 22, b = 40, ymax = Math.max(...rows.map(r => Math.max(r.bb, r.in, r.se)), 10);
+  const X = n => l + n / 80 * (W - l - rg), Y = v => t + (1 - v / ymax) * (H - t - b);
+  const S = [['bb', '冒泡', (x, y) => `<circle cx="${x}" cy="${y}" r="5" fill="#3b2a6b"/>`, ''], ['in', '插入', (x, y) => `<rect x="${x - 5}" y="${y - 5}" width="10" height="10" fill="#e4572e"/>`, '7 4'], ['se', '選擇', (x, y) => `<path d="M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z" fill="#1d6b3c"/>`, '2 4']];
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="比較次數與 n 的關係">`;
+  for (let k = 0; k <= 4; k++) { const v = Math.round(ymax * k / 4); g += `<line x1="${l}" x2="${W - rg}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ece4f6"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#22183a">${v}</text>`; }
+  GN.forEach(n => { g += `<text x="${X(n)}" y="${H - b + 18}" text-anchor="middle" font-size="12" fill="#22183a">${n}</text>`; });
+  g += `<line x1="${l}" x2="${l}" y1="${t}" y2="${H - b}" stroke="#22183a" stroke-width="2"/><line x1="${l}" x2="${W - rg}" y1="${H - b}" y2="${H - b}" stroke="#22183a" stroke-width="2"/>`;
+  g += `<text x="${(l + W - rg) / 2}" y="${H - 4}" text-anchor="middle" font-size="13" fill="#22183a">列表大小 n</text><text x="14" y="${(t + H - b) / 2}" transform="rotate(-90 14 ${(t + H - b) / 2})" text-anchor="middle" font-size="13" fill="#22183a">比較次數</text>`;
+  const labs = [];
+  S.forEach(([k, name, mk, dash]) => { const pts = rows.map(r => [X(r.n), Y(r[k])]); g += `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#22183a" stroke-width="2.5" stroke-dasharray="${dash}"/>` + pts.map(p => mk(p[0], p[1])).join(''); labs.push({ name, y: Y(rows[rows.length - 1][k]) + 4 }); });
+  labs.sort((a, b) => a.y - b.y); for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 15) labs[k].y = labs[k - 1].y + 15;
+  labs.forEach(o => { g += `<text x="${W - rg + 8}" y="${o.y}" font-size="13" font-weight="700" fill="#22183a">${o.name}</text>`; });
+  $('#grChart').innerHTML = g + '</svg><div class="hint">● 冒泡（提早停止，實線）　■ 插入（長虛線）　▲ 選擇（短虛線）</div>';
+  $('#grTable').innerHTML = `<thead><tr><th>n</th><th>冒泡</th><th>插入</th><th>選擇</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r.n}</td><td>${r.bb}</td><td>${r.in}</td><td>${r.se}</td></tr>`).join('')}</tbody>`;
+}
+function initGrowth() { $('#grType').addEventListener('change', renderGrowth); renderGrowth(); }
+
+/* ================= 7.5 ③ 情境 ================= */
+const OPTS7 = ['冒泡排序法', '插入排序法', '選擇排序法', '合併／快速排序法'];
+const SCN7 = [
+  { q: '班主任的成績表本來已按學號排好，只有兩三位同學的位置錯了，要重新排好。', ans: 1, why: ['冒泡排序可以，但每次只能把項目移動一格，接近排序時仍不及插入排序直接。', '接近完成排序的列表：每個鍵值只需比較一兩次，接近 O(n)。', '選擇排序無論數據如何都要 O(n²) 次比較。', '數據量小而且接近排好，不需要動用分治算法。'] },
+  { q: '數據儲存在寫入次數有限的記憶體（例如閃存），希望寫入（互換）次數越少越好。', ans: 2, why: ['冒泡排序可能互換很多次（反序時約 n²/2 次）。', '插入排序要不斷移動項目，寫入次數多。', '選擇排序最多只互換 n − 1 次——寫入記憶體成本較高時最合適。', '合併排序需要額外的記憶體來合併，寫入次數也不少。'] },
+  { q: '老師在課堂上示範排序的概念，並想順便檢查一個列表是否已經排好。', ans: 0, why: ['冒泡排序概念最簡單，適合教學；配合提早停止，對已排序的列表一次遍歷便能確認。', '插入排序也可以，但課本把「教學用途；檢測已排序的列表」列為冒泡排序的最佳情境。', '選擇排序無論如何都要比較 n(n − 1)/2 次，不能快速檢查。', '分治算法較複雜，不適合用來示範基本概念。'] },
+  { q: '要把 100 萬條隨機次序的交易記錄排序。', ans: 3, why: ['冒泡排序 O(n²)：約 5 × 10¹¹ 次比較，太慢。', '插入排序對隨機的大型數據是 O(n²)，太慢。', '選擇排序 O(n²)，太慢。', '合併排序及快速排序是分治算法，約 n log n ≈ 2 × 10⁷ 次，對大型數據集快得多。'] }
+];
+function initScn7() {
+  $('#scnBox').innerHTML = SCN7.map((s, i) => `<div class="cmt" data-i="${i}"><b>${esc(s.q)}</b><div class="copts" style="display:flex;gap:.4rem;flex-wrap:wrap">${OPTS7.map((o, j) => `<button class="opt" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div><div class="why" aria-live="polite"></div></div>`).join('');
+  $('#scnBox').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return; const card = b.closest('.cmt'), s = SCN7[+card.dataset.i], j = +b.dataset.j, ok = j === s.ans;
+    $$('.opt', card).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const w = card.querySelector('.why'); w.className = 'why ' + (ok ? 'ok' : 'no'); w.textContent = s.why[j]; ok ? Sound.ok() : Sound.bad();
+  });
+}
+
+/* ================= 7.6 合併兩個列表 ================= */
+const PROG_MG = {
+  rows(p) {
+    return [
+      { id: 'G1', py: 'def merge(a, b):', pc: 'FUNCTION merge(a, b)' },
+      { id: 'G2', py: '    result = []', pc: '  result ← []' },
+      { id: 'G3', py: '    i = 0', pc: '  i ← 0' },
+      { id: 'G4', py: '    j = 0', pc: '  j ← 0' },
+      { id: 'G5', py: '    while i < len(a) and j < len(b):', pc: '  WHILE i < LENGTH(a) AND j < LENGTH(b) DO' },
+      { id: 'G6', py: '        if a[i] <= b[j]:', pc: '    IF a[i] <= b[j] THEN' },
+      { id: 'G7', py: '            result.append(a[i])', pc: '      APPEND a[i] TO result' },
+      { id: 'G8', py: '            i = i + 1', pc: '      i ← i + 1' },
+      { id: 'G9', py: '        else:', pc: '    ELSE' },
+      { id: 'G10', py: '            result.append(b[j])', pc: '      APPEND b[j] TO result' },
+      { id: 'G11', py: '            j = j + 1', pc: '      j ← j + 1' },
+      { id: 'GE', py: '', pc: '    END IF\n  END WHILE' },
+      { id: 'G12', py: '    while i < len(a):', pc: '  WHILE i < LENGTH(a) DO' },
+      { id: 'G13', py: '        result.append(a[i])', pc: '    APPEND a[i] TO result' },
+      { id: 'G14', py: '        i = i + 1', pc: '    i ← i + 1' },
+      { id: 'G15', py: '    while j < len(b):', pc: '  WHILE j < LENGTH(b) DO' },
+      { id: 'G16', py: '        result.append(b[j])', pc: '    APPEND b[j] TO result' },
+      { id: 'G17', py: '        j = j + 1', pc: '    j ← j + 1' },
+      { id: 'G18', py: '    return result', pc: '  RETURN result' },
+      { id: 'GF', py: '', pc: 'END FUNCTION' },
+      { id: 'M1', py: `print(merge([${p.a.join(', ')}], [${p.b.join(', ')}]))`, pc: `OUTPUT merge([${p.a.join(', ')}], [${p.b.join(', ')}])` }];
+  },
+  cols() { return ['i', 'j', 'a[i]', 'b[j]', 'result']; },
+  run(p) {
+    const r = new Rec(), A = p.a, B = p.b, res = []; let i = 0, j = 0, C = 0;
+    const X = o => ({ mg: Object.assign({ A, B, res: res.slice(), i, j, C }, o || {}) });
+    const R = () => PY.list(res.map(String));
+    r.push('M1', `呼叫 merge(a, b)：a 有 ${A.length} 個、b 有 ${B.length} 個。`, X());
+    r.set('result', '[]'); r.push('G2', 'result 由空列表開始。', X());
+    r.set('i', '0'); r.push('G3', 'i 指着 a 的第一個。', X());
+    r.set('j', '0'); r.push('G4', 'j 指着 b 的第一個。', X());
+    while (true) {
+      const go = i < A.length && j < B.length;
+      r.push('G5', `i < ${A.length} 而且 j < ${B.length} → ${PY.bool(go)}。${go ? '' : '其中一隊已用完。'}`, X());
+      if (!go) break;
+      r.set('a[i]', String(A[i])); r.set('b[j]', String(B[j])); C++;
+      const le = A[i] <= B[j];
+      r.push('G6', `a[${i}] <= b[${j}] → ${A[i]} <= ${B[j]} → ${PY.bool(le)}。`, X({ cmp: true }));
+      if (le) { res.push(A[i]); r.set('result', R()); r.push('G7', `把 ${A[i]} 放進 result。`, X({ took: 'a' })); i++; r.set('i', String(i)); r.push('G8', `i 前進到 ${i}。`, X()); }
+      else { r.push('G9', '否則。', X({ cmp: true })); res.push(B[j]); r.set('result', R()); r.push('G10', `把 ${B[j]} 放進 result。`, X({ took: 'b' })); j++; r.set('j', String(j)); r.push('G11', `j 前進到 ${j}。`, X()); }
+    }
+    r.del('a[i]', 'b[j]');
+    while (true) {
+      const go = i < A.length; r.push('G12', `i < ${A.length} → ${PY.bool(go)}。${go ? 'a 還有剩，全部抄過去。' : ''}`, X()); if (!go) break;
+      res.push(A[i]); r.set('result', R()); r.push('G13', `抄 ${A[i]}。`, X({ took: 'a' })); i++; r.set('i', String(i)); r.push('G14', `i = ${i}。`, X());
+    }
+    while (true) {
+      const go = j < B.length; r.push('G15', `j < ${B.length} → ${PY.bool(go)}。${go ? 'b 還有剩，全部抄過去。' : ''}`, X()); if (!go) break;
+      res.push(B[j]); r.set('result', R()); r.push('G16', `抄 ${B[j]}。`, X({ took: 'b' })); j++; r.set('j', String(j)); r.push('G17', `j = ${j}。`, X());
+    }
+    r.push('G18', `傳回 result：共放了 ${res.length} 個 = M + N = ${A.length} + ${B.length}。`, X());
+    r.print(R()); r.push('M1', `輸出合併結果。比較 ${C} 次，放入 ${res.length} 次。`, X());
+    return r.steps;
+  },
+  predict(p) {
+    const m = [...p.a, ...p.b].sort((x, y) => x - y);
+    const raw = [{ t: PY.list(m.map(String)), ok: true, why: '兩個已排序的列表合併後，仍然由小到大排列。' }, { t: PY.list([...p.a, ...p.b].map(String)), ok: false, why: '合併不是把 b 直接接在 a 後面；每次都要比較兩隊最前的項目。' }, { t: PY.list([...p.b, ...p.a].map(String)), ok: false, why: '合併不是直接把兩個列表接起來。' }];
+    const o = []; raw.forEach(x => { if (!o.some(y => y.t === x.t)) o.push(x); });
+    return { q: '程式會輸出甚麼？', options: o };
+  }
+};
+function mgHook(s, i, steps, st) {
+  const box = st.root.querySelector('.hook'); if (!s.mg) { box.innerHTML = ''; return; }
+  const m = s.mg;
+  const HI = Math.max(1, ...m.A, ...m.B), BX = h => `<div class="bars" style="height:7.5rem;margin:0">${h}</div>`;
+  const row = (name, arr, ptr, ptrName, from) => `<div class="mrow"><span class="mlabel">${name}</span>${arr.length ? BX(barsHTML(arr, { lo: Math.min(0, ...m.A, ...m.B), hi: HI,  sorted: k => k < ptr, cmp: m.cmp && ptr < arr.length ? [ptr] : [], marks: ptr < arr.length ? { [ptr]: [ptrName + ' ↓', 'c'] } : {} })) : '<span class="hint" style="color:#f3e3cc">（空）</span>'}</div>`;
+  box.innerHTML = `<div class="counters"><span class="c">比較 ${m.C} 次</span><span>已放入 result ${m.res.length} / ${m.A.length + m.B.length}</span></div>
+    <div class="xylo" style="display:grid;gap:2.4rem">${row('a', m.A, m.i, 'i')}${row('b', m.B, m.j, 'j')}<div class="mrow"><span class="mlabel">result</span>${m.res.length ? BX(barsHTML(m.res, { lo: Math.min(0, ...m.A, ...m.B), hi: HI, sorted: () => true, marks: m.took ? { [m.res.length - 1]: ['新放入', 's'] } : {} })) : '<span class="hint" style="color:#f3e3cc">（空）</span>'}</div></div>
+    <p class="hint">紫色＝已放進 result 的項目；${esc('i、j')} 指着的是下一個要比較的項目。</p>`;
+}
+let mgStepper;
+function initMerge() {
+  const P = () => { const a = parseIntList($('#mgA').value, 6).sort((x, y) => x - y), b = parseIntList($('#mgB').value, 6).sort((x, y) => x - y); return { a, b }; };
+  mgStepper = new Stepper($('#mgStepper'), PROG_MG, P, { onStep: mgHook, wide: true, traceOpen: true });
+  ['#mgA', '#mgB'].forEach(s => $(s).addEventListener('change', () => { const v = parseIntList($(s).value, 6).sort((x, y) => x - y); $(s).value = v.join(', '); mgStepper.rebuild(); }));
+}
+
+/* ================= 7.7 分治樹（認識） ================= */
+const DC_DATA = [38, 27, 43, 3, 9, 82, 10, 5];
+let dcMode = 'merge', dcK = 0;
+function mergeLevels(a) {
+  const down = [[a]]; let cur = [a];
+  while (cur.some(g => g.length > 1)) { cur = cur.flatMap(g => g.length > 1 ? [g.slice(0, Math.ceil(g.length / 2)), g.slice(Math.ceil(g.length / 2))] : [g]); down.push(cur); }
+  const up = []; let lv = cur.map(g => g.slice());
+  while (lv.length > 1) { const nx = []; for (let k = 0; k < lv.length; k += 2) nx.push(k + 1 < lv.length ? [...lv[k], ...lv[k + 1]].sort((x, y) => x - y) : lv[k]); lv = nx; up.push(lv); }
+  return down.map((l, k) => ({ groups: l, label: k === 0 ? '原本的列表' : `拆開：第 ${k} 層`, note: k === 0 ? '合併排序：先把列表一半一半地拆開。' : `把每組拆成兩半。${l.every(g => g.length === 1) ? '每組只剩 1 個——1 個項目本身已排好。' : ''}` }))
+    .concat(up.map((l, k) => ({ groups: l, label: `合起：第 ${k + 1} 次合併`, note: '用 7.6 的方法，把兩組已排序的音條合併成一組。' + (l.length === 1 ? '全部合併完成！' : '') })));
+}
+function quickLevels(a) {
+  const levels = [{ groups: [{ v: a, pv: null }], label: '原本的列表', note: '快速排序：揀一個基準（pivot，這裏用第一個），把較小的放左邊、較大的放右邊。' }];
+  let cur = [{ v: a }];
+  while (cur.some(g => g.v.length > 1)) {
+    const nx = [];
+    cur.forEach(g => { if (g.v.length <= 1) { nx.push({ v: g.v, done: true }); return; } const p = g.v[0], L = g.v.slice(1).filter(x => x < p), R = g.v.slice(1).filter(x => x >= p); if (L.length) nx.push({ v: L }); nx.push({ v: [p], pv: true, done: true }); if (R.length) nx.push({ v: R }); });
+    cur = nx; levels.push({ groups: cur.map(g => ({ v: g.v, pv: g.pv })), label: `第 ${levels.length} 層分割`, note: '每組以第一個作基準（橙色）分成「較小 ｜ 基準 ｜ 較大」。基準已在最終位置。' });
+  }
+  levels[levels.length - 1].note += ' 由左至右讀出，便是排好的結果。';
+  return levels;
+}
+function renderDc() {
+  const L = dcMode === 'merge' ? mergeLevels(DC_DATA) : quickLevels(DC_DATA);
+  dcK = Math.max(0, Math.min(L.length - 1, dcK));
+  $('#dcTree').innerHTML = L.slice(0, dcK + 1).map(lv => `<div class="lvl">${esc(lv.label)}</div><div class="lv">${lv.groups.map(g => { const v = g.v || g; return `<div class="grp">${v.map(x => `<span class="${g.pv ? 'pv' : ''}">${x}</span>`).join('')}</div>`; }).join('')}</div>`).join('');
+  $('#dcNote').textContent = L[dcK].note;
+  $('#dcPrev').disabled = dcK === 0; $('#dcNext').disabled = dcK === L.length - 1;
+  $('#dcCount').innerHTML = `n = 8：拆開約 log₂8 = 3 層，每層處理 8 個項目 → 約 8 × 3 = 24 步。<br>n = 1,000,000：n log n ≈ 2 × 10⁷，而 n² = 10¹²——相差約五萬倍。`;
+}
+function initDc() {
+  $$('[data-dc]').forEach(b => b.addEventListener('click', () => { dcMode = b.dataset.dc; dcK = 0; $$('[data-dc]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); renderDc(); }));
+  $('#dcNext').addEventListener('click', () => { dcK++; renderDc(); });
+  $('#dcPrev').addEventListener('click', () => { dcK--; renderDc(); });
+  $('#dcReset').addEventListener('click', () => { dcK = 0; renderDc(); });
+  renderDc();
+}
+<\/script>
+<script>
+/* ================= 練習引擎 ================= */
+const QSTATE = { results: store.get('results', {}), best: store.get('best', {}) };
+const norm = s => String(s == null ? '' : s).replace(/\s+/g, '').replace(/"/g, "'");
+const normB = s => { const n = norm(s); return /^(true|false)$/i.test(n) ? n[0].toUpperCase() + n.slice(1).toLowerCase() : n; };
+function shuffleNot(arr, seed) {
+  const a = arr.slice(); let s = seed;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 20; k++) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.some((x, i) => x !== arr[i])) break; }
+  return a;
+}
+function record(q, ok) {
+  if (!(q.id in QSTATE.results)) { QSTATE.results[q.id] = ok; store.set('results', QSTATE.results); }
+  const sec = q.sec, score = secScore(sec);
+  if (score > (QSTATE.best[sec] || 0)) { QSTATE.best[sec] = score; store.set('best', QSTATE.best); }
+  ok ? Sound.ok() : Sound.bad();
+  updateScores();
+}
+const secQs = sec => QUESTIONS.filter(q => q.sec === sec);
+const secScore = sec => secQs(sec).filter(q => QSTATE.results[q.id] === true).length;
+function updateScores() {
+  SECTIONS.forEach(S => {
+    const n = secQs(S.id).length, done = secQs(S.id).filter(q => q.id in QSTATE.results).length;
+    const box = $(`#drill${S.id} .score`);
+    const bd = document.querySelector(`.badge[data-score="${S.id}"]`); if (bd) bd.textContent = `★ ${secScore(S.id)}/${n}`;
+    if (box) box.innerHTML = `<span>本節得分 ${secScore(S.id)} / ${n}</span><span>已作答 ${done} / ${n}</span><span>最佳紀錄 ${QSTATE.best[S.id] || 0} / ${n}</span>`;
+  });
+  renderReport();
+}
+function fbHTML(ok, html) { return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="vd">${ok ? '正確！' : '未正確。'}</div>${html}</div>`; }
+function codeBlock(c) { return `<div class="codebox" style="margin:.3rem 0 .6rem"><pre class="pre">${hlPy(c)}</pre></div>`; }
+
+function renderQuestion(q, num) {
+  const card = el('div', 'q'); card.id = 'card-' + q.id;
+  const prev = q.id in QSTATE.results ? `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）` : '';
+  card.innerHTML = `<div class="qh"><span class="qn">Q${num}</span><span class="qt">${q.tag}</span><span class="qstat">${prev}</span></div><div class="stem">${esc(q.stem)}</div>${q.code && q.type !== 'fill' ? codeBlock(q.code) : ''}<div class="body"></div><div class="acts"></div><div class="fbx" aria-live="polite"></div>`;
+  const body = card.querySelector('.body'), acts = card.querySelector('.acts'), fbx = card.querySelector('.fbx');
+  const submit = el('button', 'btn', '提交答案'); const retry = el('button', 'btn alt', '⟲ 再試一次'); retry.hidden = true;
+  acts.append(submit, retry);
+  const finish = (ok, html) => { fbx.innerHTML = fbHTML(ok, html); record(q, ok); submit.disabled = true; retry.hidden = false; card.querySelector('.qstat').textContent = `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）`; };
+  retry.addEventListener('click', () => { const fresh = renderQuestion(q, num); card.replaceWith(fresh); });
+
+  if (q.type === 'mc') {
+    let pick = null;
+    body.innerHTML = `<div class="opts">${q.options.map((o, i) => `<button class="opt${o.mono ? ' mono' : ''}" data-i="${i}" aria-pressed="false">${String.fromCharCode(65 + i)}. ${esc(o.t)}</button>`).join('')}</div>`;
+    body.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('.opt', body).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先揀選一個答案。</div></div>'; return; }
+      const o = q.options[pick], ci = q.options.findIndex(x => x.ok);
+      $$('.opt', body).forEach((b, i) => { if (i === ci) b.classList.add('right'); else if (i === pick) b.classList.add('wrong'); });
+      finish(!!o.ok, o.ok ? `<p>${esc(o.why)}</p>` : `<p><b>你選了 ${String.fromCharCode(65 + pick)}：</b>${esc(o.why)}</p><p><b>正確答案 ${String.fromCharCode(65 + ci)}：</b>${esc(q.options[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'trace') {
+    let h = `<div class="tt-wrap"><table class="tt"><thead><tr><th>#</th>${q.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+    q.rows.forEach((r, ri) => {
+      h += `<tr><td>${ri + 1}</td>${r.c.map((c, ci) => c.a ? `<td><input class="${q.wide ? 'wide' : ''}" data-r="${ri}" data-c="${ci}" aria-label="第 ${ri + 1} 行 ${esc(q.cols[ci])}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>` : `<td class="given">${esc(c.g)}</td>`).join('')}</tr>`;
+    });
+    h += `</tbody></table></div><label class="typed" style="margin-top:.4rem"><b>輸出：</b><input data-out="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸出"></label>`;
+    body.innerHTML = h;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.rows.forEach((r, ri) => r.c.forEach((c, ci) => {
+        if (!c.a) return; const inp = body.querySelector(`input[data-r="${ri}"][data-c="${ci}"]`);
+        const ok = c.a.map(normB).includes(normB(inp.value)); inp.parentElement.classList.toggle('cok', ok); inp.parentElement.classList.toggle('cno', !ok);
+        if (!ok) { allOk = false; notes.push(`第 ${ri + 1} 行「${q.cols[ci]}」應為 <code>${esc(c.a[0])}</code>${inp.value.trim() ? `（你寫了 <code>${esc(inp.value.trim())}</code>）` : '（未填）'}：${esc(r.why)}`); }
+      }));
+      const oi = body.querySelector('[data-out]'); const ook = q.output.a.map(norm).includes(norm(oi.value));
+      oi.style.borderStyle = ook ? 'solid' : 'dashed'; oi.style.background = ook ? '#e1f0e3' : '#f8e0d6';
+      if (!ook) { allOk = false; notes.push(`輸出：${esc(q.output.why)}`); }
+      $$('input', body).forEach(i => i.readOnly = true);
+      finish(allOk, allOk ? `<p>追蹤表全部正確。${esc(q.output.why)}</p>` : `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'fill') {
+    const parts = q.code.split(/\[\[(\d+)\]\]/);
+    let h = '';
+    parts.forEach((p, i) => { h += i % 2 ? `<input data-b="${p}" aria-label="空格 ${+p + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(${+p + 1})">` : hlPy(p); });
+    body.innerHTML = `<div class="fillcode">${h}</div>`;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.blanks.forEach((b, i) => {
+        const inp = body.querySelector(`[data-b="${i}"]`); const v = inp.value.trim();
+        let ok, why;
+        if (b.check) ({ ok, why } = b.check(v));
+        else { ok = b.a.includes(v); why = ok ? b.why : ((b.wrong && b.wrong[v]) || (v ? `這不是合適的答案。${b.why}` : '未填寫。')); }
+        inp.classList.toggle('cok', ok); inp.classList.toggle('cno', !ok); inp.readOnly = true;
+        if (!ok) allOk = false;
+        notes.push(`<li>空格 (${i + 1})：${ok ? '✔' : '✘'} ${esc(why)}${ok ? '' : `　參考答案：<code>${esc(b.model)}</code>`}</li>`);
+      });
+      finish(allOk, `<ul>${notes.join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'find') {
+    let pick = null;
+    body.innerHTML = `<ul class="linepick">${q.lines.map((l, i) => `<li><button data-i="${i}" aria-pressed="false"><span class="ln">${i + 1}</span><span class="flag"></span><code>${hlPy(l.c)}</code></button></li>`).join('')}</ul>`;
+    body.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('li', body).forEach((li, i) => li.classList.toggle('sel', i === pick)); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先點選一行。</div></div>'; return; }
+      const ci = q.lines.findIndex(l => l.ok), ok = pick === ci;
+      $$('li', body).forEach((li, i) => { li.classList.remove('sel'); if (i === ci) li.classList.add('r-ok'); else if (i === pick) li.classList.add('r-no'); });
+      finish(ok, ok ? `<p>第 ${ci + 1} 行：${esc(q.lines[ci].why)}</p>` : `<p><b>你選了第 ${pick + 1} 行：</b>${esc(q.lines[pick].why)}</p><p><b>出錯的是第 ${ci + 1} 行：</b>${esc(q.lines[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'parsons') {
+    const order = shuffleNot(q.lines.map((l, i) => i), q.id.length * 97 + num * 31);
+    const ul = el('ol', 'parsons'); ul.setAttribute('aria-label', '可排列的程式碼');
+    order.forEach(i => {
+      const li = el('li', '', `<span class="grip" aria-hidden="true">☰</span><code>${hlPy(q.lines[i].c)}</code><span class="mv"><button type="button" data-m="-1" aria-label="上移">▲</button><button type="button" data-m="1" aria-label="下移">▼</button></span>`);
+      li.dataset.i = i; ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    const clearMarks = () => $$('li', ul).forEach(li => li.classList.remove('pok', 'pno'));
+    ul.addEventListener('click', e => {
+      const b = e.target.closest('button[data-m]'); if (!b || submit.disabled) return;
+      const li = b.closest('li'); clearMarks();
+      if (b.dataset.m === '-1' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (b.dataset.m === '1' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      b.focus();
+    });
+    let drag = null;
+    ul.addEventListener('pointerdown', e => {
+      const g = e.target.closest('.grip'); if (!g || submit.disabled) return;
+      drag = g.closest('li'); drag.classList.add('dragging'); clearMarks(); e.preventDefault();
+      try { ul.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    ul.addEventListener('pointermove', e => {
+      if (!drag) return; e.preventDefault();
+      const items = $$('li', ul).filter(li => li !== drag);
+      let target = null;
+      for (const li of items) { const r = li.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { target = li; break; } }
+      if (target) { if (drag.nextElementSibling !== target) ul.insertBefore(drag, target); } else if (ul.lastElementChild !== drag) ul.appendChild(drag);
+    });
+    const endDrag = e => { if (!drag) return; drag.classList.remove('dragging'); drag = null; try { ul.releasePointerCapture(e.pointerId); } catch (er) {} };
+    ul.addEventListener('pointerup', endDrag); ul.addEventListener('pointercancel', endDrag);
+    submit.addEventListener('click', () => {
+      const cur = $$('li', ul).map(li => +li.dataset.i); let first = -1;
+      $$('li', ul).forEach((li, pos) => { const ok = cur[pos] === pos; li.classList.toggle('pok', ok); li.classList.toggle('pno', !ok); if (!ok && first < 0) first = pos; });
+      const ok = first < 0;
+      finish(ok, ok ? '<p>次序完全正確！</p>' : `<p>第一個放錯的位置是第 ${first + 1} 行：這裏應該是 <code>${esc(q.lines[first].c.trim())}</code>——${esc(q.lines[first].why)}</p><p>你放在這裏的 <code>${esc(q.lines[cur[first]].c.trim())}</code>：${esc(q.lines[cur[first]].why)}</p><div class="boxtitle">正確次序</div>${codeBlock(q.lines.map(l => l.c).join('\n'))}`);
+    });
+  }
+  return card;
+}
+function renderDrill(sec) {
+  const S = SECTIONS.find(s => s.id === sec), box = $('#drill' + sec);
+  box.innerHTML = `<div class="dh"><span class="tag" style="font-family:var(--stencil);background:var(--yellow);color:var(--ink);padding:0 .45em">PRACTICE</span><h3>${S.name} · 練習</h3><div class="score"></div><button class="btn alt" data-reset="${sec}">重做本節</button></div><div class="qs"></div>`;
+  const qs = box.querySelector('.qs');
+  let num = QUESTIONS.findIndex(q => q.sec === sec);
+  secQs(sec).forEach(q => qs.appendChild(renderQuestion(q, ++num)));
+  box.querySelector('[data-reset]').addEventListener('click', () => {
+    secQs(sec).forEach(q => delete QSTATE.results[q.id]); store.set('results', QSTATE.results); renderDrill(sec); updateScores();
+  });
+}
+function renderReport() {
+  const box = $('#reportCards'); if (!box) return;
+  let tot = 0, all = 0, weakest = null;
+  box.innerHTML = SECTIONS.map(S => {
+    const n = secQs(S.id).length, sc = secScore(S.id), done = secQs(S.id).filter(q => q.id in QSTATE.results).length, best = QSTATE.best[S.id] || 0;
+    tot += sc; all += n; const ratio = done ? sc / done : 1;
+    if (done && (!weakest || ratio < weakest.r)) weakest = { r: ratio, S };
+    return `<div class="manifest"><div class="hint">演奏紀錄 · ${S.name}</div><div class="big">${sc}<span style="font-size:1.2rem"> / ${n}</span></div>
+      <div class="bar2" role="img" aria-label="得分比例"><i style="width:${n ? sc / n * 100 : 0}%"></i></div>
+      <div>已作答 ${done} / ${n} ｜ 最佳紀錄 ${best} / ${n}</div><a href="${S.anchor}">重溫本節 →</a></div>`;
+  }).join('');
+  const t = $('#reportTotal');
+  if (t) t.innerHTML = `全章得分：<b>${tot} / ${all}</b>。` + (weakest && weakest.r < .8 ? ` 建議重溫：<a href="${weakest.S.anchor}">${weakest.S.name}</a>。` : (tot === all ? ' 全部答對，演奏完美！' : ''));
+}
+
+function renderMapping() {
+  $('#mapTable').innerHTML = `<thead><tr><th>課本重點</th><th>對應的互動</th><th>對應的練習</th></tr></thead><tbody>${MAPPING.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ================= 啟動 ================= */
+function safe(fn, name) { try { fn(); } catch (e) { console.error('初始化失敗：' + name, e); } }
+document.addEventListener('DOMContentLoaded', () => {
+  const il = document.getElementById('indexLink'); if (il) il.href = CONFIG.INDEX_URL;
+  $('#sndBtn').addEventListener('click', e => { Sound.on = !Sound.on; e.currentTarget.setAttribute('aria-pressed', Sound.on); e.currentTarget.textContent = Sound.on ? '🔊 音效：開' : '🔇 音效：關'; if (Sound.on) Sound.ok(); });
+  const big = store.get('big', false); if (big) { document.body.classList.add('big'); $('#bigBtn').setAttribute('aria-pressed', 'true'); }
+  $('#bigBtn').addEventListener('click', e => { const on = document.body.classList.toggle('big'); e.currentTarget.setAttribute('aria-pressed', on); store.set('big', on); });
+  safe(initB71, 'b71'); safe(initB71b, 'b71b'); safe(initSorts, 'sorts');
+  safe(initRace7, 'race'); safe(initGrowth, 'growth'); safe(initScn7, 'scn'); safe(initMerge, 'merge'); safe(initDc, 'dc');
+  safe(() => SECTIONS.forEach(S => renderDrill(S.id)), 'drills');
+  safe(updateScores, 'scores'); safe(renderMapping, 'mapping');
+  $('#clearAll').addEventListener('click', () => { store.clear(); QSTATE.results = {}; QSTATE.best = {}; SECTIONS.forEach(S => renderDrill(S.id)); updateScores(); });
+  // 倉區切換（一次只顯示一節）
+  const show = (id, scroll) => {
+    if (!['s71', 's72', 's73', 's74', 's75', 's76'].includes(id)) id = 's71';
+    $$('.sec').forEach(x => x.classList.toggle('on', x.id === id));
+    $$('.zone').forEach(z => z.setAttribute('aria-current', z.dataset.go === id ? 'true' : 'false'));
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (scroll) window.scrollTo({ top: $('.zones').offsetTop, behavior: REDUCED ? 'auto' : 'smooth' });
+  };
+  $$('.zone').forEach(z => z.addEventListener('click', () => show(z.dataset.go, true)));
+  $$('.chips [data-jump]').forEach(c => c.addEventListener('click', () => { const t = document.getElementById(c.dataset.jump); if (t) t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#s7"]'); if (a) { e.preventDefault(); show(a.getAttribute('href').slice(1), true); } });
+  show((location.hash || '#s71').slice(1).split('-')[0], false);
+});
+<\/script>
+</body>
+</html>
+
+</script>
 
 <script>
 const CONFIG = {
@@ -10219,7 +12053,7 @@ const CHAPTERS = [
   { id: 'ch4', no: 4, name: '檔案操作與數據處理', theme: '圖書館檔案室', ready: true },
   { id: 'ch5', no: 5, name: '檢索算法', theme: '深海聲納', ready: true },
   { id: 'ch6', no: 6, name: '數據結構', theme: '鐵路調度中心', ready: true },
-  { id: 'ch7', no: 7, name: '排序算法與數據合併技巧', ready: false },
+  { id: 'ch7', no: 7, name: '排序算法與數據合併技巧', theme: '木琴音樂工作坊', ready: true },
   { id: 'ch8', no: 8, name: '分析及選擇算法', ready: false },
   { id: 'ch9', no: 9, name: '編程在日常生活中的應用', ready: false },
   { id: 'ex', no: 0, name: '綜合練習', ready: false }
