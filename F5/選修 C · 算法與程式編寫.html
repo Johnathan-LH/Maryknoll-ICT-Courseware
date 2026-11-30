@@ -7200,8 +7200,8 @@ footer{color:#9cc7bb}
 .cell{width:3.4rem; position:relative; text-align:center}
 .cell .v{height:3rem; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; font-size:1.1rem; background:#123d5e; color:#e6fff6; border:2px solid #3e7aa0; border-radius:6px}
 .cell .i{font-family:var(--mono); font-size:.8rem; color:#9cc7bb; margin-top:2px}
-.cell.chk .v{background:#0b2a40; color:#7b98aa; border-style:dashed}
-.cell.chk .v::after{content:"✓"; position:absolute; top:-2px; right:3px; font-size:.7rem; color:#7b98aa}
+.cell.seen .v{background:#0b2a40; color:#7b98aa; border-style:dashed}
+.cell.seen .v::after{content:"✓"; position:absolute; top:-2px; right:3px; font-size:.7rem; color:#7b98aa}
 .cell.cur .v{background:var(--amber); color:var(--ink); border-color:#fff; box-shadow:0 0 0 4px rgba(255,200,87,.35)}
 .cell.found .v{background:var(--sonar); color:var(--ink); border:3px solid #fff; box-shadow:0 0 0 5px rgba(70,240,168,.45)}
 .cell.found .v::before{content:"◎ "; font-size:.8rem}
@@ -7221,7 +7221,7 @@ footer{color:#9cc7bb}
 .lane h4{margin:0 0 .3rem; display:flex; justify-content:space-between; gap:.6rem; flex-wrap:wrap}
 .strip{display:flex; height:2.2rem; border:1px solid #3e7aa0; background:#123d5e; position:relative; overflow:hidden}
 .strip i{flex:1 1 0; min-width:0; border-right:1px solid rgba(255,255,255,.06)}
-.strip i.chk{background:#2b4c63} .strip i.elim{background:repeating-linear-gradient(45deg,#0a2235 0 3px,#1a3a52 3px 6px)} .strip i.cur{background:var(--amber)} .strip i.found{background:var(--sonar)}
+.strip i.seen{background:#2b4c63} .strip i.elim{background:repeating-linear-gradient(45deg,#0a2235 0 3px,#1a3a52 3px 6px)} .strip i.cur{background:var(--amber)} .strip i.found{background:var(--sonar)}
 .chartbox{background:#fff; border:2px solid var(--ink); border-radius:8px; padding:.4rem}
 .chartbox svg{width:100%; height:auto; display:block}
 .ntable{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none; font-size:.92rem}
@@ -7943,7 +7943,7 @@ function makeDraggable(node, { onDrop, onTap, ghostClass = '' }) {
 function cellsHTML(arr, st) {
   st = st || {};
   return arr.map((v, i) => {
-    const cls = ['cell', st.chk && st.chk.has(i) ? 'chk' : '', st.elim && st.elim.has(i) ? 'elim' : '', st.cur === i ? 'cur' : '', st.found === i ? 'found' : '', (st.cur === i || st.found === i) && !REDUCED ? 'ping' : ''].join(' ');
+    const cls = ['cell', st.chk && st.chk.has(i) ? 'seen' : '', st.elim && st.elim.has(i) ? 'elim' : '', st.cur === i ? 'cur' : '', st.found === i ? 'found' : '', (st.cur === i || st.found === i) && !REDUCED ? 'ping' : ''].join(' ');
     const names = []; if (st.L === i) names.push('left'); if (st.M === i) names.push('mid'); if (st.R === i) names.push('right');
     const buoy = names.length ? `<span class="buoy b1${names.includes('mid') ? ' m' : ''}">${names.join('·')}</span>` : '';
     return `<div class="${cls}">${buoy}<div class="v">${esc(v)}</div><div class="i">[${i}]</div></div>`;
@@ -8167,7 +8167,7 @@ function rcTick() {
 }
 function rcRender() {
   const s = RC;
-  const lin = s.A.map((x, k) => `<i class="${s.lfound === k ? 'found' : k < s.li || (s.ldone && k <= s.li && s.lfound !== k) ? 'chk' : k === s.li && s.lc ? 'cur' : ''}"></i>`).join('');
+  const lin = s.A.map((x, k) => `<i class="${s.lfound === k ? 'found' : k < s.li || (s.ldone && k <= s.li && s.lfound !== k) ? 'seen' : k === s.li && s.lc ? 'cur' : ''}"></i>`).join('');
   const bin = s.A.map((x, k) => `<i class="${s.bfound === k ? 'found' : (s.bc && (k < s.bL || k > s.bR)) ? 'elim' : k === s.bM ? 'cur' : ''}"></i>`).join('');
   const lr = s.ldone ? (s.lfound >= 0 ? `找到（索引 ${s.lfound}）` : '找不到，傳回 -1') : '探測中…';
   const br = s.bdone ? (s.bfound >= 0 ? `找到（索引 ${s.bfound}）` : '找不到，傳回 -1') : '探測中…';
