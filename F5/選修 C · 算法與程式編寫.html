@@ -13778,6 +13778,1700 @@ document.addEventListener('DOMContentLoaded', () => {
 </html>
 
 </script>
+<script type="text/x-chapter" id="src-ch9">
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修 C 第 9 章 · 智能溫室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#eaf2e3; --floor-dot:#d3e3c6; --paper:#fbfdf7; --paper2:#eef5e7;
+  --ink:#1c2a1e; --ink2:#4a5a4c; --steel:#1c2a1e; --steel2:#33463a;
+  --yellow:#ffd24a; --yellow-soft:#fff3c4; --orange:#c4501b; --ok:#1d6b3c; --bad:#b4231b;
+  --card:#e2eed8; --card-dark:#1c2a1e; --code:#132017; --codefg:#eaf3e6; --codedim:#8fa694;
+  --leaf:#2f7a3d; --soil:#7a5131; --glass:#d9efe9; --led:#ff3b2f;
+  --mono:"IBM Plex Mono",Consolas,Menlo,"Courier New",monospace;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+  --slab:"Bitter",Georgia,serif;
+  --fs-scale:1;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:calc(clamp(16px, .6vw + 10.5px, 23px) * var(--fs-scale)); scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; color:var(--ink); font-family:var(--sans); line-height:1.6; overflow-x:hidden;
+  background-color:var(--floor);
+  background-image:repeating-linear-gradient(90deg, transparent 0 118px, var(--floor-dot) 118px 121px), repeating-linear-gradient(180deg, transparent 0 158px, var(--floor-dot) 158px 161px);}
+code,pre,.mono,kbd,samp,textarea.mono,input.mono{font-family:var(--mono); font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0}
+h1,h2,h3,h4{line-height:1.25; margin:.2em 0 .5em}
+a{color:inherit}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px dashed var(--orange); outline-offset:3px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.hazard{background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+
+/* ===== 系列橫額 ===== */
+.series{background:var(--ink); color:#f3f1ea; font-size:.82rem; display:flex; align-items:center; gap:1rem; padding:.35rem 1rem; flex-wrap:wrap}
+.series a{color:var(--yellow); text-decoration:none; font-weight:700}
+.series a:hover,.series a:focus-visible{text-decoration:underline}
+.series .tools{margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap}
+.tog{background:transparent; color:#f3f1ea; border:2px solid #77746a; padding:.1rem .6rem; cursor:pointer; font-size:.8rem; min-height:36px}
+.tog[aria-pressed="true"]{border-color:var(--yellow); color:var(--yellow)}
+
+/* ===== 封面 ===== */
+.hero{max-width:1100px; margin:0 auto; padding:1.6rem 1rem .8rem; text-align:center}
+.hero .kicker{font-family:var(--stencil); letter-spacing:.14em; color:var(--ink2); font-size:1rem}
+.hero h1{font-size:clamp(2rem,3.6vw,3.2rem); font-weight:900; margin:.1em 0 .2em; letter-spacing:.06em}
+.hero h1 .plate{display:inline-block; background:var(--yellow); border:3px solid var(--ink); padding:0 .3em; margin-right:.25em}
+.hero p{margin:.2rem auto; max-width:44em; color:var(--ink2)}
+
+/* ===== 分區按鈕 ===== */
+.zones{display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; padding:.8rem 1rem; position:sticky; top:0; z-index:40; background:var(--floor); border-bottom:3px solid var(--ink)}
+.zone{position:relative; background:var(--paper); border:3px solid var(--ink); padding:.35rem 1rem; cursor:pointer; text-align:left; min-height:52px}
+.zone b{display:block; font-size:1.02rem}
+.zone small{font-family:var(--stencil); letter-spacing:.12em; color:var(--ink2)}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:4px 4px 0 var(--ink)}
+.zone[aria-current="true"] b::before{content:"▶ "}
+.zone .badge{position:absolute; top:-.75rem; right:-.5rem; background:var(--ink); color:var(--yellow); font-size:.72rem; padding:0 .4rem; font-weight:700; font-family:var(--mono)}
+
+main{max-width:1180px; margin:0 auto; padding:0 1rem 3rem}
+.sec{display:none; scroll-margin-top:6rem}
+.sec.on{display:block}
+.sec-banner{text-align:center; margin:1.4rem 0 .6rem}
+.sec-banner h2{display:inline-block; font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:900; margin:0; border-bottom:6px solid var(--yellow); padding:0 .2em}
+.sec-banner p{margin:.4rem 0 0; color:var(--ink2)}
+.chips{display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 1.2rem}
+.chips button{background:transparent; border:2px dashed var(--ink2); padding:.25rem .8rem; cursor:pointer; min-height:42px}
+.chips button:hover{border-style:solid; background:var(--paper)}
+
+/* ===== 每個重點一張卡 ===== */
+.card{background:var(--paper); border:3px solid var(--ink); margin:2rem 0 1.6rem; position:relative; padding:1.5rem 1.2rem 1.1rem; scroll-margin-top:6.5rem; min-width:0}
+.card-tag{position:absolute; top:-1rem; left:1rem; background:var(--yellow); border:3px solid var(--ink); padding:0 .7rem; font-weight:900; font-size:1.02rem}
+.book{border-left:8px solid var(--ink); background:var(--paper2); padding:.45rem .9rem; margin:0 0 1rem}
+.book::before{content:"課本"; display:inline-block; font-size:.75rem; font-weight:900; background:var(--ink); color:#fff; padding:0 .35rem; margin-bottom:.2rem}
+.book ul{margin:.1rem 0 0; padding-left:1.2em}
+.book li{margin:.15rem 0}
+.book table{border-collapse:collapse; margin:.5rem 0 .2rem; font-size:.95rem}
+.book th,.book td{border:2px solid var(--ink); padding:.2rem .6rem; text-align:left; vertical-align:top}
+.book th{background:var(--ink); color:#fff}
+.try{font-weight:900; margin:.2rem 0 .5rem}
+.try::before{content:"試一試 ▸ "; color:var(--ink2)}
+.takeaway{border:2px solid var(--ink); background:#fffdf5; padding:.45rem .8rem; margin-top:1rem; font-weight:700}
+.takeaway::before{content:"重點："; background:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.hint{font-size:.9rem; color:var(--ink2)}
+.ctl{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.callout{border:2px solid var(--ink); background:var(--yellow-soft); padding:.5rem .8rem; margin:.6rem 0}
+
+/* 按鈕 */
+.btn{background:var(--yellow); color:var(--ink); border:3px solid var(--ink); padding:.3rem .8rem; min-height:44px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:.35em; touch-action:manipulation}
+.btn:active{transform:translate(1px,1px)}
+.btn.alt{background:var(--paper)}
+.btn.dark{background:var(--steel); color:#fff}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.chk{display:inline-flex; align-items:center; gap:.4em; border:2px solid var(--ink); padding:.2rem .6rem; background:var(--paper); cursor:pointer; min-height:44px}
+.chk input{width:1.2em; height:1.2em; accent-color:var(--ink)}
+.chk.bug{border-style:dashed; background:#f5d2c3}
+.field{display:inline-flex; align-items:center; gap:.4em; flex-wrap:wrap}
+.field input,.field select{border:2px solid var(--ink); background:#fff; padding:.25rem .45rem; min-height:40px; max-width:100%}
+
+/* ===== 程式碼 ===== */
+.codebox{background:var(--code); color:var(--codefg); border:3px solid var(--ink); overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; font-size:.92rem}
+.codetab{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none}
+.codetab td{padding:.08rem .5rem; vertical-align:top; white-space:pre; border-bottom:1px solid #2a2d30}
+.codetab .gut{width:1.6em; text-align:center; color:var(--yellow); font-family:var(--sans); font-weight:900}
+.codetab .ln{width:2.2em; text-align:right; color:var(--codedim); user-select:none}
+.codetab .pc{border-left:2px dashed #555; color:#d9d6c8}
+.codetab tr.cur td{background:var(--yellow); color:var(--ink)}
+.codetab tr.cur td *{color:var(--ink)!important}
+.codetab tr.cur .ln{color:var(--ink); font-weight:700}
+.codetab tr.err td{background:#f3c7b4; color:var(--ink); text-decoration:underline wavy var(--bad)}
+.codetab tr.err td *{color:var(--ink)!important}
+.codetab tr.err .gut{text-decoration:none}
+.codetab th{font-family:var(--sans); font-size:.8rem; text-align:left; color:var(--yellow); padding:.2rem .5rem; border-bottom:2px solid #555; font-weight:700}
+.k{color:#ffcc66; font-weight:600}.b{color:#8fd3ff}.s{color:#b6e39a}.c{color:#a5a39a; font-style:italic}.n{color:#ffa98a}.cn{color:#ffd8f0; text-decoration:underline dotted}
+.pk{color:#ffcc66; font-weight:600}.arr{color:#fff; font-weight:700; font-family:var(--sans); font-size:1.1em}
+.pre{margin:0; padding:.6rem .8rem; white-space:pre; overflow-x:auto}
+
+/* ===== 逐步執行器 ===== */
+.stepper{min-width:0}
+.st-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:1rem; align-items:start}
+.st-codehead{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.3rem; flex-wrap:wrap}
+.st-codehead b{font-size:.95rem}
+.viewsw{display:none}
+.stepper.novars .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.novars .console{min-height:2.4rem}
+.st-side{display:flex; flex-direction:column; gap:.8rem; min-width:0}
+.vars{display:flex; flex-wrap:wrap; gap:.55rem; min-height:4.2rem; align-content:flex-start}
+.vars .empty{color:var(--ink2); font-size:.9rem}
+.crate{border:3px solid var(--card-dark); background:var(--card); min-width:5.5rem; max-width:100%; position:relative; padding:0 .55rem .35rem; box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.crate .lbl{margin:-2px -.55rem .2rem; background:#fffdf5; border:2px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; font-size:.78rem; padding:0 .35rem; white-space:nowrap; font-weight:600; overflow-wrap:normal}
+.crate .val{font-family:var(--mono); font-variant-ligatures:none; font-size:1.05rem; font-weight:600; word-break:break-all; color:var(--ink)}
+.crate.chg{outline:3px solid var(--ink); outline-offset:2px}
+.crate.chg::after{content:"★ 剛更新"; position:absolute; right:-.3rem; bottom:-1.05rem; font-size:.7rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; font-weight:700}
+.crate.anim{animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-10px)} to{transform:none}}
+.console{background:#0f1011; color:#e8e6df; border:3px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; padding:.4rem .6rem; min-height:3.2rem; font-size:.95rem; white-space:pre-wrap; word-break:break-all}
+.console .pr{color:var(--yellow)}
+.console .er{color:#ffb4a0; font-weight:600}
+.console .new{text-decoration:underline; text-decoration-color:var(--yellow); text-underline-offset:3px}
+.boxtitle{font-weight:900; font-size:.92rem; display:flex; align-items:center; gap:.4rem; margin-bottom:.25rem}
+.note{border:3px solid var(--ink); background:#fffdf5; padding:.5rem .8rem; margin:.8rem 0 .6rem; min-height:2.8rem; display:flex; gap:.6rem}
+.note::before{content:"解說"; font-weight:900; background:var(--ink); color:var(--yellow); padding:0 .4rem; height:fit-content; white-space:nowrap}
+.note.err{background:#f6d7ca; border-style:dashed}
+.note.err::before{content:"✘ 錯誤"}
+.ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.ctrl .cnt{font-family:var(--mono); font-variant-ligatures:none; font-weight:600; padding:0 .4rem; border:2px solid var(--ink); background:#fff; min-height:44px; display:flex; align-items:center}
+.ctrl label{display:inline-flex; align-items:center; gap:.3rem; font-size:.9rem}
+.ctrl input[type=range]{width:7rem; accent-color:var(--ink)}
+.trace-wrap{overflow-x:auto; margin-top:.5rem; border:2px solid var(--ink); background:#fff; max-height:20rem; overflow-y:auto}
+details.trace-box{margin-top:.8rem}
+details.trace-box > summary{cursor:pointer; font-weight:900; padding:.3rem 0; list-style:none}
+details.trace-box > summary::before{content:"▶ "} details.trace-box[open] > summary::before{content:"▼ "}
+.trace{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none; font-size:.9rem}
+.trace th{position:sticky; top:0; background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.3rem .5rem; text-align:center; font-size:.82rem; white-space:nowrap}
+.trace td{border:1px solid #9a968a; padding:.2rem .5rem; text-align:center; white-space:nowrap}
+.trace tr.cur td{background:var(--yellow-soft); font-weight:700; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink)}
+.trace tr.cur td:first-child::before{content:"▶ "}
+.trace tr.fut{display:none}
+.trace td.er{color:var(--bad); font-weight:700}
+.predict{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem .8rem; margin-bottom:.8rem}
+.predict .q{font-weight:900; margin-bottom:.4rem}
+.predict .q::before{content:"① 先預測 "; background:var(--ink); color:var(--yellow); padding:0 .35rem; margin-right:.3rem}
+.predict .opts{display:flex; flex-wrap:wrap; gap:.5rem}
+.opt{border:2px solid var(--ink); background:#fff; padding:.3rem .7rem; cursor:pointer; min-height:44px; text-align:left; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap}
+.opt[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.opt[aria-pressed="true"]::before{content:"☛ "}
+.verdict{margin-top:.5rem; font-weight:700}
+.verdict.ok::before{content:"✔ "; } .verdict.no::before{content:"✘ "}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.stamp{display:inline-block; border:3px solid currentColor; padding:.05rem .5rem; font-weight:900; transform:rotate(-2deg); letter-spacing:.05em}
+.stamp.ok{color:var(--ok)} .stamp.no{color:var(--bad); border-style:dashed}
+
+/* ===== 重構工作台 ===== */
+.refopts{display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 .7rem}
+.shipcheck{display:grid; grid-template-columns:repeat(3,minmax(0,auto)); gap:.6rem; align-items:center; border:3px solid var(--ink); background:#fff; padding:.5rem .8rem; margin:.6rem 0}
+.shipcheck .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.25rem; font-weight:700; border:2px solid var(--ink); padding:.1rem .6rem; background:var(--paper)}
+.meter{display:flex; gap:3px; align-items:center}
+.meter i{width:1.1rem; height:1.1rem; border:2px solid var(--ink); display:inline-block}
+.meter i.on{background:var(--ink)}
+
+/* ===== 整理前後 ===== */
+.ba{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ba h4{margin:0 0 .3rem; font-size:1rem}
+.steps-list{list-style:none; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.4rem}
+.steps-list li{border:2px solid var(--ink2); padding:.1rem .6rem; font-size:.92rem; background:#fff}
+.steps-list li.done{border-color:var(--ink); background:var(--ink); color:var(--yellow)}
+.steps-list li.done::before{content:"✔ "}
+.steps-list li.now{outline:3px solid var(--yellow); outline-offset:1px}
+.result{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; border:2px solid var(--ink); background:#fff; padding:.5rem .8rem; margin-top:.8rem}
+.result .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.2rem; font-weight:700; border:2px solid var(--ink); padding:0 .6rem; background:var(--paper)}
+.chg-line{background:rgba(242,194,20,.28); box-shadow:-6px 0 0 var(--yellow)}
+.cmt{border:2px solid var(--ink); background:#fff; padding:.6rem .8rem; margin:.6rem 0}
+.cmt .copts{display:grid; gap:.4rem; margin-top:.4rem}
+.cmt .why{margin-top:.4rem; font-weight:700}
+.cmt .why.ok{color:var(--ok)} .cmt .why.no{color:var(--bad)}
+.cmt .why.ok::before{content:"✔ "} .cmt .why.no::before{content:"✘ "}
+/* ===== 標籤機 ===== */
+.labeler{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ship-label{background:#fffdf5; border:3px solid var(--ink); padding:.6rem .8rem; clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.ship-label .bar{height:26px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px); margin:.3rem 0}
+.ship-label input{width:100%; font-size:1.3rem; padding:.3rem .5rem; border:3px solid var(--ink)}
+.checks{list-style:none; padding:0; margin:.5rem 0}
+.checks li{padding:.25rem .3rem .25rem 2.1rem; position:relative; border-bottom:1px dashed #a8a395}
+.checks li::before{position:absolute; left:.2rem; top:.2rem; font-weight:900; width:1.5rem; text-align:center; border:2px solid var(--ink); line-height:1.25}
+.checks li.ok::before{content:"✔"; background:var(--ink); color:#fff}
+.checks li.no::before{content:"✘"; background:#fff; color:var(--bad); border-style:dashed}
+.checks li.na::before{content:"–"}
+.pyreact{border:2px solid var(--ink); background:var(--code); color:var(--codefg); padding:.4rem .6rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap; word-break:break-all}
+
+/* ===== 風格巡倉 / 找錯 ===== */
+.linepick{list-style:none; margin:0; padding:0; background:var(--code); border:3px solid var(--ink)}
+.linepick li{display:flex; align-items:stretch; border-bottom:1px solid #2e3134}
+.linepick button{flex:1; text-align:left; background:transparent; color:var(--codefg); border:0; padding:.25rem .5rem; cursor:pointer; white-space:pre; overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; min-height:40px; display:flex; gap:.6rem; align-items:center}
+.linepick .ln{color:var(--codedim); width:1.8em; text-align:right; flex:0 0 auto}
+.linepick .flag{flex:0 0 auto; width:4.6rem; font-family:var(--sans); font-size:.78rem; font-weight:900; text-align:center}
+.linepick li.sel button{background:#3a3016; box-shadow:inset 6px 0 0 var(--yellow)}
+.linepick li.sel .flag::before{content:"⚑ 已標記"; color:var(--yellow)}
+.linepick li.r-ok .flag::before{content:"✔ 正確"!important; color:#9fe0a8}
+.linepick li.r-no .flag::before{content:"✘ 判斷錯"!important; color:#ffb4a0}
+.linepick li.r-ok button,.linepick li.r-no button{box-shadow:none}
+.explist{list-style:none; padding:0; margin:.6rem 0 0}
+.explist li{border:2px solid var(--ink); background:#fff; padding:.35rem .6rem; margin:.35rem 0}
+.explist li b.badtag{background:var(--ink); color:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.explist li b.goodtag{border:2px solid var(--ink); padding:0 .3rem; margin-right:.3rem}
+
+/* ===== 貨格 ===== */
+.yard{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem; display:flex; flex-wrap:wrap; gap:.6rem; min-height:4.5rem}
+.parcel{border:3px solid var(--card-dark); background:var(--card); padding:.35rem .6rem .4rem; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; max-width:20rem; position:relative; box-shadow:2px 2px 0 rgba(0,0,0,.3); font-weight:700; font-size:.95rem}
+.parcel small{display:block; font-weight:400; font-family:var(--mono); font-variant-ligatures:none; font-size:.8rem}
+.parcel.sel{outline:4px solid var(--ink); outline-offset:2px}
+.parcel.sel::after{content:"已選取"; position:absolute; top:-.9rem; right:.3rem; background:var(--ink); color:var(--yellow); font-size:.7rem; padding:0 .3rem}
+.parcel.done{cursor:default; background:#d9c49d; border-style:solid}
+.parcel.done::before{content:"✔ "; font-weight:900}
+.parcel.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ghost{position:fixed; pointer-events:none; z-index:999; opacity:.92; transform:rotate(-3deg)}
+.racks{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,1.3fr); gap:.8rem; margin-top:.8rem}
+.rack{border:4px solid var(--steel); border-top-width:10px; background:linear-gradient(#bdb8aa,#bdb8aa) bottom/100% 6px no-repeat, var(--paper2); padding:.4rem .4rem .8rem}
+.rack h4{margin:0 0 .4rem; font-size:.95rem; background:var(--steel); color:#fff; padding:.1rem .4rem; display:inline-block}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr)); gap:.45rem}
+.slot{border:3px dashed var(--ink2); min-height:5.2rem; background:#ece8dc; padding:.3rem; display:flex; flex-direction:column; gap:.3rem; cursor:pointer; position:relative}
+.slot .sname{font-weight:900; font-size:.95rem}
+.slot .sname i{font-style:normal; font-family:var(--mono); font-variant-ligatures:none; font-size:.75rem; font-weight:400; display:block}
+.slot.hov{border-style:solid; background:var(--yellow-soft)}
+.slot.ready{border-color:var(--ink)}
+.slot .parcel{font-size:.78rem; padding:.2rem .4rem; max-width:none}
+
+/* ===== 堆疊 / 隊列 ===== */
+.sq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.stackviz{display:flex; flex-direction:column-reverse; align-items:center; gap:4px; min-height:13rem; border:3px solid var(--ink); border-top:0; background:var(--paper2); padding:.4rem; justify-content:flex-start}
+.pallet{width:70%; text-align:center; background:var(--card); border:3px solid var(--card-dark); font-weight:900; padding:.15rem; position:relative}
+.pallet.top::after{content:"◀ 頂 (top)"; position:absolute; left:100%; margin-left:.4rem; white-space:nowrap; font-size:.8rem; background:var(--ink); color:var(--yellow); padding:0 .3rem}
+.queueviz{display:flex; gap:6px; align-items:center; min-height:5.5rem; border:3px solid var(--ink); background:var(--paper2); padding:.4rem; overflow-x:auto}
+.truck{flex:0 0 auto; border:3px solid var(--ink); background:#fff; padding:.2rem .5rem; font-weight:700; position:relative; margin-top:1.2rem}
+.truck .pos{position:absolute; top:-1.3rem; left:0; font-size:.72rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; white-space:nowrap}
+.oplog{max-height:9rem; overflow-y:auto; margin-top:.5rem}
+
+/* ===== 作用範圍倉 ===== */
+.scope{border:3px solid var(--ink); background:#fff; padding:.6rem; margin-top:.8rem}
+.board{border:4px double var(--ink); background:#f6eecf; padding:.4rem .6rem .6rem}
+.board h4,.bayx h4,.mainx h4{margin:0 0 .4rem; font-size:.98rem; display:flex; gap:.4rem; flex-wrap:wrap; align-items:center}
+.pin{font-size:.75rem; border:2px solid var(--ink); padding:0 .3rem; font-weight:700; background:#fff}
+.scope-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:.7rem; margin-top:.7rem}
+.mainx{border:3px solid var(--ink); padding:.5rem; background:var(--paper2); position:relative}
+.bayx{border:4px solid var(--ink); background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.04) 30px 31px), var(--paper2); padding:.5rem; position:relative; min-height:9rem}
+.bayx.closed{background:repeating-linear-gradient(90deg,#9ea3a8 0 6px,#b8bcc0 6px 12px)}
+.bayx.closed .shelf{visibility:hidden}
+.door{font-weight:900; font-size:.8rem; padding:0 .4rem; border:2px solid var(--ink); background:#fff}
+.here{background:var(--ink); color:var(--yellow); font-size:.78rem; padding:0 .4rem; font-weight:900}
+.shelf{display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; padding:.3rem 0 .5rem; border-bottom:6px solid var(--steel2); margin-bottom:.4rem; min-height:3.6rem}
+.shelf > .sl{flex:0 0 100%; font-size:.78rem; font-weight:700}
+.crate.g{border-style:double; border-width:5px}
+.crate.p{border-style:dashed}
+.crate.in{animation:boxin .7s ease-out}
+@keyframes boxin{from{transform:translateX(-160%) rotate(-6deg); opacity:.2} to{transform:none; opacity:1}}
+.waybill{border:2px dashed var(--ink); background:#fffdf5; padding:.2rem .5rem; font-family:var(--mono); font-variant-ligatures:none; font-size:.85rem; display:inline-block; margin:.2rem 0}
+.lookup{margin-top:.6rem; border:3px dashed var(--bad); background:#f8e0d6; padding:.4rem .6rem; font-weight:700}
+.legend{display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85rem; margin-top:.5rem}
+.legend span{display:inline-flex; align-items:center; gap:.3rem}
+.legend i{display:inline-block; width:1.6rem; height:1rem; background:var(--card)}
+
+/* ===== 練習 ===== */
+.drill{border:4px solid var(--ink); background:var(--paper); margin:1.6rem 0}
+.drill > .dh{display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; padding:.5rem .9rem; background:var(--steel); color:#fff}
+.drill > .dh h3{margin:0; font-size:1.2rem}
+.score{margin-left:auto; display:flex; gap:.6rem; flex-wrap:wrap; font-weight:700}
+.score span{background:var(--ink); padding:.05rem .5rem; border:2px solid var(--yellow)}
+.qs{padding:.8rem; display:grid; gap:1rem}
+.q{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; min-width:0}
+.q .qh{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-bottom:.4rem}
+.q .qn{font-family:var(--stencil); font-weight:900; font-size:1.3rem; background:var(--yellow); border:2px solid var(--ink); padding:0 .4rem; line-height:1.3}
+.q .qt{font-size:.8rem; font-weight:700; border:2px solid var(--ink); padding:0 .4rem}
+.q .qstat{margin-left:auto; font-size:.85rem; font-weight:700}
+.q .stem{margin:.2rem 0 .5rem; font-weight:700}
+.q .opts{display:grid; gap:.4rem}
+.q .opt{font-family:var(--sans); width:100%}
+.q .opt.mono{font-family:var(--mono)}
+.q .opt.right{border-width:4px; background:#e1f0e3}
+.q .opt.right::after{content:"  ✔ 正確答案"; font-weight:900; color:var(--ok); font-family:var(--sans)}
+.q .opt.wrong{border-style:dashed; background:#f8e0d6}
+.q .opt.wrong::after{content:"  ✘ 你的選擇"; font-weight:900; color:var(--bad); font-family:var(--sans)}
+.q .acts{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem}
+.fb{margin-top:.6rem; border-left:8px solid var(--ink); padding:.4rem .7rem; background:var(--paper2)}
+.fb.ok{border-left-style:solid} .fb.no{border-left-style:dashed; background:#f8e6de}
+.fb .vd{font-weight:900}
+.fb.ok .vd{color:var(--ok)} .fb.no .vd{color:var(--bad)}
+.fb.ok .vd::before{content:"✔ "} .fb.no .vd::before{content:"✘ "}
+.tt{border-collapse:collapse; font-family:var(--mono); font-variant-ligatures:none; margin:.4rem 0; max-width:100%}
+.tt-wrap{overflow-x:auto}
+.tt th{background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.25rem .5rem; font-size:.85rem; white-space:nowrap}
+.tt td{border:2px solid var(--ink); padding:.15rem .3rem; text-align:center}
+.tt td.given{background:var(--paper2)}
+.tt input{width:6.2rem; font-family:var(--mono); font-variant-ligatures:none; text-align:center; border:2px solid var(--ink2); padding:.2rem; min-height:38px; font-size:.95rem}
+.tt input.wide{width:9rem}
+.tt td.cok{background:#e1f0e3} .tt td.cok::after{content:" ✔"; color:var(--ok); font-weight:900}
+.tt td.cno{background:#f8e0d6} .tt td.cno::after{content:" ✘"; color:var(--bad); font-weight:900}
+.fillcode{background:var(--code); color:var(--codefg); border:3px solid var(--ink); padding:.5rem .7rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre; overflow-x:auto; line-height:2}
+.fillcode input{font-family:var(--mono); font-variant-ligatures:none; background:#fff; color:var(--ink); border:3px solid var(--yellow); width:7.5rem; padding:0 .3rem; font-size:.95rem; min-height:34px}
+.fillcode input.cok{border-color:#7fd08a; border-style:solid; background:#e1f0e3}
+.fillcode input.cno{border-color:#ff9b80; border-style:dashed; background:#f8e0d6}
+.parsons{list-style:none; margin:0; padding:0; border:3px solid var(--ink); background:var(--code)}
+.parsons li{display:flex; align-items:center; gap:.3rem; border-bottom:1px solid #2e3134; color:var(--codefg); background:var(--code); touch-action:none}
+.parsons li.dragging{opacity:.35}
+.parsons li.dropmark{box-shadow:inset 0 4px 0 var(--yellow)}
+.parsons .grip{cursor:grab; padding:.3rem .5rem; color:var(--yellow); font-weight:900; user-select:none; -webkit-user-select:none; min-height:44px; display:flex; align-items:center}
+.parsons code{flex:1; white-space:pre; overflow-x:auto; padding:.2rem 0}
+.parsons .mv{display:flex; gap:2px}
+.parsons .mv button{background:#33373b; color:#fff; border:2px solid #5a6066; width:40px; height:40px; cursor:pointer; font-size:.9rem}
+.parsons li.pok{box-shadow:inset 6px 0 0 #7fd08a} .parsons li.pok code::after{content:"   ✔"; color:#9fe0a8; font-family:var(--sans)}
+.parsons li.pno{box-shadow:inset 6px 0 0 #ff9b80} .parsons li.pno code::after{content:"   ✘ 位置不對"; color:#ffb4a0; font-family:var(--sans)}
+.typed{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center}
+.typed input{font-family:var(--mono); font-variant-ligatures:none; border:3px solid var(--ink); padding:.3rem .5rem; min-height:44px; width:14rem; max-width:100%}
+
+.report{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.manifest{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; position:relative}
+.manifest .big{font-family:var(--stencil); font-weight:900; font-size:2.6rem; line-height:1}
+.bar2{height:14px; border:2px solid var(--ink); background:#fff; margin:.4rem 0}
+.bar2 i{display:block; height:100%; background:repeating-linear-gradient(-45deg,var(--ink) 0 5px,var(--steel2) 5px 10px)}
+.map{width:100%; border-collapse:collapse; font-size:.92rem}
+.map th,.map td{border:2px solid var(--ink); padding:.3rem .5rem; vertical-align:top; text-align:left}
+.map th{background:var(--ink); color:#fff}
+.map-wrap{overflow-x:auto}
+details.teacher > summary{cursor:pointer; font-weight:900; padding:.5rem .8rem; background:var(--ink); color:var(--yellow); list-style:none}
+details.teacher > summary::before{content:"▶ "} details.teacher[open] > summary::before{content:"▼ "}
+footer{max-width:1180px; margin:0 auto; padding:1rem; font-size:.85rem; color:var(--ink2)}
+
+/* ===== 響應式 ===== */
+@media (max-width: 1100px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:1 / -1; grid-row:1}
+}
+@media (max-width: 820px){
+  .report,.ba{grid-template-columns:minmax(0,1fr)}
+  .grid2,.labeler,.sq,.scope-row{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:auto; grid-row:auto}
+  .viewsw{display:inline-flex}
+  .codetab.only-py .pc,.codetab.only-py th.pch{display:none}
+  .codetab.only-pc .py,.codetab.only-pc th.pyh{display:none}
+  
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+body.big{--fs-scale:1.15}
+
+/* ===== 第 9 章：智能溫室 ===== */
+.hero .kicker{font-family:var(--slab); letter-spacing:.16em; color:var(--leaf); font-weight:800}
+.hero h1 .plate{background:var(--leaf); color:#fff; border:none; padding:.05em .6em; border-radius:2px 18px 2px 18px; box-shadow:0 6px 0 var(--soil)}
+.hero h1 .plate::before{content:"🌱 "}
+.zones{background:var(--paper); border-bottom:6px solid var(--soil)}
+.zone{border-radius:2px 12px 2px 12px; border-color:var(--ink)}
+.zone small{font-family:var(--slab); letter-spacing:.06em; color:var(--leaf); font-weight:800}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:0 4px 0 var(--leaf)}
+.sec-banner h2{border-bottom:4px solid var(--leaf); font-family:var(--slab)}
+.card{border-radius:2px 18px 2px 18px; border-color:var(--ink); background:linear-gradient(180deg,var(--glass) 0 10px,var(--paper) 10px)}
+.card-tag{background:var(--leaf); color:#fff; border-color:var(--ink); border-radius:2px 10px 2px 10px}
+.book{border-left-color:var(--leaf)} .book::before{background:var(--leaf)}
+.takeaway::before{content:"🌿 重點："; background:var(--yellow)}
+.try::before{content:"動手 ▸ "}
+.btn{border-radius:2px 10px 2px 10px} .btn.dark{background:var(--ink)}
+.codetab tr.cur td{background:var(--yellow)}
+.drill{border-radius:2px 18px 2px 18px; overflow:hidden} .drill > .dh{background:var(--ink)}
+.q .stem{white-space:pre-line}
+.stepper.wide .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.wide .st-side{flex-direction:row; flex-wrap:wrap}
+.stepper.wide .st-side > div{flex:1 1 18rem; min-width:0}
+.sim{font-weight:700; font-size:.8rem; background:var(--yellow); border:2px solid var(--ink); padding:0 .4rem; border-radius:3px; white-space:nowrap}
+/* micro:bit */
+.station{display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:1rem; align-items:start}
+.mb{background:#151515; border:3px solid #000; border-radius:16px; padding:.8rem .6rem; color:#fff; display:grid; grid-template-columns:auto 1fr auto; gap:.5rem; align-items:center; max-width:15rem}
+.mb .btnAB{width:2.6rem; height:2.6rem; border-radius:50%; background:#3a3a3a; border:3px solid #888; color:#fff; font-weight:900; font-size:1rem; cursor:pointer}
+.mb .btnAB[aria-pressed="true"]{background:var(--yellow); color:#000}
+.leds{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; padding:.3rem}
+.leds i{display:block; aspect-ratio:1; border-radius:3px; background:#3b1512; border:1px solid #522}
+.leds i.on{background:var(--led); box-shadow:0 0 8px var(--led); border-color:#fff}
+.mb .cap{grid-column:1/-1; text-align:center; font-family:var(--mono); font-size:.8rem; color:#ddd; min-height:1.2em}
+.mb .cap b{color:var(--yellow)}
+.mb.shake{animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-6px) rotate(-3deg)}50%{transform:translateX(6px) rotate(3deg)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion: reduce){ .mb.shake{animation:none} }
+.sensors{display:grid; gap:.5rem}
+.sensors label{display:grid; grid-template-columns:7rem minmax(0,1fr) 4.5rem; gap:.5rem; align-items:center; font-weight:700}
+.sensors output{font-family:var(--mono); font-weight:800; text-align:right}
+.devs{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem}
+.dev{border:2px solid var(--ink); background:#fff; border-radius:2px 10px 2px 10px; padding:.25rem .6rem; font-weight:700}
+.dev.on{background:var(--yellow); box-shadow:0 3px 0 var(--ink)}
+.dev.on::after{content:" ● 開"} .dev:not(.on)::after{content:" ○ 關"}
+.dev.ang::after{content:none}
+.fnchips{display:flex; flex-wrap:wrap; gap:.4rem}
+.fnchips button{font-family:var(--mono); font-size:.82rem; font-variant-ligatures:none; border:2px solid var(--ink); background:#fff; padding:.2rem .45rem; cursor:pointer; border-radius:3px; text-align:left}
+.fnchips button:hover,.fnchips button:focus-visible{background:var(--yellow-soft)}
+.fnchips.in button{border-left:8px solid var(--leaf)} .fnchips.out button{border-left:8px dashed var(--soil)}
+.log{background:var(--code); color:var(--codefg); font-family:var(--mono); font-size:.85rem; border-radius:4px; padding:.5rem .7rem; min-height:4rem; max-height:16rem; overflow:auto}
+.log div{padding:.1rem 0; border-bottom:1px dotted #3a5240}
+.log .t{color:var(--yellow); margin-right:.5rem}
+.drawgrid{display:grid; grid-template-columns:repeat(5,2.2rem); gap:4px; background:#151515; padding:.5rem; border-radius:8px; width:max-content}
+.drawgrid button{width:2.2rem; height:2.2rem; border-radius:4px; background:#3b1512; border:1px solid #633; cursor:pointer}
+.drawgrid button[aria-pressed="true"]{background:var(--led); box-shadow:0 0 8px var(--led)}
+.pipe{display:flex; flex-wrap:wrap; gap:.4rem; align-items:stretch; margin:.6rem 0}
+.pipe .stage{flex:1 1 8rem; border:2px solid var(--ink); background:#fff; padding:.4rem .5rem; border-radius:2px 12px 2px 12px; font-weight:700; position:relative}
+.pipe .stage small{display:block; font-weight:400; color:var(--ink2)}
+.pipe .stage.done{background:#dff0d6} .pipe .stage.done::before{content:"✔ "}
+.pipe .stage.cur{background:var(--yellow); outline:3px dashed var(--ink)} .pipe .stage.cur::before{content:"▶ "}
+.pipe .stage.bad{background:#f8d6d0} .pipe .stage.bad::before{content:"✘ "}
+.tl svg{width:100%; height:auto; display:block; background:#fff; border:2px solid var(--ink); border-radius:4px}
+.spec{border-collapse:collapse; width:100%; font-size:.92rem}
+.spec th,.spec td{border:2px solid var(--ink); padding:.25rem .45rem; text-align:center; vertical-align:middle}
+.spec th{background:var(--ink); color:#fff}
+.spec td.l{text-align:left}
+.okc{color:var(--ok); font-weight:900} .noc{color:var(--bad); font-weight:900}
+.house svg{width:100%; height:auto; display:block}
+.evq{display:flex; flex-wrap:wrap; gap:.3rem; min-height:2rem; align-items:center}
+.evq span{border:2px solid var(--ink); background:#fff; padding:.05rem .5rem; font-weight:700; border-radius:12px}
+.counters{display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 .3rem}
+.counters span{font-family:var(--mono); font-weight:800; background:var(--ink); color:#fff; border-radius:3px; padding:.1rem .7rem}
+.counters span.c{background:var(--yellow); color:var(--ink)}
+@media (max-width: 900px){ .station{grid-template-columns:minmax(0,1fr)} .mb{margin:0 auto} .sensors label{grid-template-columns:5.5rem minmax(0,1fr) 4rem} }
+</style>
+</head><body>
+<div class="series" role="banner">
+  <span>第 9 章 · 智能溫室</span>
+  <span class="tools">
+    <button class="tog" id="sndBtn" aria-pressed="false">🔇 音效：關</button>
+    <button class="tog" id="bigBtn" aria-pressed="false">A+ 放大字體</button>
+  </span>
+</div>
+
+<header class="hero">
+  <div class="kicker">SMART GREENHOUSE · micro:bit</div>
+  <h1><span class="plate">智能溫室控制站</span></h1>
+  <p>溫室裏有<b>傳感器</b>（光線、溫度、濕度、按鈕、搖晃）和<b>設備</b>（燈、風扇、窗、水泵、LED 顯示器）。程式透過<b>函式庫</b>讀取傳感器、控制設備；有<b>事件</b>發生時，對應的<b>事件處理程序</b>便會運行。</p>
+  <p class="hint">本頁的 micro:bit 和溫室都是<b>模擬</b>；程式碼採用 micro:bit MakeCode 的 Python 寫法。</p>
+</header>
+
+<nav class="zones" aria-label="溫室區域">
+  <button class="zone" data-go="s91"><b>9.1 擴充模組／函式庫</b><small>LIBRARY</small><span class="badge" data-score="91"></span></button>
+  <button class="zone" data-go="s92"><b>9.1 開發流程</b><small>CODE · TEST · .HEX</small><span class="badge" data-score="92"></span></button>
+  <button class="zone" data-go="s93"><b>9.2 事件驅動編程</b><small>EVENTS</small><span class="badge" data-score="93"></span></button>
+  <button class="zone" data-go="s94"><b>9.2 智能溫室與語音辨識</b><small>REAL-LIFE APPS</small><span class="badge" data-score="94"></span></button>
+</nav>
+
+<main>
+<\!-- ================= 9.1 ① 函式庫 ================= -->
+<section class="sec" id="s91">
+  <div class="sec-banner"><h2>9.1 使用擴充模組／函式庫進行實體設備編程</h2><p>實體設備 · 輸入和輸出 · 擷取傳感器數據 · 控制設備</p></div>
+  <div class="chips"><button data-jump="c91a">① 控制站：輸入與輸出</button><button data-jump="c91b">② 函式庫幫你做了甚麼？</button><button data-jump="drill91">🎯 練習</button></div>
+
+  <article class="card" id="c91a">
+    <div class="card-tag">① 控制站：用函式庫讀取傳感器、控制設備</div>
+    <div class="book"><ul>
+      <li><b>實體設備編程</b>涉及使用程式碼來控制現實世界的硬件（例如 BBC micro:bit），允許程式透過<b>輸入</b>和<b>輸出</b>與其物理環境互動。</li>
+      <li><b>擴充模組和函式庫</b>提供現成的函數來簡化硬件控制。它們允許程式設計師<b>擷取傳感器數據</b>（例如：光線水平、運動）以及<b>控制設備</b>（例如：伺服馬達、LED 顯示器），而無需了解硬件複雜的內部細節。</li></ul></div>
+    <p class="try">先調整溫室環境（光線、溫度），按按鈕或搖晃；再按下面的函式，看程式「讀到甚麼」或「令設備做甚麼」。</p>
+    <div class="station">
+      <div>
+        <div class="mb" id="mb1"><button class="btnAB" data-btn="A" aria-pressed="false" aria-label="按鈕 A">A</button><div class="leds" id="leds1"></div><button class="btnAB" data-btn="B" aria-pressed="false" aria-label="按鈕 B">B</button><div class="cap" id="cap1"></div></div>
+        <div class="ctl" style="justify-content:center"><button class="btn alt" id="shake1">📳 搖晃</button></div>
+      </div>
+      <div>
+        <div class="sensors">
+          <label>☀ 光線 <input type="range" id="env1Light" min="0" max="255" value="160"><output id="env1LightV"></output></label>
+          <label>🌡 溫度 <input type="range" id="env1Temp" min="0" max="40" value="24"><output id="env1TempV"></output></label>
+        </div>
+        <div class="devs" id="devs1"></div>
+        <div class="boxtitle" style="margin-top:.6rem">⬇ 輸入：擷取傳感器數據</div>
+        <div class="fnchips in" id="fnIn"></div>
+        <div class="boxtitle" style="margin-top:.6rem">⬆ 輸出：控制設備</div>
+        <div class="fnchips out" id="fnOut"></div>
+      </div>
+    </div>
+    <div class="boxtitle" style="margin-top:.6rem">程式與環境的互動紀錄</div>
+    <div class="log" id="log1" aria-live="polite"></div>
+    <div class="takeaway">輸入函數把物理環境變成程式可用的數據（例如光線 → 0 至 255 的整數）；輸出函數把程式的決定變成物理動作（例如亮燈、轉動伺服馬達）。</div>
+  </article>
+
+  <article class="card" id="c91b">
+    <div class="card-tag">② 函式庫幫你做了甚麼？</div>
+    <p class="try">在 5 × 5 的 LED 上畫一個圖案。左邊是「逐粒 LED 點亮」要寫的程式碼，右邊是用函式庫現成函數的寫法。</p>
+    <div class="grid2">
+      <div>
+        <div class="drawgrid" id="drawGrid" role="group" aria-label="點選 LED"></div>
+        <div class="ctl"><button class="btn alt" data-pat="heart">❤ 心形</button><button class="btn alt" data-pat="yes">✔ 剔號</button><button class="btn alt" data-pat="clear">清除</button></div>
+        <div class="counters" id="drawCnt"></div>
+      </div>
+      <div>
+        <div class="boxtitle">逐粒點亮：led.plot(x, y)</div><div class="codebox"><pre class="pre" id="drawCode" style="max-height:12rem;overflow:auto"></pre></div>
+        <div class="boxtitle" style="margin-top:.5rem">用現成函數（如果是內置圖示）</div><div class="codebox"><pre class="pre" id="drawLib"></pre></div>
+      </div>
+    </div>
+    <p class="hint">而 led.plot 本身也是函式庫函數：它替你處理 LED 的電路細節。沒有函式庫，便要自己了解硬件如何點亮每一粒 LED。</p>
+    <div class="takeaway">函式庫把複雜的硬件細節包裝成一個個簡單的函數。程式設計師只需知道函數「做甚麼」、要甚麼參數，不用了解硬件內部。</div>
+  </article>
+  <div class="drill" id="drill91"></div>
+</section>
+
+<\!-- ================= 9.1 ② 開發流程 ================= -->
+<section class="sec" id="s92">
+  <div class="sec-banner"><h2>9.1 開發流程</h2><p>編寫程式碼 → 模擬器測試 → 編譯成 .hex → 經 USB 下載到實體設備</p></div>
+  <div class="chips"><button data-jump="c92a">① 由程式碼到溫室</button><button data-jump="drill92">🎯 練習</button></div>
+
+  <article class="card" id="c92a">
+    <div class="card-tag">① 由程式碼到溫室</div>
+    <div class="book"><ul>
+      <li>開發過程通常包括<b>編寫程式碼</b>，在<b>模擬器</b>上進行測試以驗證邏輯，然後透過 <b>USB</b> 連接將編譯後的檔案（例如 <b>.hex 檔案</b>）下載到實體設備。</li></ul></div>
+    <div class="pipe" id="pipe">
+      <div class="stage" data-st="0">① 編寫程式碼<small>在編輯器寫 Python</small></div>
+      <div class="stage" data-st="1">② 模擬器測試<small>驗證邏輯</small></div>
+      <div class="stage" data-st="2">③ 編譯<small>產生 .hex 檔案</small></div>
+      <div class="stage" data-st="3">④ USB 下載<small>複製到 micro:bit</small></div>
+      <div class="stage" data-st="4">⑤ 實體設備運行<small>溫室真的亮燈</small></div>
+    </div>
+    <p class="try">任務：「天色暗（光線少於 50）時開燈，否則關燈」。先在模擬器拉動光線測試，發現問題便修正，再編譯和下載。</p>
+    <div class="grid2">
+      <div>
+        <div class="ctl"><b>程式版本：</b><button class="btn alt" data-ver="bug" aria-pressed="true">初稿</button><button class="btn alt" data-ver="fix" aria-pressed="false">修正版</button></div>
+        <div class="codebox"><pre class="pre" id="devCode"></pre></div>
+      </div>
+      <div>
+        <div class="boxtitle">② 模擬器 <span class="sim">模擬</span></div>
+        <div class="sensors"><label>☀ 光線 <input type="range" id="devLight" min="0" max="255" value="200"><output id="devLightV"></output></label></div>
+        <div class="devs"><span class="dev" id="devLamp">💡 溫室燈</span></div>
+        <div class="callout" id="devJudge"></div>
+        <div class="ctl"><button class="btn" id="devTest">✔ 測試通過，可以編譯</button><button class="btn" id="devBuild">③ 編譯</button><button class="btn" id="devUsb">④ 經 USB 下載</button><button class="btn alt" id="devReset">⟲ 重來</button></div>
+      </div>
+    </div>
+    <div class="log" id="devLog" aria-live="polite"></div>
+    <div class="takeaway">先在模擬器上測試，邏輯錯誤（例如 &gt; 和 &lt; 寫反）便可以在下載之前發現，不用每次都下載到實體設備才知道。編譯後的 .hex 檔案經 USB 下載，micro:bit 便會執行新程式。</div>
+  </article>
+  <div class="drill" id="drill92"></div>
+</section>
+
+<\!-- ================= 9.2 事件驅動 ================= -->
+<section class="sec" id="s93">
+  <div class="sec-banner"><h2>9.2 事件驅動編程</h2><p>事件決定程式流程 · 事件處理程序 · 與連續順序循環比較</p></div>
+  <div class="chips"><button data-jump="c93a">① 輪詢 vs 事件驅動</button><button data-jump="c93b">② 逐步執行：事件處理程序</button><button data-jump="drill93">🎯 練習</button></div>
+
+  <article class="card" id="c93a">
+    <div class="card-tag">① 連續的順序循環（輪詢） vs 事件驅動</div>
+    <div class="book"><ul>
+      <li><b>事件驅動編程</b>是一種編程範式，其中程式的流程由特定<b>事件</b>決定，例如通過<b>用戶行動</b>（例如：按下按鈕）或<b>傳感器觸發</b>特定的反應（例如：搖晃設備，或光線水平越過定義的閾值）。</li>
+      <li><b>事件處理程序</b>是特定的子程式，設計為<b>僅在特定事件發生時運行</b>。這容許實體設備能夠快速對其環境的變化作出反應，而不僅僅依賴於連續的順序循環。</li></ul></div>
+    <div class="grid2">
+      <div><div class="boxtitle">寫法甲：連續循環，每隔一段時間檢查一次（輪詢）</div><div class="codebox"><pre class="pre" id="pollCode"></pre></div></div>
+      <div><div class="boxtitle">寫法乙：事件驅動</div><div class="codebox"><pre class="pre" id="evCode"></pre></div></div>
+    </div>
+    <p class="try">3 秒內，學生按了幾下按鈕 A（灰色長條是按住的時間）。改變輪詢的間隔，看寫法甲會不會漏掉、反應慢了多少。</p>
+    <div class="ctl"><label class="field">寫法甲的檢查間隔 <select id="tlGap"><option value="50">50 毫秒</option><option value="100">100 毫秒</option><option value="500" selected>500 毫秒</option><option value="1000">1000 毫秒</option></select></label>
+      <b>按鍵模式：</b><button class="btn alt" data-tl="mix">長短混合</button><button class="btn alt" data-tl="quick">連續快按</button><button class="btn alt" data-tl="rand">隨機</button></div>
+    <div class="tl" id="tlChart"></div>
+    <div style="overflow-x:auto;margin-top:.5rem"><table class="spec" id="tlTable"></table></div>
+    <div class="callout" id="tlNote"></div>
+    <div class="takeaway">輪詢要不停檢查，即使甚麼也沒發生；間隔太長會反應慢，甚至漏掉短促的事件。事件驅動只在事件發生時運行對應的處理程序，反應快，也不用寫連續檢查的循環。</div>
+  </article>
+
+  <article class="card" id="c93b">
+    <div class="card-tag">② 逐步執行：事件 → 處理程序 → 輸出（追蹤表）</div>
+    <p class="try">按下面的按鈕排好事件次序（或直接修改），再逐步執行。留意：程式先「登記」處理程序，之後每個事件只運行它對應的那一個。</p>
+    <div class="station">
+      <div>
+        <div class="mb" id="mb2"><span class="btnAB" aria-hidden="true">A</span><div class="leds" id="leds2"></div><span class="btnAB" aria-hidden="true">B</span><div class="cap" id="cap2"></div></div>
+      </div>
+      <div>
+        <div class="ctl"><b>加入事件：</b><button class="btn alt" data-ev="A">按 A</button><button class="btn alt" data-ev="B">按 B</button><button class="btn alt" data-ev="搖晃">搖晃</button><button class="btn alt" id="evClear">清空</button></div>
+        <label class="field">事件次序 <input class="mono" id="evList" value="A, A, 搖晃, B, A" size="26"></label>
+        <div class="evq" id="evQ"></div>
+      </div>
+    </div>
+    <div id="evStepper"></div>
+    <div class="takeaway">每個事件只觸發它自己的事件處理程序；沒有事件時，程式甚麼也不用做。global count 令處理程序可以修改程式頂層的 count。</div>
+  </article>
+  <div class="drill" id="drill93"></div>
+</section>
+
+<\!-- ================= 9.2 現實生活應用 ================= -->
+<section class="sec" id="s94">
+  <div class="sec-banner"><h2>9.2 智能溫室與語音辨識</h2><p>多個傳感器 · 多個事件處理程序 · 外部函式庫（人工智能、驅動程式）</p></div>
+  <div class="chips"><button data-jump="c94a">① 智能溫室</button><button data-jump="c94b">② 逐步執行：越過閾值</button><button data-jump="c94c">③ 語音辨識</button><button data-jump="drill94">🎯 練習</button></div>
+
+  <article class="card" id="c94a">
+    <div class="card-tag">① 智能溫室：多個傳感器 + 多個事件處理程序</div>
+    <div class="book"><ul>
+      <li>複雜的現實生活應用，例如<b>語音辨識</b>或<b>智能溫室系統</b>，可能結合了<b>多個傳感器和事件處理程序</b>，有些時候還結合<b>外部電腦函式庫</b>，如人工智能或驅動程式，以自動化任務並有效地處理數據。</li></ul></div>
+    <p class="try">拉動環境數值，也可以改閾值。只有讀數「越過」閾值的一刻，才會觸發事件、運行處理程序。</p>
+    <div class="grid2">
+      <div>
+        <div class="sensors">
+          <label>☀ 光線 <input type="range" id="ghLight" min="0" max="255" value="150"><output id="ghLightV"></output></label>
+          <label>🌡 溫度 <input type="range" id="ghTemp" min="10" max="40" value="25"><output id="ghTempV"></output></label>
+          <label>💧 泥土濕度 <input type="range" id="ghSoil" min="0" max="100" value="60"><output id="ghSoilV"></output></label>
+        </div>
+        <div style="overflow-x:auto;margin-top:.5rem"><table class="spec">
+          <thead><tr><th>事件（閾值可改）</th><th>事件處理程序</th><th>輸出設備</th></tr></thead>
+          <tbody>
+            <tr><td class="l">光線 &lt; <input class="mono" id="thLight" type="number" value="80" min="0" max="255" style="width:4.5rem"></td><td class="mono">on_dark / on_bright</td><td>💡 燈</td></tr>
+            <tr><td class="l">溫度 &gt; <input class="mono" id="thTemp" type="number" value="30" min="10" max="40" style="width:4.5rem"></td><td class="mono">on_hot / on_cool</td><td>🌀 風扇＋🪟 窗（伺服馬達）</td></tr>
+            <tr><td class="l">濕度 &lt; <input class="mono" id="thSoil" type="number" value="40" min="0" max="100" style="width:4.5rem"></td><td class="mono">on_dry / on_wet</td><td>🚿 水泵</td></tr>
+          </tbody></table></div>
+      </div>
+      <div class="house" id="ghHouse"></div>
+    </div>
+    <div class="boxtitle" style="margin-top:.6rem">事件 → 處理程序 → 輸出（時間線）</div>
+    <div class="log" id="ghLog" aria-live="polite"></div>
+    <div class="takeaway">三個傳感器、六個事件處理程序同時運作，溫室便能自動照顧植物。讀數一直高於閾值時不會重複觸發——事件是「越過」閾值的那一刻。</div>
+  </article>
+
+  <article class="card" id="c94b">
+    <div class="card-tag">② 逐步執行：怎樣判斷「越過閾值」？（追蹤表）</div>
+    <p class="try">這段程式用一串溫度讀數，模擬事件系統怎樣判斷溫度越過閾值。fan_on 記住目前的狀態，所以同一個事件不會重複觸發。</p>
+    <div class="ctl"><label class="field">readings <input class="mono" id="thList" value="26, 29, 31, 33, 30, 28" size="24"></label><label class="field">THRESHOLD <input class="mono" id="thVal" type="number" value="30" style="width:5rem"></label></div>
+    <div id="thStepper"></div>
+    <div class="takeaway">只在「由不超過變成超過」或「由超過變成不超過」時輸出——這正是事件驅動系統替你做的檢查。</div>
+  </article>
+
+  <article class="card" id="c94c">
+    <div class="card-tag">③ 語音辨識：外部人工智能函式庫 <span class="sim">模擬</span></div>
+    <p>真正的語音辨識要用外部的人工智能函式庫把聲音轉成文字；程式只需寫「辨識到某句說話」時運行的事件處理程序。這裏用打字代替說話。</p>
+    <div class="grid2">
+      <div><div class="codebox"><pre class="pre" id="vcCode"></pre></div></div>
+      <div>
+        <div class="ctl"><label class="field">🎤 說：<input id="vcIn" value="開燈" size="12"></label><button class="btn" id="vcGo">辨識</button></div>
+        <div class="ctl"><button class="btn alt" data-vc="開燈">開燈</button><button class="btn alt" data-vc="關燈">關燈</button><button class="btn alt" data-vc="開風扇">開風扇</button><button class="btn alt" data-vc="澆水">澆水</button><button class="btn alt" data-vc="唱歌">唱歌</button></div>
+        <div class="devs" id="vcDevs"></div>
+        <div class="log" id="vcLog" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="takeaway">人工智能函式庫負責困難的部分（把聲音變成文字），程式設計師只需處理「辨識結果」這個事件——這就是結合外部函式庫的好處。</div>
+  </article>
+  <div class="drill" id="drill94"></div>
+</section>
+
+<section class="card" id="report" style="margin-top:3rem">
+  <div class="card-tag">✔ 溫室日誌</div>
+  <div class="report" id="reportCards"></div>
+  <div class="ctl" style="margin-top:.8rem"><span class="hint" id="reportTotal"></span><button class="btn alt" id="clearAll" style="margin-left:auto">清除本裝置上的紀錄</button></div>
+  <details class="teacher" style="margin-top:1rem">
+    <summary>教師用：課本重點 → 對應的互動或練習</summary>
+    <div class="map-wrap" style="padding-top:.5rem"><table class="map" id="mapTable"></table></div>
+  </details>
+</section>
+</main>
+<footer>智能溫室 · DSE ICT 選修單元 C 第 9 章 · 呂Sir 的 ICT 互動課件</footer>
+<script>
+const CONFIG = { INDEX_URL: "./", STORAGE_KEY: "electiveC-ch9-progress-v1" };
+const SECTIONS = [
+  { id: '91', name: '9.1 擴充模組／函式庫', anchor: '#s91' },
+  { id: '92', name: '9.1 開發流程', anchor: '#s92' },
+  { id: '93', name: '9.2 事件驅動編程', anchor: '#s93' },
+  { id: '94', name: '9.2 智能溫室與語音辨識', anchor: '#s94' }
+];
+const QUESTIONS = [
+  /* ---------- 9.1 函式庫 ---------- */
+  { id: 'q1', sec: '91', type: 'mc', tag: '概念', stem: '以下哪一項最能描述「實體設備編程」？',
+    options: [
+      { t: '用程式碼控制現實世界的硬件，透過輸入和輸出與物理環境互動', ok: 1, why: '例如用程式控制 BBC micro:bit 讀取光線、亮起 LED。' },
+      { t: '只在電腦螢幕上製作動畫', why: '實體設備編程要與現實世界的硬件互動。' },
+      { t: '用人手焊接電路，不需要程式', why: '實體設備編程的重點是用程式碼控制硬件。' },
+      { t: '把程式印在紙上交給老師', why: '這與硬件互動無關。' }] },
+  { id: 'q2', sec: '91', type: 'mc', tag: '概念', stem: '使用擴充模組和函式庫進行硬件控制，主要好處是：',
+    options: [
+      { t: '提供現成的函數，無需了解硬件複雜的內部細節', ok: 1, why: '例如 basic.show_icon() 一行便能顯示圖示，不用處理 LED 的電路。' },
+      { t: '程式不再需要任何輸入', why: '函式庫正是用來擷取傳感器數據（輸入）的。' },
+      { t: '程式一定不會有錯誤', why: '函式庫不能保證你的邏輯正確，仍要測試。' },
+      { t: '不用再下載程式到設備', why: '程式仍要編譯並下載到實體設備。' }] },
+  { id: 'q3', sec: '91', type: 'mc', tag: '分類', stem: '以下哪一個函數用來「擷取傳感器數據」？',
+    options: [
+      { t: 'input.light_level()', ok: 1, why: '讀取光線水平，把物理環境變成數據（輸入）。' },
+      { t: 'basic.show_icon(IconNames.HEART)', why: '這是控制 LED 顯示器（輸出）。' },
+      { t: 'pins.servo_write_pin(AnalogPin.P0, 90)', why: '這是控制伺服馬達（輸出）。' },
+      { t: 'pins.digital_write_pin(DigitalPin.P1, 1)', why: '這是向接腳輸出訊號，例如開燈（輸出）。' }] },
+  { id: 'q4', sec: '91', type: 'mc', tag: '分類', stem: '課本提到的「伺服馬達」和「LED 顯示器」屬於：',
+    options: [
+      { t: '程式可以控制的設備（輸出）', ok: 1, why: '程式透過函式庫控制它們轉動或顯示。' },
+      { t: '傳感器（輸入）', why: '傳感器例如光線、運動（加速度計），是用來擷取數據的。' },
+      { t: '編譯器', why: '編譯器把程式碼變成 .hex 檔案，不是硬件設備。' },
+      { t: 'USB 連接線', why: 'USB 用來下載程式，不是被程式控制的設備。' }] },
+  { id: 'q5', sec: '91', type: 'mc', tag: '預測輸出', stem: '光線傳感器的讀數是 30。以下程式會在 LED 顯示甚麼？',
+    code: 'light = input.light_level()\nif light < 50:\n    basic.show_string("N")\nelse:\n    basic.show_string("D")',
+    options: [
+      { t: 'N', ok: 1, why: '30 < 50 → True，顯示 "N"（夜）。' },
+      { t: 'D', why: '30 < 50 成立，所以不會進入 else。' },
+      { t: '30', why: '程式沒有顯示 light 的數值，只顯示一個字母。' },
+      { t: '甚麼也不顯示', why: 'if 或 else 其中一邊一定會執行。' }] },
+
+  /* ---------- 9.1 開發流程 ---------- */
+  { id: 'q6', sec: '92', type: 'parsons', tag: '排列步驟', stem: '排列 micro:bit 程式的開發流程。',
+    lines: [
+      { c: '編寫程式碼', why: '先寫程式。' },
+      { c: '在模擬器上測試，驗證邏輯', why: '下載前先在模擬器找出邏輯錯誤。' },
+      { c: '編譯，產生 .hex 檔案', why: '把程式碼編譯成設備可執行的檔案。' },
+      { c: '透過 USB 連接下載到實體設備', why: '把 .hex 檔案傳到 micro:bit。' },
+      { c: '實體設備運行程式', why: '下載後設備便執行新程式。' }] },
+  { id: 'q7', sec: '92', type: 'mc', tag: '概念', stem: '為甚麼要先在模擬器上測試程式？',
+    options: [
+      { t: '可以在下載到實體設備前驗證邏輯，及早發現錯誤', ok: 1, why: '例如 > 和 < 寫反，在模擬器拉動光線便能發現。' },
+      { t: '模擬器會自動修正所有錯誤', why: '模擬器只讓你測試，修正要靠程式設計師。' },
+      { t: '模擬器測試後便不用下載', why: '測試後仍要編譯，經 USB 下載到實體設備。' },
+      { t: '因為實體設備不能執行 Python', why: '實體設備執行的是編譯後的檔案。' }] },
+  { id: 'q8', sec: '92', type: 'mc', tag: '概念', stem: '下載到 micro:bit 的 .hex 檔案是：',
+    options: [
+      { t: '編譯後的檔案', ok: 1, why: '課本：透過 USB 連接將編譯後的檔案（例如 .hex 檔案）下載到實體設備。' },
+      { t: '傳感器記錄的數據檔', why: '.hex 檔案是程式，不是數據紀錄。' },
+      { t: '程式的原始碼文字檔', why: '原始碼要先編譯，才成為 .hex 檔案。' },
+      { t: 'LED 圖案的圖片檔', why: '.hex 檔案包含整個編譯後的程式。' }] },
+  { id: 'q9', sec: '92', type: 'mc', tag: '情境選擇', stem: '小芳把程式下載到溫室的 micro:bit 後，發現燈在白天亮起、晚上反而熄滅。她應該：',
+    options: [
+      { t: '修正程式碼，先在模擬器測試暗和亮兩種情況，通過後再編譯下載', ok: 1, why: '這是邏輯錯誤，應按開發流程修正並在模擬器驗證。' },
+      { t: '換一部新的 micro:bit', why: '硬件沒有問題，是程式邏輯錯了。' },
+      { t: '把 USB 線換一條', why: 'USB 只負責下載，不會令邏輯相反。' },
+      { t: '不用理會，晚上把燈關掉便可', why: '應修正程式，令系統自動正確運作。' }] },
+
+  /* ---------- 9.2 事件驅動 ---------- */
+  { id: 'q10', sec: '93', type: 'mc', tag: '概念', stem: '「事件驅動編程」是指：',
+    options: [
+      { t: '程式的流程由特定事件決定，例如按下按鈕或傳感器觸發', ok: 1, why: '事件發生，才運行對應的處理程序。' },
+      { t: '程式由第一行順序執行到最後一行便結束', why: '這是順序執行，流程不由事件決定。' },
+      { t: '程式不停用循環檢查所有傳感器', why: '這是輪詢（連續的順序循環）。' },
+      { t: '程式只可以處理一個事件', why: '可以登記多個事件處理程序。' }] },
+  { id: 'q11', sec: '93', type: 'mc', tag: '概念', stem: '關於「事件處理程序」，以下哪一項正確？',
+    options: [
+      { t: '它是特定的子程式，只在特定事件發生時運行', ok: 1, why: '令實體設備能快速對環境變化作出反應。' },
+      { t: '它在程式開始時一定會運行一次', why: '定義和登記時不會運行，要等事件發生。' },
+      { t: '它會不停重複運行', why: '只在事件發生時運行。' },
+      { t: '它不可以修改任何變量', why: '可以，例如用 global count 修改頂層變量。' }] },
+  { id: 'q12', sec: '93', type: 'trace', tag: '填寫追蹤表', stem: '事件依次為：按 A、按 A、搖晃、按 B、按 A。完成追蹤表（每個事件處理完之後的 count 和 LED 顯示），並寫出 LED 最後顯示的內容。',
+    code: 'count = 0\ndef on_button_pressed_a():\n    global count\n    count = count + 1\n    basic.show_number(count)\ndef on_button_pressed_b():\n    global count\n    count = 0\n    basic.show_number(count)\ndef on_gesture_shake():\n    basic.show_string("S")\ninput.on_button_pressed(Button.A, on_button_pressed_a)\ninput.on_button_pressed(Button.B, on_button_pressed_b)\ninput.on_gesture(Gesture.SHAKE, on_gesture_shake)',
+    cols: ['事件', 'count', 'LED 顯示'],
+    rows: [
+      { c: [{ g: '按 A' }, { a: ['1'] }, { a: ['1'] }], why: 'count 0 → 1，顯示 1。' },
+      { c: [{ g: '按 A' }, { a: ['2'] }, { a: ['2'] }], why: 'count 1 → 2，顯示 2。' },
+      { c: [{ g: '搖晃' }, { a: ['2'] }, { a: ['S', '"S"'] }], why: '搖晃只顯示 S，count 不變。' },
+      { c: [{ g: '按 B' }, { a: ['0'] }, { a: ['0'] }], why: 'count 歸零，顯示 0。' },
+      { c: [{ g: '按 A' }, { a: ['1'] }, { a: ['1'] }], why: 'count 0 → 1，顯示 1。' }],
+    output: { a: ['1'], why: '最後一個事件是按 A，LED 顯示 1。' } },
+  { id: 'q13', sec: '93', type: 'mc', tag: '預測輸出', stem: '用 Q12 的程式。如果完全沒有人按按鈕或搖晃設備，會發生甚麼？',
+    options: [
+      { t: '三個處理程序都不會運行，LED 不顯示任何數字', ok: 1, why: '事件處理程序只在事件發生時運行；程式只是在等待。' },
+      { t: 'LED 會不停顯示 0、1、2……', why: '沒有事件，count 不會改變。' },
+      { t: '三個處理程序會依次各運行一次', why: '登記處理程序不等於運行它。' },
+      { t: '程式出錯並停止', why: '沒有事件是正常情況，程式會繼續等待。' }] },
+  { id: 'q14', sec: '93', type: 'find', tag: '找錯', stem: '學生想在按下按鈕 A 時顯示心形，但程式一開始便顯示心形，之後按 A 卻沒有反應。點選出錯的一行。',
+    lines: [
+      { c: 'def on_button_pressed_a():', why: '定義處理程序正確。' },
+      { c: '    basic.show_icon(IconNames.HEART)', why: '顯示心形的寫法正確。' },
+      { c: 'input.on_button_pressed(Button.A, on_button_pressed_a())', ok: 1, why: '多了一對括號：on_button_pressed_a() 會立即運行函數，傳入的是它的傳回值（None）。應傳入函數名稱 on_button_pressed_a。' }] },
+  { id: 'q15', sec: '93', type: 'mc', tag: '情境選擇', stem: '程式用連續循環每 500 毫秒檢查一次按鈕。學生快速按了一下（只按住 100 毫秒）。最可能的結果是：',
+    options: [
+      { t: '程式可能漏掉這次按鍵', ok: 1, why: '按鍵在兩次檢查之間開始又結束，檢查時按鈕已放開。' },
+      { t: '程式一定會即時反應', why: '要等到下一次檢查才看到；可能已經放開。' },
+      { t: '程式會偵測到 5 次按鍵', why: '每次檢查只看當時有沒有被按住。' },
+      { t: '程式會停止運行', why: '漏掉按鍵不會令程式停止。' }] },
+  { id: 'q16', sec: '93', type: 'parsons', tag: '排列程式碼', stem: '排列程式碼：每次按下按鈕 A，計數加 1 並顯示（已縮排好）。',
+    lines: [
+      { c: 'count = 0', why: '先建立頂層變量。' },
+      { c: 'def on_button_pressed_a():', why: '定義事件處理程序。' },
+      { c: '    global count', why: '要修改頂層的 count。' },
+      { c: '    count = count + 1', why: '計數加 1。' },
+      { c: '    basic.show_number(count)', why: '顯示新的計數。' },
+      { c: 'input.on_button_pressed(Button.A, on_button_pressed_a)', why: '最後登記：按 A 時運行處理程序。' }] },
+
+  /* ---------- 9.2 智能溫室 ---------- */
+  { id: 'q17', sec: '94', type: 'mc', tag: '概念', stem: '根據課本，語音辨識、智能溫室等複雜應用通常會：',
+    options: [
+      { t: '結合多個傳感器和事件處理程序，有時還結合人工智能或驅動程式等外部函式庫', ok: 1, why: '以自動化任務並有效地處理數據。' },
+      { t: '只用一個傳感器和一條 if 語句', why: '複雜應用要結合多個傳感器和處理程序。' },
+      { t: '不能使用函式庫', why: '它們常常依賴外部函式庫，例如人工智能。' },
+      { t: '一定要用人手操作每個設備', why: '目的正是自動化任務。' }] },
+  { id: 'q18', sec: '94', type: 'trace', tag: '填寫追蹤表', stem: '完成追蹤表（每個讀數處理完之後的值），並寫出程式的全部輸出（用逗號分隔）。',
+    code: 'readings = [26, 29, 31, 33, 30, 28]\nTHRESHOLD = 30\nfan_on = False\nfor t in readings:\n    if t > THRESHOLD and not fan_on:\n        fan_on = True\n        print("開風扇")\n    elif t <= THRESHOLD and fan_on:\n        fan_on = False\n        print("關風扇")',
+    cols: ['t', 't > THRESHOLD', 'fan_on'],
+    rows: [
+      { c: [{ g: '26' }, { a: ['False'] }, { a: ['False'] }], why: '26 不大於 30，風扇本來已關，沒有事件。' },
+      { c: [{ g: '29' }, { a: ['False'] }, { a: ['False'] }], why: '同上。' },
+      { c: [{ g: '31' }, { a: ['True'] }, { a: ['True'] }], why: '越過閾值，fan_on 變 True，輸出「開風扇」。' },
+      { c: [{ g: '33' }, { a: ['True'] }, { a: ['True'] }], why: '風扇已開，不重複觸發。' },
+      { c: [{ g: '30' }, { a: ['False'] }, { a: ['False'] }], why: '30 <= 30 而且風扇開着，輸出「關風扇」。' },
+      { c: [{ g: '28' }, { a: ['False'] }, { a: ['False'] }], why: '風扇已關，沒有事件。' }],
+    output: { a: ['開風扇,關風扇', '開風扇，關風扇', '開風扇、關風扇'], why: '只在越過閾值時輸出：31 時開風扇，30 時關風扇。' } },
+  { id: 'q19', sec: '94', type: 'mc', tag: '概念', stem: 'Q18 的程式為甚麼需要 fan_on 這個變量？',
+    options: [
+      { t: '記住風扇目前的狀態，令「開風扇」只在越過閾值的一刻觸發一次', ok: 1, why: '沒有它，31 和 33 都會輸出「開風扇」。' },
+      { t: '用來儲存溫度讀數', why: '溫度讀數存在 t。' },
+      { t: '用來控制循環的次數', why: '循環次數由 readings 的長度決定。' },
+      { t: '其實不需要，刪去也一樣', why: '刪去會重複觸發，或無法判斷何時關風扇。' }] },
+  { id: 'q20', sec: '94', type: 'mc', tag: '概念', stem: '在語音辨識應用中，把聲音轉換成文字的工作通常由誰負責？',
+    options: [
+      { t: '外部的人工智能函式庫', ok: 1, why: '程式設計師只需處理「辨識到某句說話」這個事件。' },
+      { t: 'micro:bit 的 LED 顯示器', why: 'LED 顯示器是輸出設備。' },
+      { t: '程式設計師自己逐個聲音頻率寫 if 判斷', why: '這太複雜，正是要靠現成的 AI 函式庫。' },
+      { t: 'USB 連接線', why: 'USB 只用來下載程式。' }] },
+  { id: 'q21', sec: '94', type: 'mc', tag: '概念', stem: '以下哪一項是「傳感器觸發」的事件？',
+    options: [
+      { t: '光線水平越過定義的閾值', ok: 1, why: '課本例子：搖晃設備，或光線水平越過定義的閾值。' },
+      { t: '程式由第一行執行到第二行', why: '這是順序執行，不是事件。' },
+      { t: '程式設計師把程式存檔', why: '這與設備運行時的事件無關。' },
+      { t: '變量 count 被宣告', why: '宣告變量不是事件。' }] },
+  { id: 'q22', sec: '94', type: 'fill', tag: '程式碼填空', stem: '完成「溫度越過閾值」的判斷。',
+    code: 'for t in readings:\n    if t > THRESHOLD and not fan_on:\n        fan_on = [[0]]\n        print("開風扇")\n    elif t [[1]] THRESHOLD and fan_on:\n        fan_on = False\n        print("關風扇")',
+    blanks: [
+      { a: ['True'], wrong: { 'False': '開了風扇，狀態應記為 True。', 'true': 'Python 的布爾值首字母要大寫：True。' }, model: 'True', why: '記住風扇已開。' },
+      { a: ['<='], wrong: { '<': '只寫 < 的話，溫度剛好等於 30 時風扇不會關；與「> THRESHOLD 才開」不配合。', '>': '溫度高時應開風扇，不是關。', '==': '只在剛好等於閾值時才關，太嚴格。' }, model: '<=', why: '不超過閾值（<=）時關風扇，與上面的 > 互相配合。' }] }
+];
+const MAPPING = [
+  ['9.1 (1) 實體設備編程：控制現實世界的硬件（BBC micro:bit），透過輸入和輸出與環境互動', '9.1 ① 控制站（環境滑桿、按鈕、搖晃；輸入／輸出紀錄）', 'Q1、Q5'],
+  ['9.1 (2) 擴充模組和函式庫：擷取傳感器數據（光線、運動），控制設備（伺服馬達、LED 顯示器），無需了解內部細節', '9.1 ① 輸入函數／輸出函數按鈕；② 逐粒點亮 vs 現成函數', 'Q2、Q3、Q4'],
+  ['9.1 (3) 開發流程：編寫 → 模擬器測試 → 經 USB 下載編譯後的 .hex 檔案', '9.1 開發流程 ① 流程條、初稿／修正版模擬器測試、編譯、USB 下載', 'Q6、Q7、Q8、Q9'],
+  ['9.2 (1) 事件驅動編程：流程由事件決定（按下按鈕；搖晃、光線越過閾值）', '9.2 ① 輪詢 vs 事件驅動時間線；② 事件逐步執行', 'Q10、Q15、Q21'],
+  ['9.2 (2) 事件處理程序：只在特定事件發生時運行，比連續順序循環反應更快', '9.2 ① 檢查次數與延遲比較；② 事件 → 處理程序 → 輸出（追蹤表）', 'Q11、Q12、Q13、Q14、Q16'],
+  ['9.2 (3) 複雜應用：語音辨識、智能溫室；多個傳感器和事件處理程序，結合 AI／驅動程式等外部函式庫', '9.2 智能溫室 ① 三個傳感器、六個處理程序、可調閾值；② 越過閾值逐步執行；③ 語音辨識（模擬 AI 函式庫）', 'Q17、Q18、Q19、Q20、Q22']
+];
+<\/script>
+<script>
+
+/* ================= 共用工具 ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function parseIntList(s, max = 12) {
+  const out = [];
+  String(s).split(/[,，\s]+/).forEach(t => { if (t === '') return; const n = Number(t); if (Number.isInteger(n) && Math.abs(n) <= 9999) out.push(n); });
+  return out.slice(0, max);
+}
+function clampInt(v, lo, hi, d) { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; }
+
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || '{}') || {}; } catch (e) { return {}; } },
+  get(k, d) { const o = this.read(); return (o && k in o) ? o[k] : d; },
+  set(k, v) { try { const o = this.read(); o[k] = v; localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(o)); } catch (e) { /* 寫入失敗也照常運作 */ } },
+  clear() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+};
+
+const Sound = {
+  on: false, ctx: null,
+  beep(f = 600, d = .06, type = 'square', vol = .06) {
+    if (!this.on) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + d + .02);
+    } catch (e) {}
+  },
+  step() { this.beep(520, .04); }, ok() { this.beep(880, .14, 'triangle', .09); }, bad() { this.beep(170, .2, 'sawtooth', .05); }
+};
+
+/* ================= Python 值的表示（與 Python 3 repr 一致） ================= */
+const PY = {
+  int: n => String(n),
+  float(x) {
+    if (Number.isNaN(x)) return 'nan';
+    if (!Number.isFinite(x)) return x > 0 ? 'inf' : '-inf';
+    if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+    const a = Math.abs(x);
+    if (a >= 1e16 || a < 1e-4) {
+      let [m, e] = x.toExponential().split('e');
+      const sign = e[0] === '-' ? '-' : '+'; let d = e.replace(/^[+-]/, ''); if (d.length < 2) d = '0' + d;
+      return m + 'e' + sign + d;
+    }
+    if (Number.isInteger(x)) return x.toFixed(0) + '.0';
+    return String(x);
+  },
+  str(s) {
+    s = String(s);
+    const q = (s.includes("'") && !s.includes('"')) ? '"' : "'";
+    let b = s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t').replace(/\r/g, '\\r');
+    if (q === "'") b = b.replace(/'/g, "\\'");
+    return q + b + q;
+  },
+  bool: b => b ? 'True' : 'False',
+  list: arr => '[' + arr.join(', ') + ']'
+};
+function noisyFloat(s) { const m = /\.(\d+)/.exec(s); return !!(m && m[1].length >= 10); }
+
+/* ================= 語法顯示 ================= */
+const PY_KW = new Set(['def', 'return', 'for', 'in', 'if', 'elif', 'else', 'while', 'class', 'True', 'False', 'None', 'and', 'or', 'not', 'import', 'with', 'as', 'pass', 'global']);
+const PY_BI = new Set(['print', 'len', 'int', 'float', 'str', 'range', 'input', 'self', 'append', 'pop', 'sum']);
+function hlPy(src) {
+  const re = /("""[\s\S]*?"""|"[^"]*"|'[^']*'|#[^\n]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); const t = m[0];
+    if (t[0] === '#') out += `<span class="c">${esc(t)}</span>`;
+    else if (t[0] === '"' || t[0] === "'") out += `<span class="s">${esc(t)}</span>`;
+    else if (/^\d/.test(t)) out += `<span class="n">${esc(t)}</span>`;
+    else if (PY_KW.has(t)) out += `<span class="k">${t}</span>`;
+    else if (PY_BI.has(t)) out += `<span class="b">${t}</span>`;
+    else if (/^[A-Z][A-Z0-9_]+$/.test(t)) out += `<span class="cn">${t}</span>`;
+    else out += esc(t);
+    last = m.index + t.length;
+  }
+  return out + esc(src.slice(last));
+}
+const PC_KW = /\b(FUNCTION|END|RETURN|FOR|EACH|IN|NEXT|IF|THEN|ELSE|OUTPUT|WHILE|DO|TYPE|ENDTYPE|NEW|AND|OR|NOT|TRUE|FALSE|OPEN|READ|WRITE|APPEND|AS|CLOSE|REPLACE|WITH|SPLIT|TRIM|INT|LENGTH|DOWNTO|TO|SWAP|EXIT|APPEND|WHEN|GLOBAL|ELSEIF)\b/g;
+function hlPc(src) {
+  const ci = src.indexOf('//');
+  const code = ci >= 0 ? src.slice(0, ci) : src, com = ci >= 0 ? src.slice(ci) : '';
+  let h = esc(code).replace(PC_KW, '<span class="pk">$1</span>').replace(/←/g, '<span class="arr">←</span>');
+  return h + (com ? `<span class="c">${esc(com)}</span>` : '');
+}
+
+/* ================= 執行記錄器 ================= */
+class Rec {
+  constructor(startNote) { this.steps = []; this.v = {}; this.out = []; this.touched = new Set(); this.push(null, startNote || '按「▶ 下一步」開始逐行執行。'); }
+  set(k, val) { this.v[k] = val; this.touched.add(k); }
+  del(...ks) { ks.forEach(k => delete this.v[k]); }
+  print(s) { this.out.push(String(s)); }
+  push(line, note, extra = {}) {
+    const prev = this.steps[this.steps.length - 1];
+    const vars = Object.assign({}, this.v), changed = [];
+    for (const k in vars) if (this.touched.has(k) || !prev || prev.vars[k] !== vars[k]) changed.push(k);
+    const newOut = prev ? this.out.slice(prev.out.length) : [];
+    this.steps.push(Object.assign({ line, vars, out: this.out.slice(), newOut, note, changed: prev ? changed : [] }, extra));
+    this.touched = new Set();
+  }
+}
+
+/* ================= 逐步執行器 ================= */
+class Stepper {
+  /* prog: { rows(p), cols(p), run(p), predict?(p), explain?(p), varLabel?(k) }  getP: () => params  hooks: { onStep(step, i, steps) } */
+  constructor(root, prog, getP, hooks = {}) {
+    this.root = root; this.prog = prog; this.getP = getP; this.hooks = hooks; this.timer = null; this.view = 'py';
+    root.classList.add('stepper'); if (hooks.breakpoints) root.classList.add('bp-on'); if (hooks.wide) root.classList.add('wide'); if (hooks.noVars) root.classList.add('novars');
+    root.innerHTML = `
+      <div class="st-pred"></div>
+      <div class="st-grid">
+        <div>
+          <div class="st-codehead"><b>程式碼（Python ｜ 偽代碼）</b>
+            <span class="viewsw" role="group" aria-label="切換顯示"><button class="btn alt" data-v="py" aria-pressed="true">Python</button><button class="btn alt" data-v="pc" aria-pressed="false">偽代碼</button></span></div>
+          <div class="codebox"><table class="codetab only-py"><thead><tr><th></th><th></th><th class="pyh">Python</th><th class="pch">偽代碼</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="st-side">
+          <div${hooks.noVars ? ' hidden' : ''}><div class="boxtitle">📦 變量（貨箱）</div><div class="vars"></div></div>
+          <div><div class="boxtitle">🖨 輸出</div><div class="console" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <div class="note" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn alt" data-a="reset" title="重設">⟲ 重設</button>
+        <button class="btn alt" data-a="prev" title="上一步">◀ 上一步</button>
+        <button class="btn" data-a="next" title="下一步">▶ 下一步</button>
+        <button class="btn dark" data-a="play" aria-pressed="false">⏵ 自動播放</button>
+        ${hooks.breakpoints ? '<button class="btn alt" data-a="bp">⏩ 執行到斷點</button>' : ''}
+        <label>速度 <input type="range" min="1" max="5" value="3" data-a="speed" aria-label="自動播放速度"></label>
+        <span class="cnt" aria-live="off"></span>
+      </div>
+      <div class="hook"></div>
+      <details class="trace-box"${hooks.traceOpen ? ' open' : ''}><summary>📋 追蹤表 <span class="hint">（只記下該步改變了的值；▶ 為目前一步）</span></summary>
+      <div class="trace-wrap"><table class="trace"></table></div></details>`;
+    this.$ = s => root.querySelector(s);
+    root.querySelector('.ctrl').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'next') { this.stop(); this.step(1); } else if (a === 'prev') { this.stop(); this.step(-1); }
+      else if (a === 'reset') { this.stop(); this.go(0); } else if (a === 'bp') { this.stop(); this.runToBp(); } else if (a === 'play') { this.timer ? this.stop() : this.play(); }
+    });
+    root.querySelector('.viewsw').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; this.view = b.dataset.v;
+      $$('.viewsw button', root).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const t = this.$('.codetab'); t.classList.toggle('only-py', this.view === 'py'); t.classList.toggle('only-pc', this.view === 'pc');
+    });
+    this.bps = new Set();
+    if (hooks.breakpoints) root.querySelector('.codetab tbody').addEventListener('click', e => {
+      const td = e.target.closest('td.ln'); if (!td || !td.textContent) return;
+      const id = td.parentElement.dataset.id; this.bps.has(id) ? this.bps.delete(id) : this.bps.add(id); this.paintBps();
+    });
+    this.rebuild();
+  }
+  paintBps() {
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = this.bps.has(tr.dataset.id); tr.classList.toggle('bp', on); tr.querySelector('.ln').setAttribute('aria-pressed', on); });
+    if (this.hooks.onBp) this.hooks.onBp(this);
+  }
+  runToBp() {
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    // 斷點：在該行「執行之前」暫停 → 顯示上一步的狀態，並標示即將執行的行
+    let k = this.i + 1;
+    if (this.pauseLine != null) k = this.i + 2;
+    while (k < this.steps.length && !this.bps.has(this.steps[k].line)) k++;
+    if (this.bps.size === 0 || k >= this.steps.length) {
+      this.go(this.steps.length - 1);
+      this.$('.note').textContent = (this.bps.size === 0 ? '未設定斷點：先點選左邊的行號（出現 ●）。' : '之後再沒有經過斷點的步驟，') + '程式已執行到最後。';
+      return;
+    }
+    this.go(k - 1);
+    this.pauseLine = this.steps[k].line;
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = tr.dataset.id === this.pauseLine; tr.classList.toggle('pause', on); if (on) tr.querySelector('.gut').textContent = '⏸'; });
+    this.$('.note').textContent = `⏸ 在斷點暫停：第 ${this.lineNo[this.pauseLine]} 行「即將執行」，還未執行。右邊是此刻的變量，檢查後再按「⏩ 執行到斷點」繼續。`;
+  }
+  rebuild() {
+    this.stop();
+    this.p = this.getP();
+    this.rows = this.prog.rows(this.p).filter(Boolean);
+    this.cols = this.prog.cols(this.p);
+    this.steps = this.prog.run(this.p);
+    this.pred = this.prog.predict ? this.prog.predict(this.p) : null;
+    this.choice = null; this.skipPred = false;
+    // Python 行號
+    let n = 0; this.lineNo = {};
+    this.rows.forEach(r => { if (r.py !== '' || r.blank) { n++; this.lineNo[r.id] = n; } });
+    const tb = this.$('.codetab tbody');
+    tb.innerHTML = this.rows.map(r => `<tr data-id="${r.id}"><td class="gut"></td><td class="ln">${this.lineNo[r.id] || ''}</td><td class="py">${hlPy(r.py)}</td><td class="pc">${hlPc(r.pc || '')}</td></tr>`).join('');
+    // 追蹤表
+    const th = `<thead><tr><th>步</th><th>行</th>${this.cols.map(c => `<th>${esc(c)}</th>`).join('')}<th>輸出</th></tr></thead>`;
+    const body = this.steps.slice(1).map((s, i) => `<tr class="fut"><td>${i + 1}</td><td>${this.lineNo[s.line] || '–'}</td>${this.cols.map(c => {
+      const v = s.changed.includes(c) && c in s.vars ? s.vars[c] : ''; return `<td>${esc(v)}</td>`; }).join('')}<td class="${s.err ? 'er' : ''}">${esc(s.newOut.join(' ⏎ '))}</td></tr>`).join('');
+    this.$('.trace').innerHTML = th + '<tbody>' + body + '</tbody>';
+    this.renderPred();
+    if (this.hooks.breakpoints) { const valid = new Set(this.rows.map(r => r.id)); this.bps.forEach(b => { if (!valid.has(b)) this.bps.delete(b); }); this.paintBps(); }
+    this.go(0);
+  }
+  renderPred() {
+    const box = this.$('.st-pred');
+    if (!this.pred) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="predict"><div class="q">${this.pred.q}</div><div class="opts">${this.pred.options.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false">${esc(o.t)}</button>`).join('')}</div><div class="verdict" aria-live="polite"></div></div>`;
+    box.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      this.choice = +b.dataset.i;
+      $$('.opt', box).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const v = box.querySelector('.verdict'); v.className = 'verdict'; v.textContent = '已記下你的預測。現在逐行執行，看看結果。';
+      if (this.i === this.steps.length - 1) this.revealPred();
+    });
+  }
+  revealPred() {
+    if (!this.pred) return;
+    const v = this.$('.st-pred .verdict'); if (!v) return;
+    if (this.choice == null) { v.className = 'verdict'; v.textContent = '（你沒有作預測）' + (this.pred.options.find(o => o.ok) ? ` 正確答案：${this.pred.options.find(o => o.ok).t}` : ''); return; }
+    const o = this.pred.options[this.choice];
+    v.className = 'verdict ' + (o.ok ? 'ok' : 'no');
+    v.textContent = (o.ok ? '預測正確！' : '預測不正確。') + ' ' + (o.why || '');
+    o.ok ? Sound.ok() : Sound.bad();
+  }
+  step(d) {
+    if (d > 0 && this.i === 0 && this.pred && this.choice == null && !this.skipPred) {
+      this.skipPred = true;
+      const v = this.$('.st-pred .verdict'); if (v) { v.className = 'verdict'; v.textContent = '先作預測，再執行！（再按一次「下一步」可略過預測）'; }
+      return;
+    }
+    this.go(this.i + d);
+  }
+  go(i) {
+    i = Math.max(0, Math.min(this.steps.length - 1, i)); this.pauseLine = null; $$('.codetab tr.pause', this.root).forEach(tr => tr.classList.remove('pause'));
+    const moved = i !== this.i; this.i = i;
+    const s = this.steps[i];
+    // 程式碼高亮
+    $$('.codetab tbody tr', this.root).forEach(tr => {
+      const on = tr.dataset.id === s.line; tr.classList.toggle('cur', on && !s.err); tr.classList.toggle('err', on && !!s.err);
+      tr.querySelector('.gut').textContent = on ? (s.err ? '✘' : '▶') : '';
+    });
+    const cur = this.root.querySelector('.codetab tr.cur, .codetab tr.err');
+    if (cur && moved) { const box = this.root.querySelector('.codebox'); const top = cur.offsetTop - box.clientHeight / 2; if (box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, top); }
+    // 變量
+    const vb = this.$('.vars'); const keys = Object.keys(s.vars);
+    const order = this.cols.filter(c => keys.includes(c)).concat(keys.filter(k => !this.cols.includes(k)));
+    vb.innerHTML = order.length ? order.map(k => {
+      const lab = this.prog.varLabel ? this.prog.varLabel(k) : ''; const chg = s.changed.includes(k);
+      return `<div class="crate${chg ? ' chg' : ''}${chg && !REDUCED ? ' anim' : ''}"><div class="lbl">${esc(k)}${lab ? ' · ' + lab : ''}</div><div class="val">${esc(s.vars[k])}</div></div>`;
+    }).join('') : '<span class="empty">（未有任何變量）</span>';
+    // 輸出
+    const con = this.$('.console'); const old = s.out.length - s.newOut.length;
+    con.innerHTML = s.out.length ? s.out.map((o, k) => {
+      const er = /^(Traceback|\s+File|\w*Error)/.test(o) || (s.err && k >= old);
+      return `<div class="${er ? 'er' : ''} ${k >= old ? 'new' : ''}"><span class="pr">${er ? '✘' : '&gt;'}</span> ${esc(o)}</div>`;
+    }).join('') : '<span class="hint" style="color:#999">（未有輸出）</span>';
+    // 解說
+    const nt = this.$('.note'); nt.classList.toggle('err', !!s.err); nt.textContent = s.note || '';
+    // 追蹤表
+    $$('.trace tbody tr', this.root).forEach((tr, k) => { tr.classList.toggle('fut', k + 1 > i); tr.classList.toggle('cur', k + 1 === i); });
+    const ct = this.root.querySelector('.trace tr.cur'); const tw = this.$('.trace-wrap');
+    if (ct && moved) tw.scrollTop = Math.max(0, ct.offsetTop - tw.clientHeight + ct.offsetHeight + 8);
+    // 計數
+    this.$('.cnt').textContent = `第 ${i} / ${this.steps.length - 1} 步`;
+    this.root.querySelector('[data-a=prev]').disabled = i === 0;
+    this.root.querySelector('[data-a=next]').disabled = i === this.steps.length - 1;
+    if (moved && i > 0) Sound.step();
+    if (i === this.steps.length - 1 && moved) { this.revealPred(); if (s.err) Sound.bad(); }
+    if (this.hooks.onStep) this.hooks.onStep(s, i, this.steps, this);
+  }
+  play() {
+    if (this.i === this.steps.length - 1) this.go(0);
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    const b = this.root.querySelector('[data-a=play]'); b.setAttribute('aria-pressed', 'true'); b.textContent = '⏸ 暫停';
+    const tick = () => {
+      if (this.i >= this.steps.length - 1) { this.stop(); return; }
+      this.go(this.i + 1);
+      const sp = +this.root.querySelector('[data-a=speed]').value;
+      this.timer = setTimeout(tick, [0, 2000, 1400, 900, 550, 300][sp]);
+    };
+    this.timer = setTimeout(tick, 150);
+  }
+  stop() {
+    if (this.timer) clearTimeout(this.timer); this.timer = null;
+    const b = this.root && this.root.querySelector('[data-a=play]'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '⏵ 自動播放'; }
+  }
+}
+
+/* 拖放工具（滑鼠與觸控通用） */
+function makeDraggable(node, { onDrop, onTap, ghostClass = '' }) {
+  let sx, sy, ghost = null, active = false, pid = null;
+  node.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (node.dataset.locked === '1') return;
+    sx = e.clientX; sy = e.clientY; active = true; pid = e.pointerId;
+    try { node.setPointerCapture(pid); } catch (er) {}
+  });
+  node.addEventListener('pointermove', e => {
+    if (!active) return;
+    if (!ghost && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+      ghost = node.cloneNode(true); ghost.classList.add('ghost'); if (ghostClass) ghost.classList.add(ghostClass);
+      ghost.style.width = node.offsetWidth + 'px'; document.body.appendChild(ghost);
+    }
+    if (ghost) {
+      e.preventDefault();
+      ghost.style.left = (e.clientX - 20) + 'px'; ghost.style.top = (e.clientY - 20) + 'px';
+      const t = document.elementFromPoint(e.clientX, e.clientY); $$('.hov').forEach(x => x.classList.remove('hov'));
+      const slot = t && t.closest('[data-drop]'); if (slot) slot.classList.add('hov');
+    }
+  });
+  const end = e => {
+    if (!active) return; active = false;
+    try { node.releasePointerCapture(pid); } catch (er) {}
+    $$('.hov').forEach(x => x.classList.remove('hov'));
+    if (ghost) {
+      ghost.remove(); ghost = null;
+      const t = document.elementFromPoint(e.clientX, e.clientY); const slot = t && t.closest('[data-drop]');
+      if (slot && e.type === 'pointerup') onDrop(slot);
+    } else if (e.type === 'pointerup') onTap && onTap();
+  };
+  node.addEventListener('pointerup', end); node.addEventListener('pointercancel', end);
+  node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap && onTap(); } });
+}
+<\/script>
+<script>
+/* ================= LED 字形 ================= */
+const FONT = {
+  '0': ['.###.', '#..##', '#.#.#', '##..#', '.###.'], '1': ['..#..', '.##..', '..#..', '..#..', '.###.'],
+  '2': ['###..', '...#.', '.##..', '#....', '####.'], '3': ['####.', '...#.', '..#..', '#...#', '.###.'],
+  '4': ['..##.', '.#.#.', '#..#.', '#####', '...#.'], '5': ['#####', '#....', '####.', '....#', '####.'],
+  '6': ['...#.', '..#..', '.###.', '#...#', '.###.'], '7': ['#####', '...#.', '..#..', '.#...', '#....'],
+  '8': ['.###.', '#...#', '.###.', '#...#', '.###.'], '9': ['.###.', '#...#', '.###.', '..#..', '.#...'],
+  'A': ['.##..', '#..#.', '####.', '#..#.', '#..#.'], 'B': ['###..', '#..#.', '###..', '#..#.', '###..'],
+  'S': ['.###.', '#....', '.##..', '...#.', '###..'], 'H': ['#..#.', '#..#.', '####.', '#..#.', '#..#.'],
+  'i': ['.#...', '.....', '.#...', '.#...', '.#...'], '-': ['.....', '.....', '.###.', '.....', '.....'],
+  '?': ['.###.', '#...#', '..##.', '.....', '..#..'], ' ': ['.....', '.....', '.....', '.....', '.....']
+};
+const ICONS = {
+  HEART: ['.#.#.', '#####', '#####', '.###.', '..#..'], YES: ['.....', '....#', '...#.', '#.#..', '.#...'],
+  NO: ['#...#', '.#.#.', '..#..', '.#.#.', '#...#'], CONFUSED: ['.....', '.#.#.', '.....', '.#.#.', '#.#.#']
+};
+function ledGrid(el) { if (!el.children.length) el.innerHTML = '<i></i>'.repeat(25); }
+function setLeds(el, pat) { ledGrid(el); const cells = el.children; for (let k = 0; k < 25; k++) cells[k].classList.toggle('on', !!pat && pat[Math.floor(k / 5)][k % 5] === '#'); }
+const showTimers = new WeakMap();
+function showText(el, cap, text, label) {
+  clearTimeout(showTimers.get(el));
+  const chars = String(text).split('');
+  if (cap) cap.innerHTML = `顯示：<b>${esc(label || text)}</b>`;
+  if (REDUCED || chars.length === 1) { setLeds(el, FONT[chars[chars.length - 1]] || FONT['?']); return; }
+  let k = 0; const nx = () => { setLeds(el, FONT[chars[k]] || FONT['?']); k++; if (k < chars.length) showTimers.set(el, setTimeout(nx, 480)); };
+  nx();
+}
+function showIcon(el, cap, name) { clearTimeout(showTimers.get(el)); setLeds(el, ICONS[name]); if (cap) cap.innerHTML = `顯示圖示：<b>${name}</b>`; }
+function logTo(el, html) { const now = new Date(); const t = now.toTimeString().slice(0, 8); el.insertAdjacentHTML('afterbegin', `<div><span class="t">${t}</span>${html}</div>`); while (el.children.length > 40) el.lastChild.remove(); }
+
+/* ================= 9.1 ① 控制站 ================= */
+const ST1 = { light: 160, temp: 24, A: false, B: false, shakeUntil: 0, lamp: 0, fan: 0, servo: 0 };
+function devs1() {
+  $('#devs1').innerHTML = `<span class="dev ${ST1.lamp ? 'on' : ''}">💡 燈（P1）</span><span class="dev ${ST1.fan ? 'on' : ''}">🌀 風扇（P2）</span><span class="dev ang ${ST1.servo ? 'on' : ''}">🪟 窗・伺服馬達（P0）角度 ${ST1.servo}°</span>`;
+}
+const FN_IN = [
+  ['input.light_level()', () => ST1.light, '光線水平（0 至 255）'],
+  ['input.temperature()', () => ST1.temp, '溫度（°C）'],
+  ['input.button_is_pressed(Button.A)', () => PY.bool(ST1.A), '按鈕 A 是否正被按住'],
+  ['input.is_gesture(Gesture.SHAKE)', () => PY.bool(Date.now() < ST1.shakeUntil), '設備是否正被搖晃（運動）']
+];
+const FN_OUT = [
+  ['basic.show_icon(IconNames.HEART)', () => { showIcon($('#leds1'), $('#cap1'), 'HEART'); return 'LED 顯示器顯示心形'; }],
+  ['basic.show_string("Hi")', () => { showText($('#leds1'), $('#cap1'), 'Hi'); return 'LED 顯示器逐個字母顯示 Hi'; }],
+  ['basic.show_number(input.temperature())', () => { showText($('#leds1'), $('#cap1'), String(ST1.temp)); return `先讀取溫度 ${ST1.temp}，再在 LED 顯示器顯示`; }],
+  ['pins.digital_write_pin(DigitalPin.P1, 1)', () => { ST1.lamp = 1; return '燈：開'; }],
+  ['pins.digital_write_pin(DigitalPin.P1, 0)', () => { ST1.lamp = 0; return '燈：關'; }],
+  ['pins.digital_write_pin(DigitalPin.P2, 1)', () => { ST1.fan = 1; return '風扇：開'; }],
+  ['pins.servo_write_pin(AnalogPin.P0, 90)', () => { ST1.servo = 90; return '伺服馬達轉到 90°：窗打開'; }],
+  ['pins.servo_write_pin(AnalogPin.P0, 0)', () => { ST1.servo = 0; ST1.fan = 0; return '伺服馬達轉到 0°：窗關上（並示範：風扇也關）'; }]
+];
+function initSt1() {
+  ledGrid($('#leds1')); showIcon($('#leds1'), $('#cap1'), 'YES'); devs1();
+  const upd = () => { ST1.light = +$('#env1Light').value; ST1.temp = +$('#env1Temp').value; $('#env1LightV').textContent = ST1.light; $('#env1TempV').textContent = ST1.temp + '°C'; };
+  ['#env1Light', '#env1Temp'].forEach(s => $(s).addEventListener('input', upd)); upd();
+  $$('#mb1 .btnAB').forEach(b => b.addEventListener('click', () => { const k = b.dataset.btn; ST1[k] = !ST1[k]; b.setAttribute('aria-pressed', ST1[k] ? 'true' : 'false'); b.title = ST1[k] ? '按住中（再按一下放開）' : ''; logTo($('#log1'), `🖐 用戶行動：按鈕 ${k} ${ST1[k] ? '按住' : '放開'}`); }));
+  $('#shake1').addEventListener('click', () => { ST1.shakeUntil = Date.now() + 2500; const m = $('#mb1'); m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); logTo($('#log1'), '📳 用戶行動：搖晃設備（2.5 秒內 is_gesture 為 True）'); });
+  $('#fnIn').innerHTML = FN_IN.map(([c], k) => `<button data-k="${k}">${esc(c)}</button>`).join('');
+  $('#fnOut').innerHTML = FN_OUT.map(([c], k) => `<button data-k="${k}">${esc(c)}</button>`).join('');
+  $('#fnIn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const [c, f, d] = FN_IN[+b.dataset.k]; logTo($('#log1'), `⬇ 輸入　${esc(c)} → 傳回 <b>${esc(f())}</b>　<small>（${d}）</small>`); Sound.step(); });
+  $('#fnOut').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const [c, f] = FN_OUT[+b.dataset.k]; const msg = f(); devs1(); logTo($('#log1'), `⬆ 輸出　${esc(c)} → ${esc(msg)}`); Sound.step(); });
+}
+
+/* ================= 9.1 ② 畫 LED ================= */
+let DRAW = ICONS.HEART.join('').split('').map(c => c === '#');
+function drawRender() {
+  $$('#drawGrid button').forEach((b, k) => b.setAttribute('aria-pressed', DRAW[k] ? 'true' : 'false'));
+  const lines = []; DRAW.forEach((on, k) => { if (on) lines.push(`led.plot(${k % 5}, ${Math.floor(k / 5)})`); });
+  $('#drawCode').innerHTML = lines.length ? hlPy('basic.clear_screen()\n' + lines.join('\n')) : hlPy('basic.clear_screen()');
+  const pat = [0, 1, 2, 3, 4].map(r => DRAW.slice(r * 5, r * 5 + 5).map(x => x ? '#' : '.').join(''));
+  const icon = Object.keys(ICONS).find(k => ICONS[k].join() === pat.join());
+  $('#drawLib').innerHTML = hlPy(icon ? `basic.show_icon(IconNames.${icon})` : 'basic.show_leds("""\n' + pat.map(r => '    ' + r.split('').join(' ')).join('\n') + '\n    """)');
+  $('#drawCnt').innerHTML = `<span class="c">逐粒點亮：${lines.length + 1} 行</span><span>現成函數：1 個函數呼叫</span>`;
+}
+function initDraw() {
+  $('#drawGrid').innerHTML = Array.from({ length: 25 }, (_, k) => `<button aria-label="LED x=${k % 5}, y=${Math.floor(k / 5)}"></button>`).join('');
+  $$('#drawGrid button').forEach((b, k) => b.addEventListener('click', () => { DRAW[k] = !DRAW[k]; drawRender(); }));
+  $$('[data-pat]').forEach(b => b.addEventListener('click', () => { const p = b.dataset.pat; DRAW = p === 'clear' ? Array(25).fill(false) : ICONS[p === 'heart' ? 'HEART' : 'YES'].join('').split('').map(c => c === '#'); drawRender(); }));
+  drawRender();
+}
+
+/* ================= 9.1 ③ 開發流程 ================= */
+const DEV = { ver: 'bug', stage: 1, dark: false, bright: false, failSeen: false };
+const devSrc = v => `def on_forever():\n    if input.light_level() ${v === 'bug' ? '>' : '<'} 50:\n        pins.digital_write_pin(DigitalPin.P1, 1)   # 開燈\n    else:\n        pins.digital_write_pin(DigitalPin.P1, 0)   # 關燈\nbasic.forever(on_forever)`;
+function devPipe(bad) { $$('#pipe .stage').forEach(s => { const k = +s.dataset.st; s.className = 'stage ' + (k < DEV.stage ? 'done' : k === DEV.stage ? (bad ? 'bad' : 'cur') : ''); }); }
+function devSim() {
+  const L = +$('#devLight').value; $('#devLightV').textContent = L;
+  const lamp = DEV.ver === 'bug' ? L > 50 : L < 50, want = L < 50;
+  $('#devLamp').classList.toggle('on', lamp);
+  if (L < 50) DEV.dark = true; else DEV.bright = true;
+  const ok = lamp === want; if (!ok) DEV.failSeen = true;
+  $('#devJudge').innerHTML = `光線 ${L}（${want ? '天色暗' : '天色亮'}）：應該<b>${want ? '開燈' : '關燈'}</b>，模擬器顯示燈<b>${lamp ? '開' : '關'}</b> → ${ok ? '<span class="okc">✔ 符合</span>' : '<span class="noc">✘ 不符合：邏輯錯誤！</span>'}`;
+  if (DEV.stage <= 1) devPipe(!ok && DEV.ver === 'bug');
+}
+function devReset() { DEV.stage = 1; DEV.dark = DEV.bright = DEV.failSeen = false; devPipe(); $('#devLog').innerHTML = ''; logTo($('#devLog'), `① 已寫好${DEV.ver === 'bug' ? '初稿' : '修正版'}程式碼。下一步：在模擬器測試暗和亮兩種情況。`); devSim(); }
+function initDev() {
+  const setVer = v => { DEV.ver = v; $$('[data-ver]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ver === v ? 'true' : 'false')); $('#devCode').innerHTML = hlPy(devSrc(v)); devReset(); };
+  $$('[data-ver]').forEach(b => b.addEventListener('click', () => setVer(b.dataset.ver)));
+  $('#devLight').addEventListener('input', devSim);
+  $('#devTest').addEventListener('click', () => {
+    if (DEV.stage > 1) { logTo($('#devLog'), '已通過測試。'); return; }
+    if (!(DEV.dark && DEV.bright)) { logTo($('#devLog'), '⚠ 未測試完整：請把光線拉到 50 以下及 50 以上各試一次。'); return; }
+    if (DEV.ver === 'bug') { devPipe(true); logTo($('#devLog'), '✘ 模擬器測試發現錯誤：光線暗時燈沒有開、光線亮時反而開燈（&gt; 寫錯了）。改用「修正版」再測試。'); Sound.bad(); return; }
+    DEV.stage = 2; devPipe(); logTo($('#devLog'), '② ✔ 模擬器測試通過：暗時開燈、亮時關燈，邏輯正確。下一步：編譯。'); Sound.ok();
+  });
+  $('#devBuild').addEventListener('click', () => { if (DEV.stage < 2) { logTo($('#devLog'), '⚠ 未通過模擬器測試，先不要編譯下載。'); return; } if (DEV.stage === 2) { DEV.stage = 3; devPipe(); logTo($('#devLog'), '③ 編譯完成：產生 <b>microbit-greenhouse.hex</b>。下一步：經 USB 下載。'); } });
+  $('#devUsb').addEventListener('click', () => { if (DEV.stage < 3) { logTo($('#devLog'), '⚠ 未有 .hex 檔案：要先編譯。'); return; } if (DEV.stage === 3) { DEV.stage = 5; devPipe(); logTo($('#devLog'), '④ 用 USB 線連接 micro:bit，把 microbit-greenhouse.hex 複製到 MICROBIT 磁碟……下載完成。⑤ 實體設備開始運行新程式：溫室燈會在天色暗時自動亮起。'); Sound.ok(); } });
+  $('#devReset').addEventListener('click', devReset);
+  setVer('bug');
+}
+
+/* ================= 9.2 ① 輪詢 vs 事件 ================= */
+const TL_PAT = { mix: [[230, 600], [1270, 80], [1915, 300], [2640, 120]], quick: [[330, 60], [745, 60], [1160, 60], [1575, 60], [1990, 60], [2405, 60]] };
+let TL = TL_PAT.mix;
+function tlRand() { const out = []; let t = 100 + Math.floor(Math.random() * 200); while (t < 2700 && out.length < 6) { const d = 40 + Math.floor(Math.random() * 460); out.push([t, Math.min(d, 2950 - t)]); t += d + 150 + Math.floor(Math.random() * 400); } return out; }
+function pollDetect(start, dur, gap) { const c = Math.ceil(start / gap) * gap; return c < start + dur && c < 3000 ? c - start : null; }
+function tlShow() {
+  const gap = +$('#tlGap').value;
+  $('#pollCode').innerHTML = hlPy(`def on_forever():\n    if input.button_is_pressed(Button.A):\n        basic.show_string("A")\n    basic.pause(${gap})   # 每 ${gap} 毫秒檢查一次\nbasic.forever(on_forever)`);
+  const W = 640, H = 190, l = 70, r = 14, X = t => l + t / 3000 * (W - l - r);
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="按鍵時間線"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d9dfd6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#1c2a1e" stroke-width="2"/></pattern></defs>`;
+  g += `<text x="6" y="44" font-size="12" font-weight="700" fill="#1c2a1e">按鈕 A</text><text x="6" y="96" font-size="12" font-weight="700" fill="#1c2a1e">甲 輪詢</text><text x="6" y="146" font-size="12" font-weight="700" fill="#1c2a1e">乙 事件</text>`;
+  for (let t = 0; t <= 3000; t += 500) g += `<line x1="${X(t)}" x2="${X(t)}" y1="20" y2="160" stroke="#e6ece2"/><text x="${X(t)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#1c2a1e">${t}</text>`;
+  g += `<text x="${W - r}" y="${H - 22}" text-anchor="end" font-size="11" fill="#1c2a1e">時間（毫秒）</text>`;
+  for (let c = 0; c < 3000; c += gap) g += `<line x1="${X(c)}" x2="${X(c)}" y1="84" y2="104" stroke="#1c2a1e" stroke-width="${gap <= 100 ? 1 : 2}"/>`;
+  let miss = 0, sumDelay = 0, hit = 0;
+  const rows = TL.map(([s, d], k) => {
+    g += `<rect x="${X(s)}" y="30" width="${Math.max(3, X(s + d) - X(s))}" height="22" fill="url(#hatch)" stroke="#1c2a1e" stroke-width="2"/><text x="${X(s)}" y="26" font-size="11" fill="#1c2a1e">#${k + 1}</text>`;
+    const dl = pollDetect(s, d, gap);
+    if (dl == null) { miss++; g += `<text x="${X(s)}" y="100" font-size="16" font-weight="900" fill="#b4231b">✘</text>`; }
+    else { hit++; sumDelay += dl; g += `<circle cx="${X(s + dl)}" cy="94" r="7" fill="#ffd24a" stroke="#1c2a1e" stroke-width="2"/>`; }
+    g += `<path d="M${X(s)} 136 l7 8 l-7 8 l-7 -8 Z" fill="#2f7a3d" stroke="#1c2a1e"/>`;
+    return `<tr><td>#${k + 1}</td><td class="mono">${s}</td><td class="mono">${d}</td><td>${dl == null ? '<span class="noc">✘ 漏掉</span>' : `<span class="okc">✔</span> 延遲 ${dl} 毫秒`}</td><td><span class="okc">✔</span> 即時反應</td></tr>`;
+  });
+  $('#tlChart').innerHTML = g + '</svg><div class="hint">斜線長條＝按住按鈕；甲：每條短線＝一次檢查，● 偵測到，✘ 漏掉；乙：◆ 事件處理程序運行。</div>';
+  const checks = Math.ceil(3000 / gap);
+  $('#tlTable').innerHTML = `<thead><tr><th>按鍵</th><th>開始（毫秒）</th><th>按住（毫秒）</th><th>甲：輪詢</th><th>乙：事件驅動</th></tr></thead><tbody>${rows.join('')}
+    <tr><td colspan="3" class="l"><b>3 秒內檢查／運行次數</b></td><td><b>${checks}</b> 次檢查</td><td>處理程序只運行 <b>${TL.length}</b> 次</td></tr></tbody>`;
+  $('#tlNote').innerHTML = `間隔 ${gap} 毫秒：甲漏掉 <b>${miss}</b> 次${hit ? `，偵測到的平均延遲 ${Math.round(sumDelay / hit)} 毫秒` : ''}，3 秒內做了 ${checks} 次檢查（大部分時間其實沒有人按）。乙每次按下都即時運行處理程序。${gap <= 100 ? '縮短間隔可以減少漏掉，但檢查次數大增，浪費運算。' : ''}`;
+}
+function initTl() {
+  $('#evCode').innerHTML = hlPy('def on_button_pressed_a():\n    basic.show_string("A")\n\ninput.on_button_pressed(Button.A, on_button_pressed_a)');
+  $('#tlGap').addEventListener('change', tlShow);
+  $$('[data-tl]').forEach(b => b.addEventListener('click', () => { TL = b.dataset.tl === 'rand' ? tlRand() : TL_PAT[b.dataset.tl]; tlShow(); }));
+  tlShow();
+}
+
+/* ================= 9.2 ② 事件處理程序（逐步執行） ================= */
+function parseEvents(s) { return String(s).split(/[,，\s]+/).map(x => x.trim().toUpperCase()).filter(Boolean).map(x => x === 'SHAKE' ? '搖晃' : x).filter(x => ['A', 'B', '搖晃'].includes(x)).slice(0, 12); }
+const PROG_EV = {
+  rows() {
+    return [
+      { id: 'E0', py: 'count = 0', pc: 'count ← 0' },
+      { id: 'E1', py: 'def on_button_pressed_a():', pc: 'FUNCTION on_button_pressed_a()' },
+      { id: 'E2', py: '    global count', pc: '  GLOBAL count' },
+      { id: 'E3', py: '    count = count + 1', pc: '  count ← count + 1' },
+      { id: 'E4', py: '    basic.show_number(count)', pc: '  OUTPUT count   // LED 顯示' },
+      { id: 'E4F', py: '', pc: 'END FUNCTION' },
+      { id: 'E5', py: 'def on_button_pressed_b():', pc: 'FUNCTION on_button_pressed_b()' },
+      { id: 'E6', py: '    global count', pc: '  GLOBAL count' },
+      { id: 'E7', py: '    count = 0', pc: '  count ← 0' },
+      { id: 'E8', py: '    basic.show_number(count)', pc: '  OUTPUT count' },
+      { id: 'E8F', py: '', pc: 'END FUNCTION' },
+      { id: 'E9', py: 'def on_gesture_shake():', pc: 'FUNCTION on_gesture_shake()' },
+      { id: 'E10', py: '    basic.show_string("S")', pc: '  OUTPUT "S"' },
+      { id: 'E10F', py: '', pc: 'END FUNCTION' },
+      { id: 'R1', py: 'input.on_button_pressed(Button.A, on_button_pressed_a)', pc: 'WHEN 按下按鈕 A DO on_button_pressed_a' },
+      { id: 'R2', py: 'input.on_button_pressed(Button.B, on_button_pressed_b)', pc: 'WHEN 按下按鈕 B DO on_button_pressed_b' },
+      { id: 'R3', py: 'input.on_gesture(Gesture.SHAKE, on_gesture_shake)', pc: 'WHEN 搖晃 DO on_gesture_shake' }];
+  },
+  cols() { return ['事件', 'count']; },
+  run(p) {
+    const r = new Rec(); let count = 0, show = null; const X = o => Object.assign({ show, ev: p.events, done: o && o.done }, o || {});
+    r.set('count', '0'); r.push('E0', 'count 由 0 開始。', X({ k: -1 }));
+    r.push('E1', '定義事件處理程序 on_button_pressed_a——現在只是定義，還未運行。', X({ k: -1 }));
+    r.push('E5', '定義 on_button_pressed_b（未運行）。', X({ k: -1 }));
+    r.push('E9', '定義 on_gesture_shake（未運行）。', X({ k: -1 }));
+    r.push('R1', '登記：按下按鈕 A 時，運行 on_button_pressed_a。', X({ k: -1 }));
+    r.push('R2', '登記：按下按鈕 B 時，運行 on_button_pressed_b。', X({ k: -1 }));
+    r.push('R3', '登記：搖晃時，運行 on_gesture_shake。程式現在等待事件發生。', X({ k: -1 }));
+    p.events.forEach((e, k) => {
+      r.set('事件', e === '搖晃' ? '搖晃' : '按 ' + e);
+      if (e === 'A') {
+        r.push('E1', `事件 #${k + 1}：按下按鈕 A → 運行 on_button_pressed_a。`, X({ k }));
+        r.push('E2', 'global count：使用程式頂層的 count。', X({ k }));
+        count++; r.set('count', String(count)); r.push('E3', `count = ${count - 1} + 1 = ${count}。`, X({ k }));
+        show = String(count); r.print(String(count)); r.push('E4', `LED 顯示 ${count}。處理程序完成，回到等待。`, X({ k, show }));
+      } else if (e === 'B') {
+        r.push('E5', `事件 #${k + 1}：按下按鈕 B → 運行 on_button_pressed_b。`, X({ k }));
+        r.push('E6', 'global count。', X({ k }));
+        count = 0; r.set('count', '0'); r.push('E7', 'count 重設為 0。', X({ k }));
+        show = '0'; r.print('0'); r.push('E8', 'LED 顯示 0。', X({ k, show }));
+      } else {
+        r.push('E9', `事件 #${k + 1}：搖晃 → 運行 on_gesture_shake。`, X({ k }));
+        show = 'S'; r.print('S'); r.push('E10', 'LED 顯示 S。count 沒有改變。', X({ k, show }));
+      }
+    });
+    r.del('事件');
+    r.push('R3', p.events.length ? `全部 ${p.events.length} 個事件處理完畢，程式繼續等待下一個事件。` : '沒有事件發生：三個處理程序都沒有運行，程式只是在等待。', X({ k: p.events.length, done: true }));
+    return r.steps;
+  },
+  predict(p) {
+    let c = 0, last = null; p.events.forEach(e => { if (e === 'A') { c++; last = String(c); } else if (e === 'B') { c = 0; last = '0'; } else last = 'S'; });
+    const nA = p.events.filter(e => e === 'A').length;
+    const raw = [[last == null ? '（沒有顯示）' : last, true], [String(nA), false], [String(p.events.length), false], ['0', false]];
+    const o = []; raw.forEach(([t, ok]) => { if (!o.some(y => y.t === t)) o.push({ t, ok, why: ok ? '跟着事件次序逐個運行處理程序：按 A 加 1、按 B 歸零、搖晃顯示 S。' : (t === String(nA) ? '按 B 會把 count 歸零，而且搖晃會顯示 S。' : t === '0' ? '要看最後一個事件是甚麼。' : '事件數目不等於顯示的數值。') }); });
+    return { q: 'LED 最後顯示甚麼？', options: o };
+  }
+};
+function evHook(s, i, steps, st) {
+  const box = st.root.querySelector('.hook'); if (!box) return;
+  box.innerHTML = `<div class="evq">${(s.ev || []).map((e, k) => `<span style="${k === s.k ? 'background:var(--yellow);outline:3px dashed var(--ink)' : k < s.k ? 'text-decoration:line-through;background:#e3eadf' : ''}">${k === s.k ? '▶ ' : k < s.k ? '✔ ' : ''}${e === '搖晃' ? '搖晃' : '按 ' + e}</span>`).join('') || '<span>（沒有事件）</span>'}</div>`;
+  if (s.show == null) { setLeds($('#leds2'), null); $('#cap2').innerHTML = '顯示：（空白）'; }
+  else showText($('#leds2'), $('#cap2'), s.show);
+}
+let evStepper;
+function initEv() {
+  ledGrid($('#leds2'));
+  const P = () => ({ events: parseEvents($('#evList').value) });
+  evStepper = new Stepper($('#evStepper'), PROG_EV, P, { onStep: evHook, traceOpen: true, wide: true });
+  const sync = () => { const ev = parseEvents($('#evList').value); $('#evList').value = ev.join(', '); $('#evQ').innerHTML = ''; evStepper.rebuild(); };
+  $$('[data-ev]').forEach(b => b.addEventListener('click', () => { const ev = parseEvents($('#evList').value); if (ev.length < 12) ev.push(b.dataset.ev); $('#evList').value = ev.join(', '); sync(); }));
+  $('#evClear').addEventListener('click', () => { $('#evList').value = ''; sync(); });
+  $('#evList').addEventListener('change', sync);
+}
+
+/* ================= 9.2 ③ 智能溫室 ================= */
+const GH = { light: 150, temp: 25, soil: 60, dark: false, hot: false, dry: false };
+function ghConds() { return { dark: GH.light < clampInt($('#thLight').value, 0, 255, 80), hot: GH.temp > clampInt($('#thTemp').value, 0, 50, 30), dry: GH.soil < clampInt($('#thSoil').value, 0, 100, 40) }; }
+function ghHouse() {
+  const lamp = GH.dark, fan = GH.hot, win = GH.hot ? 90 : 0, pump = GH.dry;
+  $('#ghHouse').innerHTML = `<svg viewBox="0 0 360 260" role="img" aria-label="溫室狀態">
+    <path d="M20 240 L20 110 L180 30 L340 110 L340 240 Z" fill="#d9efe9" stroke="#1c2a1e" stroke-width="4"/>
+    <line x1="180" y1="30" x2="180" y2="240" stroke="#1c2a1e" stroke-width="2" opacity=".35"/><line x1="20" y1="170" x2="340" y2="170" stroke="#1c2a1e" stroke-width="2" opacity=".35"/>
+    <rect x="20" y="215" width="320" height="25" fill="#7a5131"/>
+    <path d="M180 215 C180 185 175 170 180 150" stroke="#2f7a3d" stroke-width="6" fill="none"/><ellipse cx="162" cy="170" rx="18" ry="9" fill="#2f7a3d"/><ellipse cx="198" cy="160" rx="18" ry="9" fill="#2f7a3d"/>
+    <g transform="translate(110 70)"><circle r="16" fill="${lamp ? '#ffd24a' : '#fff'}" stroke="#1c2a1e" stroke-width="3"/>${lamp ? '<g stroke="#1c2a1e" stroke-width="2"><line x1="-26" y1="0" x2="-20" y2="0"/><line x1="20" y1="0" x2="26" y2="0"/><line x1="0" y1="20" x2="0" y2="26"/></g>' : ''}<text y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a1e">燈：${lamp ? '開' : '關'}</text></g>
+    <g transform="translate(270 140)"><circle r="20" fill="#fff" stroke="#1c2a1e" stroke-width="3"/><g class="${fan && !REDUCED ? 'spin' : ''}"><path d="M0 0 L0 -17 A8 8 0 0 1 10 -8 Z M0 0 L15 8 A8 8 0 0 1 3 15 Z M0 0 L-15 9 A8 8 0 0 1 -12 -4 Z" fill="${fan ? '#2f7a3d' : '#bbb'}"/></g><text y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a1e">風扇：${fan ? '開' : '關'}</text></g>
+    <g transform="translate(250 78)"><line x1="0" y1="0" x2="${40 * Math.cos(-win * Math.PI / 180 * .6)}" y2="${40 * Math.sin(-win * Math.PI / 180 * .6)}" stroke="#1c2a1e" stroke-width="6" stroke-linecap="round"/><text x="-6" y="-14" text-anchor="end" font-size="13" font-weight="700" fill="#1c2a1e">窗 ${win}°</text></g>
+    <g transform="translate(70 190)"><rect x="-14" y="-12" width="28" height="24" fill="${pump ? '#7fc8ff' : '#fff'}" stroke="#1c2a1e" stroke-width="3"/>${pump ? '<path d="M18 -4 q6 8 0 12 q-6 -4 0 -12z M30 2 q6 8 0 12 q-6 -4 0 -12z" fill="#2c7fb8"/>' : ''}<text y="-18" text-anchor="middle" font-size="13" font-weight="700" fill="#1c2a1e">水泵：${pump ? '開' : '關'}</text></g>
+  </svg><style>.spin{animation:spin .8s linear infinite; transform-origin:0 0}@keyframes spin{to{transform:rotate(360deg)}}</style>`;
+}
+function ghUpdate(cause) {
+  GH.light = +$('#ghLight').value; GH.temp = +$('#ghTemp').value; GH.soil = +$('#ghSoil').value;
+  $('#ghLightV').textContent = GH.light; $('#ghTempV').textContent = GH.temp + '°C'; $('#ghSoilV').textContent = GH.soil + '%';
+  const c = ghConds(), defs = [
+    ['dark', `光線 ${GH.light} 低於 ${$('#thLight').value}`, `光線 ${GH.light} 回升至 ${$('#thLight').value} 或以上`, 'on_dark()', 'on_bright()', '💡 開燈', '💡 關燈'],
+    ['hot', `溫度 ${GH.temp}°C 高於 ${$('#thTemp').value}°C`, `溫度 ${GH.temp}°C 回落至 ${$('#thTemp').value}°C 或以下`, 'on_hot()', 'on_cool()', '🌀 開風扇、🪟 伺服馬達轉到 90° 開窗', '🌀 關風扇、🪟 伺服馬達轉回 0° 關窗'],
+    ['dry', `濕度 ${GH.soil}% 低於 ${$('#thSoil').value}%`, `濕度 ${GH.soil}% 回升至 ${$('#thSoil').value}% 或以上`, 'on_dry()', 'on_wet()', '🚿 開水泵', '🚿 關水泵']];
+  let any = false;
+  defs.forEach(([k, onTxt, offTxt, h1, h2, o1, o2]) => { if (c[k] !== GH[k]) { GH[k] = c[k]; any = true; if (cause !== 'init') { logTo($('#ghLog'), `⚡ 事件：${c[k] ? onTxt : offTxt} → 處理程序 <b>${c[k] ? h1 : h2}</b> → ${c[k] ? o1 : o2}`); Sound.beep(c[k] ? 880 : 520, .1, 'triangle', .08); } } });
+  if (!any && cause === 'slider') { /* 沒有越過閾值：不觸發 */ }
+  ghHouse();
+}
+function initGh() {
+  ['#ghLight', '#ghTemp', '#ghSoil'].forEach(s => $(s).addEventListener('input', () => ghUpdate('slider')));
+  ['#thLight', '#thTemp', '#thSoil'].forEach(s => $(s).addEventListener('change', () => ghUpdate('th')));
+  ghUpdate('init'); logTo($('#ghLog'), '系統啟動：已登記 6 個事件處理程序，等待傳感器讀數越過閾值。');
+}
+
+/* ================= 9.2 ④ 越過閾值（逐步執行） ================= */
+const PROG_TH = {
+  rows(p) {
+    return [
+      { id: 'T0', py: `readings = [${p.list.join(', ')}]`, pc: `readings ← [${p.list.join(', ')}]` },
+      { id: 'T1', py: `THRESHOLD = ${p.th}`, pc: `THRESHOLD ← ${p.th}` },
+      { id: 'T2', py: 'fan_on = False', pc: 'fan_on ← FALSE' },
+      { id: 'T3', py: 'for t in readings:', pc: 'FOR EACH t IN readings' },
+      { id: 'T4', py: '    if t > THRESHOLD and not fan_on:', pc: '  IF t > THRESHOLD AND NOT fan_on THEN' },
+      { id: 'T5', py: '        fan_on = True', pc: '    fan_on ← TRUE' },
+      { id: 'T6', py: '        print("開風扇")', pc: '    OUTPUT "開風扇"' },
+      { id: 'T7', py: '    elif t <= THRESHOLD and fan_on:', pc: '  ELSEIF t <= THRESHOLD AND fan_on THEN' },
+      { id: 'T8', py: '        fan_on = False', pc: '    fan_on ← FALSE' },
+      { id: 'T9', py: '        print("關風扇")', pc: '    OUTPUT "關風扇"' },
+      { id: 'TE', py: '', pc: '  END IF\nNEXT t' }];
+  },
+  cols() { return ['t', 't > THRESHOLD', 'fan_on']; },
+  run(p) {
+    const r = new Rec(), TH = p.th; let fan = false;
+    r.set('readings', PY.list(p.list.map(String))); r.push('T0', '溫度讀數（每隔一段時間量度一次）。', {});
+    r.set('THRESHOLD', String(TH)); r.push('T1', `閾值 ${TH}°C。`, {});
+    r.set('fan_on', 'False'); r.push('T2', '風扇一開始是關的。', {});
+    p.list.forEach((t, k) => {
+      r.set('t', String(t)); r.del('t > THRESHOLD'); r.push('T3', `第 ${k + 1} 個讀數 t = ${t}。`, { k });
+      const gt = t > TH; r.set('t > THRESHOLD', PY.bool(gt));
+      const c1 = gt && !fan;
+      r.push('T4', `${t} > ${TH} → ${PY.bool(gt)}；not fan_on → ${PY.bool(!fan)}；整個條件 → ${PY.bool(c1)}。`, { k });
+      if (c1) { fan = true; r.set('fan_on', 'True'); r.push('T5', '溫度剛越過閾值：事件！', { k }); r.print('開風扇'); r.push('T6', '輸出「開風扇」。', { k }); return; }
+      const c2 = t <= TH && fan;
+      r.push('T7', `${t} <= ${TH} → ${PY.bool(t <= TH)}；fan_on → ${PY.bool(fan)}；整個條件 → ${PY.bool(c2)}。${c2 ? '' : (gt ? '風扇已開，不用重複觸發。' : '風扇本來已關，沒有事件。')}`, { k });
+      if (c2) { fan = false; r.set('fan_on', 'False'); r.push('T8', '溫度回落到閾值或以下：事件！', { k }); r.print('關風扇'); r.push('T9', '輸出「關風扇」。', { k }); }
+    });
+    r.push('TE', '所有讀數處理完畢。', {});
+    return r.steps;
+  },
+  predict(p) {
+    const outs = []; let fan = false; p.list.forEach(t => { if (t > p.th && !fan) { fan = true; outs.push('開風扇'); } else if (t <= p.th && fan) { fan = false; outs.push('關風扇'); } });
+    const above = p.list.filter(t => t > p.th).length;
+    const raw = [[outs.length, '只在越過閾值的一刻輸出：由不超過變超過、或由超過變不超過。'], [above, '讀數一直高於閾值時，fan_on 已是 True，不會重複輸出。'], [p.list.length, '不是每個讀數都輸出。'], [0, '有讀數越過閾值時便會輸出。']];
+    const o = []; raw.forEach(([n, why]) => { const t = `${n} 行`; if (!o.some(y => y.t === t)) o.push({ t, ok: n === outs.length, why: n === outs.length ? '只在越過閾值的一刻輸出：由不超過變超過、或由超過變不超過。' : why }); });
+    return { q: '程式共會輸出多少行？', options: o };
+  }
+};
+let thStepper;
+function initTh() {
+  const P = () => ({ list: parseIntList($('#thList').value, 10), th: clampInt($('#thVal').value, -50, 100, 30) });
+  thStepper = new Stepper($('#thStepper'), PROG_TH, P, { traceOpen: true, wide: true });
+  ['#thList', '#thVal'].forEach(s => $(s).addEventListener('change', () => thStepper.rebuild()));
+}
+
+/* ================= 9.2 ⑤ 語音辨識 ================= */
+const VC = { lamp: 0, fan: 0, pump: 0 };
+function vcDevs() { $('#vcDevs').innerHTML = `<span class="dev ${VC.lamp ? 'on' : ''}">💡 燈</span><span class="dev ${VC.fan ? 'on' : ''}">🌀 風扇</span><span class="dev ${VC.pump ? 'on' : ''}">🚿 水泵</span>`; }
+function vcRun(text) {
+  text = String(text).trim(); let msg;
+  if (text === '開燈') { VC.lamp = 1; msg = 'text == "開燈" → 燈：開'; }
+  else if (text === '關燈') { VC.lamp = 0; msg = 'text == "關燈" → 燈：關'; }
+  else if (text === '開風扇') { VC.fan = 1; msg = 'text == "開風扇" → 風扇：開'; }
+  else if (text === '澆水') { VC.pump = 1; msg = 'text == "澆水" → 水泵：開'; }
+  else msg = 'else → 顯示 CONFUSED 圖示（聽不明白）';
+  vcDevs(); logTo($('#vcLog'), `🎤 AI 函式庫辨識到「${esc(text)}」→ 事件處理程序 <b>on_heard</b> → ${esc(msg)}`);
+}
+function initVc() {
+  $('#vcCode').innerHTML = hlPy('def on_heard(text):   # 辨識到說話時由 AI 函式庫呼叫\n    if text == "開燈":\n        pins.digital_write_pin(DigitalPin.P1, 1)\n    elif text == "關燈":\n        pins.digital_write_pin(DigitalPin.P1, 0)\n    elif text == "開風扇":\n        pins.digital_write_pin(DigitalPin.P2, 1)\n    elif text == "澆水":\n        pins.digital_write_pin(DigitalPin.P8, 1)\n    else:\n        basic.show_icon(IconNames.CONFUSED)\n\nvoice.on_recognized(on_heard)   # voice：模擬的 AI 語音模組');
+  $('#vcGo').addEventListener('click', () => vcRun($('#vcIn').value));
+  $$('[data-vc]').forEach(b => b.addEventListener('click', () => { $('#vcIn').value = b.dataset.vc; vcRun(b.dataset.vc); }));
+  vcDevs();
+}
+<\/script>
+<script>
+/* ================= 練習引擎 ================= */
+const QSTATE = { results: store.get('results', {}), best: store.get('best', {}) };
+const norm = s => String(s == null ? '' : s).replace(/\s+/g, '').replace(/"/g, "'");
+const normB = s => { const n = norm(s); return /^(true|false)$/i.test(n) ? n[0].toUpperCase() + n.slice(1).toLowerCase() : n; };
+function shuffleNot(arr, seed) {
+  const a = arr.slice(); let s = seed;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 20; k++) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.some((x, i) => x !== arr[i])) break; }
+  return a;
+}
+function record(q, ok) {
+  if (!(q.id in QSTATE.results)) { QSTATE.results[q.id] = ok; store.set('results', QSTATE.results); }
+  const sec = q.sec, score = secScore(sec);
+  if (score > (QSTATE.best[sec] || 0)) { QSTATE.best[sec] = score; store.set('best', QSTATE.best); }
+  ok ? Sound.ok() : Sound.bad();
+  updateScores();
+}
+const secQs = sec => QUESTIONS.filter(q => q.sec === sec);
+const secScore = sec => secQs(sec).filter(q => QSTATE.results[q.id] === true).length;
+function updateScores() {
+  SECTIONS.forEach(S => {
+    const n = secQs(S.id).length, done = secQs(S.id).filter(q => q.id in QSTATE.results).length;
+    const box = $(`#drill${S.id} .score`);
+    const bd = document.querySelector(`.badge[data-score="${S.id}"]`); if (bd) bd.textContent = `★ ${secScore(S.id)}/${n}`;
+    if (box) box.innerHTML = `<span>本節得分 ${secScore(S.id)} / ${n}</span><span>已作答 ${done} / ${n}</span><span>最佳紀錄 ${QSTATE.best[S.id] || 0} / ${n}</span>`;
+  });
+  renderReport();
+}
+function fbHTML(ok, html) { return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="vd">${ok ? '正確！' : '未正確。'}</div>${html}</div>`; }
+function codeBlock(c) { return `<div class="codebox" style="margin:.3rem 0 .6rem"><pre class="pre">${hlPy(c)}</pre></div>`; }
+
+function renderQuestion(q, num) {
+  const card = el('div', 'q'); card.id = 'card-' + q.id;
+  const prev = q.id in QSTATE.results ? `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）` : '';
+  card.innerHTML = `<div class="qh"><span class="qn">Q${num}</span><span class="qt">${q.tag}</span><span class="qstat">${prev}</span></div><div class="stem">${esc(q.stem)}</div>${q.code && q.type !== 'fill' ? codeBlock(q.code) : ''}<div class="body"></div><div class="acts"></div><div class="fbx" aria-live="polite"></div>`;
+  const body = card.querySelector('.body'), acts = card.querySelector('.acts'), fbx = card.querySelector('.fbx');
+  const submit = el('button', 'btn', '提交答案'); const retry = el('button', 'btn alt', '⟲ 再試一次'); retry.hidden = true;
+  acts.append(submit, retry);
+  const finish = (ok, html) => { fbx.innerHTML = fbHTML(ok, html); record(q, ok); submit.disabled = true; retry.hidden = false; card.querySelector('.qstat').textContent = `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）`; };
+  retry.addEventListener('click', () => { const fresh = renderQuestion(q, num); card.replaceWith(fresh); });
+
+  if (q.type === 'mc') {
+    let pick = null;
+    body.innerHTML = `<div class="opts">${q.options.map((o, i) => `<button class="opt${o.mono ? ' mono' : ''}" data-i="${i}" aria-pressed="false">${String.fromCharCode(65 + i)}. ${esc(o.t)}</button>`).join('')}</div>`;
+    body.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('.opt', body).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先揀選一個答案。</div></div>'; return; }
+      const o = q.options[pick], ci = q.options.findIndex(x => x.ok);
+      $$('.opt', body).forEach((b, i) => { if (i === ci) b.classList.add('right'); else if (i === pick) b.classList.add('wrong'); });
+      finish(!!o.ok, o.ok ? `<p>${esc(o.why)}</p>` : `<p><b>你選了 ${String.fromCharCode(65 + pick)}：</b>${esc(o.why)}</p><p><b>正確答案 ${String.fromCharCode(65 + ci)}：</b>${esc(q.options[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'trace') {
+    let h = `<div class="tt-wrap"><table class="tt"><thead><tr><th>#</th>${q.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+    q.rows.forEach((r, ri) => {
+      h += `<tr><td>${ri + 1}</td>${r.c.map((c, ci) => c.a ? `<td><input class="${q.wide ? 'wide' : ''}" data-r="${ri}" data-c="${ci}" aria-label="第 ${ri + 1} 行 ${esc(q.cols[ci])}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>` : `<td class="given">${esc(c.g)}</td>`).join('')}</tr>`;
+    });
+    h += `</tbody></table></div><label class="typed" style="margin-top:.4rem"><b>輸出：</b><input data-out="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸出"></label>`;
+    body.innerHTML = h;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.rows.forEach((r, ri) => r.c.forEach((c, ci) => {
+        if (!c.a) return; const inp = body.querySelector(`input[data-r="${ri}"][data-c="${ci}"]`);
+        const ok = c.a.map(normB).includes(normB(inp.value)); inp.parentElement.classList.toggle('cok', ok); inp.parentElement.classList.toggle('cno', !ok);
+        if (!ok) { allOk = false; notes.push(`第 ${ri + 1} 行「${q.cols[ci]}」應為 <code>${esc(c.a[0])}</code>${inp.value.trim() ? `（你寫了 <code>${esc(inp.value.trim())}</code>）` : '（未填）'}：${esc(r.why)}`); }
+      }));
+      const oi = body.querySelector('[data-out]'); const ook = q.output.a.map(norm).includes(norm(oi.value));
+      oi.style.borderStyle = ook ? 'solid' : 'dashed'; oi.style.background = ook ? '#e1f0e3' : '#f8e0d6';
+      if (!ook) { allOk = false; notes.push(`輸出：${esc(q.output.why)}`); }
+      $$('input', body).forEach(i => i.readOnly = true);
+      finish(allOk, allOk ? `<p>追蹤表全部正確。${esc(q.output.why)}</p>` : `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'fill') {
+    const parts = q.code.split(/\[\[(\d+)\]\]/);
+    let h = '';
+    parts.forEach((p, i) => { h += i % 2 ? `<input data-b="${p}" aria-label="空格 ${+p + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(${+p + 1})">` : hlPy(p); });
+    body.innerHTML = `<div class="fillcode">${h}</div>`;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.blanks.forEach((b, i) => {
+        const inp = body.querySelector(`[data-b="${i}"]`); const v = inp.value.trim();
+        let ok, why;
+        if (b.check) ({ ok, why } = b.check(v));
+        else { ok = b.a.includes(v); why = ok ? b.why : ((b.wrong && b.wrong[v]) || (v ? `這不是合適的答案。${b.why}` : '未填寫。')); }
+        inp.classList.toggle('cok', ok); inp.classList.toggle('cno', !ok); inp.readOnly = true;
+        if (!ok) allOk = false;
+        notes.push(`<li>空格 (${i + 1})：${ok ? '✔' : '✘'} ${esc(why)}${ok ? '' : `　參考答案：<code>${esc(b.model)}</code>`}</li>`);
+      });
+      finish(allOk, `<ul>${notes.join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'find') {
+    let pick = null;
+    body.innerHTML = `<ul class="linepick">${q.lines.map((l, i) => `<li><button data-i="${i}" aria-pressed="false"><span class="ln">${i + 1}</span><span class="flag"></span><code>${hlPy(l.c)}</code></button></li>`).join('')}</ul>`;
+    body.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('li', body).forEach((li, i) => li.classList.toggle('sel', i === pick)); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先點選一行。</div></div>'; return; }
+      const ci = q.lines.findIndex(l => l.ok), ok = pick === ci;
+      $$('li', body).forEach((li, i) => { li.classList.remove('sel'); if (i === ci) li.classList.add('r-ok'); else if (i === pick) li.classList.add('r-no'); });
+      finish(ok, ok ? `<p>第 ${ci + 1} 行：${esc(q.lines[ci].why)}</p>` : `<p><b>你選了第 ${pick + 1} 行：</b>${esc(q.lines[pick].why)}</p><p><b>出錯的是第 ${ci + 1} 行：</b>${esc(q.lines[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'parsons') {
+    const order = shuffleNot(q.lines.map((l, i) => i), q.id.length * 97 + num * 31);
+    const ul = el('ol', 'parsons'); ul.setAttribute('aria-label', '可排列的程式碼');
+    order.forEach(i => {
+      const li = el('li', '', `<span class="grip" aria-hidden="true">☰</span><code>${hlPy(q.lines[i].c)}</code><span class="mv"><button type="button" data-m="-1" aria-label="上移">▲</button><button type="button" data-m="1" aria-label="下移">▼</button></span>`);
+      li.dataset.i = i; ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    const clearMarks = () => $$('li', ul).forEach(li => li.classList.remove('pok', 'pno'));
+    ul.addEventListener('click', e => {
+      const b = e.target.closest('button[data-m]'); if (!b || submit.disabled) return;
+      const li = b.closest('li'); clearMarks();
+      if (b.dataset.m === '-1' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (b.dataset.m === '1' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      b.focus();
+    });
+    let drag = null;
+    ul.addEventListener('pointerdown', e => {
+      const g = e.target.closest('.grip'); if (!g || submit.disabled) return;
+      drag = g.closest('li'); drag.classList.add('dragging'); clearMarks(); e.preventDefault();
+      try { ul.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    ul.addEventListener('pointermove', e => {
+      if (!drag) return; e.preventDefault();
+      const items = $$('li', ul).filter(li => li !== drag);
+      let target = null;
+      for (const li of items) { const r = li.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { target = li; break; } }
+      if (target) { if (drag.nextElementSibling !== target) ul.insertBefore(drag, target); } else if (ul.lastElementChild !== drag) ul.appendChild(drag);
+    });
+    const endDrag = e => { if (!drag) return; drag.classList.remove('dragging'); drag = null; try { ul.releasePointerCapture(e.pointerId); } catch (er) {} };
+    ul.addEventListener('pointerup', endDrag); ul.addEventListener('pointercancel', endDrag);
+    submit.addEventListener('click', () => {
+      const cur = $$('li', ul).map(li => +li.dataset.i); let first = -1;
+      $$('li', ul).forEach((li, pos) => { const ok = cur[pos] === pos; li.classList.toggle('pok', ok); li.classList.toggle('pno', !ok); if (!ok && first < 0) first = pos; });
+      const ok = first < 0;
+      finish(ok, ok ? '<p>次序完全正確！</p>' : `<p>第一個放錯的位置是第 ${first + 1} 行：這裏應該是 <code>${esc(q.lines[first].c.trim())}</code>——${esc(q.lines[first].why)}</p><p>你放在這裏的 <code>${esc(q.lines[cur[first]].c.trim())}</code>：${esc(q.lines[cur[first]].why)}</p><div class="boxtitle">正確次序</div>${codeBlock(q.lines.map(l => l.c).join('\n'))}`);
+    });
+  }
+  return card;
+}
+function renderDrill(sec) {
+  const S = SECTIONS.find(s => s.id === sec), box = $('#drill' + sec);
+  box.innerHTML = `<div class="dh"><span class="tag" style="font-family:var(--stencil);background:var(--yellow);color:var(--ink);padding:0 .45em">PRACTICE</span><h3>${S.name} · 練習</h3><div class="score"></div><button class="btn alt" data-reset="${sec}">重做本節</button></div><div class="qs"></div>`;
+  const qs = box.querySelector('.qs');
+  let num = QUESTIONS.findIndex(q => q.sec === sec);
+  secQs(sec).forEach(q => qs.appendChild(renderQuestion(q, ++num)));
+  box.querySelector('[data-reset]').addEventListener('click', () => {
+    secQs(sec).forEach(q => delete QSTATE.results[q.id]); store.set('results', QSTATE.results); renderDrill(sec); updateScores();
+  });
+}
+function renderReport() {
+  const box = $('#reportCards'); if (!box) return;
+  let tot = 0, all = 0, weakest = null;
+  box.innerHTML = SECTIONS.map(S => {
+    const n = secQs(S.id).length, sc = secScore(S.id), done = secQs(S.id).filter(q => q.id in QSTATE.results).length, best = QSTATE.best[S.id] || 0;
+    tot += sc; all += n; const ratio = done ? sc / done : 1;
+    if (done && (!weakest || ratio < weakest.r)) weakest = { r: ratio, S };
+    return `<div class="manifest"><div class="hint">溫室紀錄 · ${S.name}</div><div class="big">${sc}<span style="font-size:1.2rem"> / ${n}</span></div>
+      <div class="bar2" role="img" aria-label="得分比例"><i style="width:${n ? sc / n * 100 : 0}%"></i></div>
+      <div>已作答 ${done} / ${n} ｜ 最佳紀錄 ${best} / ${n}</div><a href="${S.anchor}">重溫本節 →</a></div>`;
+  }).join('');
+  const t = $('#reportTotal');
+  if (t) t.innerHTML = `全章得分：<b>${tot} / ${all}</b>。` + (weakest && weakest.r < .8 ? ` 建議重溫：<a href="${weakest.S.anchor}">${weakest.S.name}</a>。` : (tot === all ? ' 全部答對，溫室豐收！' : ''));
+}
+
+function renderMapping() {
+  $('#mapTable').innerHTML = `<thead><tr><th>課本重點</th><th>對應的互動</th><th>對應的練習</th></tr></thead><tbody>${MAPPING.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ================= 啟動 ================= */
+function safe(fn, name) { try { fn(); } catch (e) { console.error('初始化失敗：' + name, e); } }
+document.addEventListener('DOMContentLoaded', () => {
+  const il = document.getElementById('indexLink'); if (il) il.href = CONFIG.INDEX_URL;
+  $('#sndBtn').addEventListener('click', e => { Sound.on = !Sound.on; e.currentTarget.setAttribute('aria-pressed', Sound.on); e.currentTarget.textContent = Sound.on ? '🔊 音效：開' : '🔇 音效：關'; if (Sound.on) Sound.ok(); });
+  const big = store.get('big', false); if (big) { document.body.classList.add('big'); $('#bigBtn').setAttribute('aria-pressed', 'true'); }
+  $('#bigBtn').addEventListener('click', e => { const on = document.body.classList.toggle('big'); e.currentTarget.setAttribute('aria-pressed', on); store.set('big', on); });
+  safe(initSt1, 'st1'); safe(initDraw, 'draw'); safe(initDev, 'dev'); safe(initTl, 'tl');
+  safe(initEv, 'ev'); safe(initGh, 'gh'); safe(initTh, 'th'); safe(initVc, 'vc');
+  safe(() => SECTIONS.forEach(S => renderDrill(S.id)), 'drills');
+  safe(updateScores, 'scores'); safe(renderMapping, 'mapping');
+  $('#clearAll').addEventListener('click', () => { store.clear(); QSTATE.results = {}; QSTATE.best = {}; SECTIONS.forEach(S => renderDrill(S.id)); updateScores(); });
+  // 倉區切換（一次只顯示一節）
+  const show = (id, scroll) => {
+    if (!['s91', 's92', 's93', 's94'].includes(id)) id = 's91';
+    $$('.sec').forEach(x => x.classList.toggle('on', x.id === id));
+    $$('.zone').forEach(z => z.setAttribute('aria-current', z.dataset.go === id ? 'true' : 'false'));
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (scroll) window.scrollTo({ top: $('.zones').offsetTop, behavior: REDUCED ? 'auto' : 'smooth' });
+  };
+  $$('.zone').forEach(z => z.addEventListener('click', () => show(z.dataset.go, true)));
+  $$('.chips [data-jump]').forEach(c => c.addEventListener('click', () => { const t = document.getElementById(c.dataset.jump); if (t) t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#s9"]'); if (a) { e.preventDefault(); show(a.getAttribute('href').slice(1), true); } });
+  show((location.hash || '#s91').slice(1).split('-')[0], false);
+});
+<\/script>
+</body>
+</html>
+
+</script>
 
 <script>
 const CONFIG = {
@@ -13793,7 +15487,7 @@ const CHAPTERS = [
   { id: 'ch6', no: 6, name: '數據結構', theme: '鐵路調度中心', ready: true },
   { id: 'ch7', no: 7, name: '排序算法與數據合併技巧', theme: '木琴音樂工作坊', ready: true },
   { id: 'ch8', no: 8, name: '分析及選擇算法', theme: '算法賽車場', ready: true },
-  { id: 'ch9', no: 9, name: '編程在日常生活中的應用', ready: false },
+  { id: 'ch9', no: 9, name: '編程在日常生活中的應用', theme: '智能溫室', ready: true },
   { id: 'ex', no: 0, name: '綜合練習', ready: false }
 ];
 (function () {
