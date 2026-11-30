@@ -12040,6 +12040,1744 @@ document.addEventListener('DOMContentLoaded', () => {
 </html>
 
 </script>
+<script type="text/x-chapter" id="src-ch8">
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修 C 第 8 章 · 算法賽車場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#eceef1; --floor-dot:#dde1e6; --paper:#fffefb; --paper2:#f1f3f5;
+  --ink:#16181d; --ink2:#4c525c; --steel:#23262b; --steel2:#3a3f47;
+  --yellow:#f4c430; --yellow-soft:#fff4cc; --orange:#d7263d; --ok:#1d6b3c; --bad:#b4231b;
+  --card:#e7eaee; --card-dark:#23262b; --code:#15171b; --codefg:#eef0f3; --codedim:#8e96a3;
+  --red:#d7263d; --teal:#0f7c7e; --asphalt:#2b2f36;
+  --mono:"IBM Plex Mono",Consolas,Menlo,"Courier New",monospace;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+  --stencil:"Saira Condensed","Arial Narrow",sans-serif;
+  --fs-scale:1;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:calc(clamp(16px, .6vw + 10.5px, 23px) * var(--fs-scale)); scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; color:var(--ink); font-family:var(--sans); line-height:1.6; overflow-x:hidden;
+  background-color:var(--floor);
+  background-image:repeating-linear-gradient(90deg, transparent 0 60px, var(--floor-dot) 60px 62px, transparent 62px 160px);}
+code,pre,.mono,kbd,samp,textarea.mono,input.mono{font-family:var(--mono); font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0}
+h1,h2,h3,h4{line-height:1.25; margin:.2em 0 .5em}
+a{color:inherit}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px dashed var(--orange); outline-offset:3px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.hazard{background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+
+/* ===== 系列橫額 ===== */
+.series{background:var(--ink); color:#f3f1ea; font-size:.82rem; display:flex; align-items:center; gap:1rem; padding:.35rem 1rem; flex-wrap:wrap}
+.series a{color:var(--yellow); text-decoration:none; font-weight:700}
+.series a:hover,.series a:focus-visible{text-decoration:underline}
+.series .tools{margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap}
+.tog{background:transparent; color:#f3f1ea; border:2px solid #77746a; padding:.1rem .6rem; cursor:pointer; font-size:.8rem; min-height:36px}
+.tog[aria-pressed="true"]{border-color:var(--yellow); color:var(--yellow)}
+
+/* ===== 封面 ===== */
+.hero{max-width:1100px; margin:0 auto; padding:1.6rem 1rem .8rem; text-align:center}
+.hero .kicker{font-family:var(--stencil); letter-spacing:.14em; color:var(--ink2); font-size:1rem}
+.hero h1{font-size:clamp(2rem,3.6vw,3.2rem); font-weight:900; margin:.1em 0 .2em; letter-spacing:.06em}
+.hero h1 .plate{display:inline-block; background:var(--yellow); border:3px solid var(--ink); padding:0 .3em; margin-right:.25em}
+.hero p{margin:.2rem auto; max-width:44em; color:var(--ink2)}
+
+/* ===== 分區按鈕 ===== */
+.zones{display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; padding:.8rem 1rem; position:sticky; top:0; z-index:40; background:var(--floor); border-bottom:3px solid var(--ink)}
+.zone{position:relative; background:var(--paper); border:3px solid var(--ink); padding:.35rem 1rem; cursor:pointer; text-align:left; min-height:52px}
+.zone b{display:block; font-size:1.02rem}
+.zone small{font-family:var(--stencil); letter-spacing:.12em; color:var(--ink2)}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:4px 4px 0 var(--ink)}
+.zone[aria-current="true"] b::before{content:"▶ "}
+.zone .badge{position:absolute; top:-.75rem; right:-.5rem; background:var(--ink); color:var(--yellow); font-size:.72rem; padding:0 .4rem; font-weight:700; font-family:var(--mono)}
+
+main{max-width:1180px; margin:0 auto; padding:0 1rem 3rem}
+.sec{display:none; scroll-margin-top:6rem}
+.sec.on{display:block}
+.sec-banner{text-align:center; margin:1.4rem 0 .6rem}
+.sec-banner h2{display:inline-block; font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:900; margin:0; border-bottom:6px solid var(--yellow); padding:0 .2em}
+.sec-banner p{margin:.4rem 0 0; color:var(--ink2)}
+.chips{display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 1.2rem}
+.chips button{background:transparent; border:2px dashed var(--ink2); padding:.25rem .8rem; cursor:pointer; min-height:42px}
+.chips button:hover{border-style:solid; background:var(--paper)}
+
+/* ===== 每個重點一張卡 ===== */
+.card{background:var(--paper); border:3px solid var(--ink); margin:2rem 0 1.6rem; position:relative; padding:1.5rem 1.2rem 1.1rem; scroll-margin-top:6.5rem; min-width:0}
+.card-tag{position:absolute; top:-1rem; left:1rem; background:var(--yellow); border:3px solid var(--ink); padding:0 .7rem; font-weight:900; font-size:1.02rem}
+.book{border-left:8px solid var(--ink); background:var(--paper2); padding:.45rem .9rem; margin:0 0 1rem}
+.book::before{content:"課本"; display:inline-block; font-size:.75rem; font-weight:900; background:var(--ink); color:#fff; padding:0 .35rem; margin-bottom:.2rem}
+.book ul{margin:.1rem 0 0; padding-left:1.2em}
+.book li{margin:.15rem 0}
+.book table{border-collapse:collapse; margin:.5rem 0 .2rem; font-size:.95rem}
+.book th,.book td{border:2px solid var(--ink); padding:.2rem .6rem; text-align:left; vertical-align:top}
+.book th{background:var(--ink); color:#fff}
+.try{font-weight:900; margin:.2rem 0 .5rem}
+.try::before{content:"試一試 ▸ "; color:var(--ink2)}
+.takeaway{border:2px solid var(--ink); background:#fffdf5; padding:.45rem .8rem; margin-top:1rem; font-weight:700}
+.takeaway::before{content:"重點："; background:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.hint{font-size:.9rem; color:var(--ink2)}
+.ctl{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.callout{border:2px solid var(--ink); background:var(--yellow-soft); padding:.5rem .8rem; margin:.6rem 0}
+
+/* 按鈕 */
+.btn{background:var(--yellow); color:var(--ink); border:3px solid var(--ink); padding:.3rem .8rem; min-height:44px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:.35em; touch-action:manipulation}
+.btn:active{transform:translate(1px,1px)}
+.btn.alt{background:var(--paper)}
+.btn.dark{background:var(--steel); color:#fff}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.chk{display:inline-flex; align-items:center; gap:.4em; border:2px solid var(--ink); padding:.2rem .6rem; background:var(--paper); cursor:pointer; min-height:44px}
+.chk input{width:1.2em; height:1.2em; accent-color:var(--ink)}
+.chk.bug{border-style:dashed; background:#f5d2c3}
+.field{display:inline-flex; align-items:center; gap:.4em; flex-wrap:wrap}
+.field input,.field select{border:2px solid var(--ink); background:#fff; padding:.25rem .45rem; min-height:40px; max-width:100%}
+
+/* ===== 程式碼 ===== */
+.codebox{background:var(--code); color:var(--codefg); border:3px solid var(--ink); overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; font-size:.92rem}
+.codetab{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none}
+.codetab td{padding:.08rem .5rem; vertical-align:top; white-space:pre; border-bottom:1px solid #2a2d30}
+.codetab .gut{width:1.6em; text-align:center; color:var(--yellow); font-family:var(--sans); font-weight:900}
+.codetab .ln{width:2.2em; text-align:right; color:var(--codedim); user-select:none}
+.codetab .pc{border-left:2px dashed #555; color:#d9d6c8}
+.codetab tr.cur td{background:var(--yellow); color:var(--ink)}
+.codetab tr.cur td *{color:var(--ink)!important}
+.codetab tr.cur .ln{color:var(--ink); font-weight:700}
+.codetab tr.err td{background:#f3c7b4; color:var(--ink); text-decoration:underline wavy var(--bad)}
+.codetab tr.err td *{color:var(--ink)!important}
+.codetab tr.err .gut{text-decoration:none}
+.codetab th{font-family:var(--sans); font-size:.8rem; text-align:left; color:var(--yellow); padding:.2rem .5rem; border-bottom:2px solid #555; font-weight:700}
+.k{color:#ffcc66; font-weight:600}.b{color:#8fd3ff}.s{color:#b6e39a}.c{color:#a5a39a; font-style:italic}.n{color:#ffa98a}.cn{color:#ffd8f0; text-decoration:underline dotted}
+.pk{color:#ffcc66; font-weight:600}.arr{color:#fff; font-weight:700; font-family:var(--sans); font-size:1.1em}
+.pre{margin:0; padding:.6rem .8rem; white-space:pre; overflow-x:auto}
+
+/* ===== 逐步執行器 ===== */
+.stepper{min-width:0}
+.st-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:1rem; align-items:start}
+.st-codehead{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.3rem; flex-wrap:wrap}
+.st-codehead b{font-size:.95rem}
+.viewsw{display:none}
+.stepper.novars .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.novars .console{min-height:2.4rem}
+.st-side{display:flex; flex-direction:column; gap:.8rem; min-width:0}
+.vars{display:flex; flex-wrap:wrap; gap:.55rem; min-height:4.2rem; align-content:flex-start}
+.vars .empty{color:var(--ink2); font-size:.9rem}
+.crate{border:3px solid var(--card-dark); background:var(--card); min-width:5.5rem; max-width:100%; position:relative; padding:0 .55rem .35rem; box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.crate .lbl{margin:-2px -.55rem .2rem; background:#fffdf5; border:2px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; font-size:.78rem; padding:0 .35rem; white-space:nowrap; font-weight:600; overflow-wrap:normal}
+.crate .val{font-family:var(--mono); font-variant-ligatures:none; font-size:1.05rem; font-weight:600; word-break:break-all; color:var(--ink)}
+.crate.chg{outline:3px solid var(--ink); outline-offset:2px}
+.crate.chg::after{content:"★ 剛更新"; position:absolute; right:-.3rem; bottom:-1.05rem; font-size:.7rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; font-weight:700}
+.crate.anim{animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-10px)} to{transform:none}}
+.console{background:#0f1011; color:#e8e6df; border:3px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; padding:.4rem .6rem; min-height:3.2rem; font-size:.95rem; white-space:pre-wrap; word-break:break-all}
+.console .pr{color:var(--yellow)}
+.console .er{color:#ffb4a0; font-weight:600}
+.console .new{text-decoration:underline; text-decoration-color:var(--yellow); text-underline-offset:3px}
+.boxtitle{font-weight:900; font-size:.92rem; display:flex; align-items:center; gap:.4rem; margin-bottom:.25rem}
+.note{border:3px solid var(--ink); background:#fffdf5; padding:.5rem .8rem; margin:.8rem 0 .6rem; min-height:2.8rem; display:flex; gap:.6rem}
+.note::before{content:"解說"; font-weight:900; background:var(--ink); color:var(--yellow); padding:0 .4rem; height:fit-content; white-space:nowrap}
+.note.err{background:#f6d7ca; border-style:dashed}
+.note.err::before{content:"✘ 錯誤"}
+.ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.ctrl .cnt{font-family:var(--mono); font-variant-ligatures:none; font-weight:600; padding:0 .4rem; border:2px solid var(--ink); background:#fff; min-height:44px; display:flex; align-items:center}
+.ctrl label{display:inline-flex; align-items:center; gap:.3rem; font-size:.9rem}
+.ctrl input[type=range]{width:7rem; accent-color:var(--ink)}
+.trace-wrap{overflow-x:auto; margin-top:.5rem; border:2px solid var(--ink); background:#fff; max-height:20rem; overflow-y:auto}
+details.trace-box{margin-top:.8rem}
+details.trace-box > summary{cursor:pointer; font-weight:900; padding:.3rem 0; list-style:none}
+details.trace-box > summary::before{content:"▶ "} details.trace-box[open] > summary::before{content:"▼ "}
+.trace{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none; font-size:.9rem}
+.trace th{position:sticky; top:0; background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.3rem .5rem; text-align:center; font-size:.82rem; white-space:nowrap}
+.trace td{border:1px solid #9a968a; padding:.2rem .5rem; text-align:center; white-space:nowrap}
+.trace tr.cur td{background:var(--yellow-soft); font-weight:700; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink)}
+.trace tr.cur td:first-child::before{content:"▶ "}
+.trace tr.fut{display:none}
+.trace td.er{color:var(--bad); font-weight:700}
+.predict{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem .8rem; margin-bottom:.8rem}
+.predict .q{font-weight:900; margin-bottom:.4rem}
+.predict .q::before{content:"① 先預測 "; background:var(--ink); color:var(--yellow); padding:0 .35rem; margin-right:.3rem}
+.predict .opts{display:flex; flex-wrap:wrap; gap:.5rem}
+.opt{border:2px solid var(--ink); background:#fff; padding:.3rem .7rem; cursor:pointer; min-height:44px; text-align:left; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap}
+.opt[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.opt[aria-pressed="true"]::before{content:"☛ "}
+.verdict{margin-top:.5rem; font-weight:700}
+.verdict.ok::before{content:"✔ "; } .verdict.no::before{content:"✘ "}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.stamp{display:inline-block; border:3px solid currentColor; padding:.05rem .5rem; font-weight:900; transform:rotate(-2deg); letter-spacing:.05em}
+.stamp.ok{color:var(--ok)} .stamp.no{color:var(--bad); border-style:dashed}
+
+/* ===== 重構工作台 ===== */
+.refopts{display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 .7rem}
+.shipcheck{display:grid; grid-template-columns:repeat(3,minmax(0,auto)); gap:.6rem; align-items:center; border:3px solid var(--ink); background:#fff; padding:.5rem .8rem; margin:.6rem 0}
+.shipcheck .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.25rem; font-weight:700; border:2px solid var(--ink); padding:.1rem .6rem; background:var(--paper)}
+.meter{display:flex; gap:3px; align-items:center}
+.meter i{width:1.1rem; height:1.1rem; border:2px solid var(--ink); display:inline-block}
+.meter i.on{background:var(--ink)}
+
+/* ===== 整理前後 ===== */
+.ba{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ba h4{margin:0 0 .3rem; font-size:1rem}
+.steps-list{list-style:none; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.4rem}
+.steps-list li{border:2px solid var(--ink2); padding:.1rem .6rem; font-size:.92rem; background:#fff}
+.steps-list li.done{border-color:var(--ink); background:var(--ink); color:var(--yellow)}
+.steps-list li.done::before{content:"✔ "}
+.steps-list li.now{outline:3px solid var(--yellow); outline-offset:1px}
+.result{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; border:2px solid var(--ink); background:#fff; padding:.5rem .8rem; margin-top:.8rem}
+.result .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.2rem; font-weight:700; border:2px solid var(--ink); padding:0 .6rem; background:var(--paper)}
+.chg-line{background:rgba(242,194,20,.28); box-shadow:-6px 0 0 var(--yellow)}
+.cmt{border:2px solid var(--ink); background:#fff; padding:.6rem .8rem; margin:.6rem 0}
+.cmt .copts{display:grid; gap:.4rem; margin-top:.4rem}
+.cmt .why{margin-top:.4rem; font-weight:700}
+.cmt .why.ok{color:var(--ok)} .cmt .why.no{color:var(--bad)}
+.cmt .why.ok::before{content:"✔ "} .cmt .why.no::before{content:"✘ "}
+/* ===== 標籤機 ===== */
+.labeler{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ship-label{background:#fffdf5; border:3px solid var(--ink); padding:.6rem .8rem; clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.ship-label .bar{height:26px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px); margin:.3rem 0}
+.ship-label input{width:100%; font-size:1.3rem; padding:.3rem .5rem; border:3px solid var(--ink)}
+.checks{list-style:none; padding:0; margin:.5rem 0}
+.checks li{padding:.25rem .3rem .25rem 2.1rem; position:relative; border-bottom:1px dashed #a8a395}
+.checks li::before{position:absolute; left:.2rem; top:.2rem; font-weight:900; width:1.5rem; text-align:center; border:2px solid var(--ink); line-height:1.25}
+.checks li.ok::before{content:"✔"; background:var(--ink); color:#fff}
+.checks li.no::before{content:"✘"; background:#fff; color:var(--bad); border-style:dashed}
+.checks li.na::before{content:"–"}
+.pyreact{border:2px solid var(--ink); background:var(--code); color:var(--codefg); padding:.4rem .6rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap; word-break:break-all}
+
+/* ===== 風格巡倉 / 找錯 ===== */
+.linepick{list-style:none; margin:0; padding:0; background:var(--code); border:3px solid var(--ink)}
+.linepick li{display:flex; align-items:stretch; border-bottom:1px solid #2e3134}
+.linepick button{flex:1; text-align:left; background:transparent; color:var(--codefg); border:0; padding:.25rem .5rem; cursor:pointer; white-space:pre; overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; min-height:40px; display:flex; gap:.6rem; align-items:center}
+.linepick .ln{color:var(--codedim); width:1.8em; text-align:right; flex:0 0 auto}
+.linepick .flag{flex:0 0 auto; width:4.6rem; font-family:var(--sans); font-size:.78rem; font-weight:900; text-align:center}
+.linepick li.sel button{background:#3a3016; box-shadow:inset 6px 0 0 var(--yellow)}
+.linepick li.sel .flag::before{content:"⚑ 已標記"; color:var(--yellow)}
+.linepick li.r-ok .flag::before{content:"✔ 正確"!important; color:#9fe0a8}
+.linepick li.r-no .flag::before{content:"✘ 判斷錯"!important; color:#ffb4a0}
+.linepick li.r-ok button,.linepick li.r-no button{box-shadow:none}
+.explist{list-style:none; padding:0; margin:.6rem 0 0}
+.explist li{border:2px solid var(--ink); background:#fff; padding:.35rem .6rem; margin:.35rem 0}
+.explist li b.badtag{background:var(--ink); color:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.explist li b.goodtag{border:2px solid var(--ink); padding:0 .3rem; margin-right:.3rem}
+
+/* ===== 貨格 ===== */
+.yard{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem; display:flex; flex-wrap:wrap; gap:.6rem; min-height:4.5rem}
+.parcel{border:3px solid var(--card-dark); background:var(--card); padding:.35rem .6rem .4rem; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; max-width:20rem; position:relative; box-shadow:2px 2px 0 rgba(0,0,0,.3); font-weight:700; font-size:.95rem}
+.parcel small{display:block; font-weight:400; font-family:var(--mono); font-variant-ligatures:none; font-size:.8rem}
+.parcel.sel{outline:4px solid var(--ink); outline-offset:2px}
+.parcel.sel::after{content:"已選取"; position:absolute; top:-.9rem; right:.3rem; background:var(--ink); color:var(--yellow); font-size:.7rem; padding:0 .3rem}
+.parcel.done{cursor:default; background:#d9c49d; border-style:solid}
+.parcel.done::before{content:"✔ "; font-weight:900}
+.parcel.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ghost{position:fixed; pointer-events:none; z-index:999; opacity:.92; transform:rotate(-3deg)}
+.racks{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,1.3fr); gap:.8rem; margin-top:.8rem}
+.rack{border:4px solid var(--steel); border-top-width:10px; background:linear-gradient(#bdb8aa,#bdb8aa) bottom/100% 6px no-repeat, var(--paper2); padding:.4rem .4rem .8rem}
+.rack h4{margin:0 0 .4rem; font-size:.95rem; background:var(--steel); color:#fff; padding:.1rem .4rem; display:inline-block}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr)); gap:.45rem}
+.slot{border:3px dashed var(--ink2); min-height:5.2rem; background:#ece8dc; padding:.3rem; display:flex; flex-direction:column; gap:.3rem; cursor:pointer; position:relative}
+.slot .sname{font-weight:900; font-size:.95rem}
+.slot .sname i{font-style:normal; font-family:var(--mono); font-variant-ligatures:none; font-size:.75rem; font-weight:400; display:block}
+.slot.hov{border-style:solid; background:var(--yellow-soft)}
+.slot.ready{border-color:var(--ink)}
+.slot .parcel{font-size:.78rem; padding:.2rem .4rem; max-width:none}
+
+/* ===== 堆疊 / 隊列 ===== */
+.sq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.stackviz{display:flex; flex-direction:column-reverse; align-items:center; gap:4px; min-height:13rem; border:3px solid var(--ink); border-top:0; background:var(--paper2); padding:.4rem; justify-content:flex-start}
+.pallet{width:70%; text-align:center; background:var(--card); border:3px solid var(--card-dark); font-weight:900; padding:.15rem; position:relative}
+.pallet.top::after{content:"◀ 頂 (top)"; position:absolute; left:100%; margin-left:.4rem; white-space:nowrap; font-size:.8rem; background:var(--ink); color:var(--yellow); padding:0 .3rem}
+.queueviz{display:flex; gap:6px; align-items:center; min-height:5.5rem; border:3px solid var(--ink); background:var(--paper2); padding:.4rem; overflow-x:auto}
+.truck{flex:0 0 auto; border:3px solid var(--ink); background:#fff; padding:.2rem .5rem; font-weight:700; position:relative; margin-top:1.2rem}
+.truck .pos{position:absolute; top:-1.3rem; left:0; font-size:.72rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; white-space:nowrap}
+.oplog{max-height:9rem; overflow-y:auto; margin-top:.5rem}
+
+/* ===== 作用範圍倉 ===== */
+.scope{border:3px solid var(--ink); background:#fff; padding:.6rem; margin-top:.8rem}
+.board{border:4px double var(--ink); background:#f6eecf; padding:.4rem .6rem .6rem}
+.board h4,.bayx h4,.mainx h4{margin:0 0 .4rem; font-size:.98rem; display:flex; gap:.4rem; flex-wrap:wrap; align-items:center}
+.pin{font-size:.75rem; border:2px solid var(--ink); padding:0 .3rem; font-weight:700; background:#fff}
+.scope-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:.7rem; margin-top:.7rem}
+.mainx{border:3px solid var(--ink); padding:.5rem; background:var(--paper2); position:relative}
+.bayx{border:4px solid var(--ink); background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.04) 30px 31px), var(--paper2); padding:.5rem; position:relative; min-height:9rem}
+.bayx.closed{background:repeating-linear-gradient(90deg,#9ea3a8 0 6px,#b8bcc0 6px 12px)}
+.bayx.closed .shelf{visibility:hidden}
+.door{font-weight:900; font-size:.8rem; padding:0 .4rem; border:2px solid var(--ink); background:#fff}
+.here{background:var(--ink); color:var(--yellow); font-size:.78rem; padding:0 .4rem; font-weight:900}
+.shelf{display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; padding:.3rem 0 .5rem; border-bottom:6px solid var(--steel2); margin-bottom:.4rem; min-height:3.6rem}
+.shelf > .sl{flex:0 0 100%; font-size:.78rem; font-weight:700}
+.crate.g{border-style:double; border-width:5px}
+.crate.p{border-style:dashed}
+.crate.in{animation:boxin .7s ease-out}
+@keyframes boxin{from{transform:translateX(-160%) rotate(-6deg); opacity:.2} to{transform:none; opacity:1}}
+.waybill{border:2px dashed var(--ink); background:#fffdf5; padding:.2rem .5rem; font-family:var(--mono); font-variant-ligatures:none; font-size:.85rem; display:inline-block; margin:.2rem 0}
+.lookup{margin-top:.6rem; border:3px dashed var(--bad); background:#f8e0d6; padding:.4rem .6rem; font-weight:700}
+.legend{display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85rem; margin-top:.5rem}
+.legend span{display:inline-flex; align-items:center; gap:.3rem}
+.legend i{display:inline-block; width:1.6rem; height:1rem; background:var(--card)}
+
+/* ===== 練習 ===== */
+.drill{border:4px solid var(--ink); background:var(--paper); margin:1.6rem 0}
+.drill > .dh{display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; padding:.5rem .9rem; background:var(--steel); color:#fff}
+.drill > .dh h3{margin:0; font-size:1.2rem}
+.score{margin-left:auto; display:flex; gap:.6rem; flex-wrap:wrap; font-weight:700}
+.score span{background:var(--ink); padding:.05rem .5rem; border:2px solid var(--yellow)}
+.qs{padding:.8rem; display:grid; gap:1rem}
+.q{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; min-width:0}
+.q .qh{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-bottom:.4rem}
+.q .qn{font-family:var(--stencil); font-weight:900; font-size:1.3rem; background:var(--yellow); border:2px solid var(--ink); padding:0 .4rem; line-height:1.3}
+.q .qt{font-size:.8rem; font-weight:700; border:2px solid var(--ink); padding:0 .4rem}
+.q .qstat{margin-left:auto; font-size:.85rem; font-weight:700}
+.q .stem{margin:.2rem 0 .5rem; font-weight:700}
+.q .opts{display:grid; gap:.4rem}
+.q .opt{font-family:var(--sans); width:100%}
+.q .opt.mono{font-family:var(--mono)}
+.q .opt.right{border-width:4px; background:#e1f0e3}
+.q .opt.right::after{content:"  ✔ 正確答案"; font-weight:900; color:var(--ok); font-family:var(--sans)}
+.q .opt.wrong{border-style:dashed; background:#f8e0d6}
+.q .opt.wrong::after{content:"  ✘ 你的選擇"; font-weight:900; color:var(--bad); font-family:var(--sans)}
+.q .acts{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem}
+.fb{margin-top:.6rem; border-left:8px solid var(--ink); padding:.4rem .7rem; background:var(--paper2)}
+.fb.ok{border-left-style:solid} .fb.no{border-left-style:dashed; background:#f8e6de}
+.fb .vd{font-weight:900}
+.fb.ok .vd{color:var(--ok)} .fb.no .vd{color:var(--bad)}
+.fb.ok .vd::before{content:"✔ "} .fb.no .vd::before{content:"✘ "}
+.tt{border-collapse:collapse; font-family:var(--mono); font-variant-ligatures:none; margin:.4rem 0; max-width:100%}
+.tt-wrap{overflow-x:auto}
+.tt th{background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.25rem .5rem; font-size:.85rem; white-space:nowrap}
+.tt td{border:2px solid var(--ink); padding:.15rem .3rem; text-align:center}
+.tt td.given{background:var(--paper2)}
+.tt input{width:6.2rem; font-family:var(--mono); font-variant-ligatures:none; text-align:center; border:2px solid var(--ink2); padding:.2rem; min-height:38px; font-size:.95rem}
+.tt input.wide{width:9rem}
+.tt td.cok{background:#e1f0e3} .tt td.cok::after{content:" ✔"; color:var(--ok); font-weight:900}
+.tt td.cno{background:#f8e0d6} .tt td.cno::after{content:" ✘"; color:var(--bad); font-weight:900}
+.fillcode{background:var(--code); color:var(--codefg); border:3px solid var(--ink); padding:.5rem .7rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre; overflow-x:auto; line-height:2}
+.fillcode input{font-family:var(--mono); font-variant-ligatures:none; background:#fff; color:var(--ink); border:3px solid var(--yellow); width:7.5rem; padding:0 .3rem; font-size:.95rem; min-height:34px}
+.fillcode input.cok{border-color:#7fd08a; border-style:solid; background:#e1f0e3}
+.fillcode input.cno{border-color:#ff9b80; border-style:dashed; background:#f8e0d6}
+.parsons{list-style:none; margin:0; padding:0; border:3px solid var(--ink); background:var(--code)}
+.parsons li{display:flex; align-items:center; gap:.3rem; border-bottom:1px solid #2e3134; color:var(--codefg); background:var(--code); touch-action:none}
+.parsons li.dragging{opacity:.35}
+.parsons li.dropmark{box-shadow:inset 0 4px 0 var(--yellow)}
+.parsons .grip{cursor:grab; padding:.3rem .5rem; color:var(--yellow); font-weight:900; user-select:none; -webkit-user-select:none; min-height:44px; display:flex; align-items:center}
+.parsons code{flex:1; white-space:pre; overflow-x:auto; padding:.2rem 0}
+.parsons .mv{display:flex; gap:2px}
+.parsons .mv button{background:#33373b; color:#fff; border:2px solid #5a6066; width:40px; height:40px; cursor:pointer; font-size:.9rem}
+.parsons li.pok{box-shadow:inset 6px 0 0 #7fd08a} .parsons li.pok code::after{content:"   ✔"; color:#9fe0a8; font-family:var(--sans)}
+.parsons li.pno{box-shadow:inset 6px 0 0 #ff9b80} .parsons li.pno code::after{content:"   ✘ 位置不對"; color:#ffb4a0; font-family:var(--sans)}
+.typed{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center}
+.typed input{font-family:var(--mono); font-variant-ligatures:none; border:3px solid var(--ink); padding:.3rem .5rem; min-height:44px; width:14rem; max-width:100%}
+
+.report{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.manifest{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; position:relative}
+.manifest .big{font-family:var(--stencil); font-weight:900; font-size:2.6rem; line-height:1}
+.bar2{height:14px; border:2px solid var(--ink); background:#fff; margin:.4rem 0}
+.bar2 i{display:block; height:100%; background:repeating-linear-gradient(-45deg,var(--ink) 0 5px,var(--steel2) 5px 10px)}
+.map{width:100%; border-collapse:collapse; font-size:.92rem}
+.map th,.map td{border:2px solid var(--ink); padding:.3rem .5rem; vertical-align:top; text-align:left}
+.map th{background:var(--ink); color:#fff}
+.map-wrap{overflow-x:auto}
+details.teacher > summary{cursor:pointer; font-weight:900; padding:.5rem .8rem; background:var(--ink); color:var(--yellow); list-style:none}
+details.teacher > summary::before{content:"▶ "} details.teacher[open] > summary::before{content:"▼ "}
+footer{max-width:1180px; margin:0 auto; padding:1rem; font-size:.85rem; color:var(--ink2)}
+
+/* ===== 響應式 ===== */
+@media (max-width: 1100px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:1 / -1; grid-row:1}
+}
+@media (max-width: 820px){
+  .report,.ba{grid-template-columns:minmax(0,1fr)}
+  .grid2,.labeler,.sq,.scope-row{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:auto; grid-row:auto}
+  .viewsw{display:inline-flex}
+  .codetab.only-py .pc,.codetab.only-py th.pch{display:none}
+  .codetab.only-pc .py,.codetab.only-pc th.pyh{display:none}
+  
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+body.big{--fs-scale:1.15}
+
+/* ===== 第 8 章：算法賽車場 ===== */
+.hero .kicker{font-family:var(--stencil); letter-spacing:.2em; color:var(--red); font-weight:800}
+.hero h1 .plate{background:var(--ink); color:#fff; border:none; padding:.05em .6em; box-shadow:6px 6px 0 var(--red); transform:skewX(-8deg)}
+.hero h1 .plate::after{content:" 🏁"}
+.zones{background:var(--paper); border-bottom:6px solid; border-image:repeating-linear-gradient(90deg,#000 0 12px,#fff 12px 24px) 6}
+.zone{border-radius:3px; border-color:var(--ink)}
+.zone small{font-family:var(--stencil); letter-spacing:.1em; color:var(--red); font-weight:800}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:4px 4px 0 var(--ink)}
+.zone b{font-size:.98rem}
+.sec-banner h2{border-bottom:none; font-style:italic}
+.card{border-radius:4px; border-color:var(--ink); background-color:var(--paper); background-image:repeating-linear-gradient(90deg,var(--red) 0 24px,#fff 24px 48px); background-size:100% 8px; background-repeat:no-repeat; background-position:top}
+.card-tag{background:var(--ink); color:#fff; border-color:var(--ink); font-family:var(--sans); transform:skewX(-8deg)}
+.book{border-left-color:var(--red)} .book::before{background:var(--red)}
+.takeaway::before{content:"🏁 重點："; background:var(--yellow)}
+.try::before{content:"試車 ▸ "}
+.btn{border-radius:3px} .btn.dark{background:var(--ink)}
+.codetab tr.cur td{background:var(--yellow)}
+.drill{border-radius:4px; overflow:hidden} .drill > .dh{background:var(--ink)}
+.q .stem{white-space:pre-line}
+.stepper.wide .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.wide .st-side{flex-direction:row; flex-wrap:wrap}
+.stepper.wide .st-side > div{flex:1 1 18rem; min-width:0}
+/* 賽道 */
+.track{background:var(--asphalt); border:3px solid var(--ink); border-radius:6px; padding:.5rem .6rem; position:relative; overflow:hidden}
+.lane{position:relative; height:3.6rem; border-bottom:3px dashed #e8e8e8; display:flex; align-items:center}
+.lane:last-child{border-bottom:0}
+.lane .road{position:absolute; left:9.5rem; right:3.2rem; top:0; bottom:0}
+.lane .lname{position:relative; z-index:1; width:9rem; color:#fff; font-weight:900; font-size:.85rem; line-height:1.2}
+.lane .lname small{display:block; font-family:var(--mono); color:var(--yellow); font-weight:600}
+.car{position:absolute; top:50%; transform:translate(0,-50%); background:var(--yellow); color:var(--ink); border:2px solid #000; border-radius:12px 18px 18px 12px; padding:.05rem .5rem; font-family:var(--mono); font-weight:800; font-size:.85rem; white-space:nowrap; }
+.car.done{background:#fff}
+.car.wrong{background:#f8d0cc; border-style:dashed}
+.finish{position:absolute; right:2.4rem; top:0; bottom:0; width:.8rem; background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/ .8rem .8rem}
+.rank{position:absolute; right:.2rem; top:50%; transform:translateY(-50%); color:#fff; font-family:var(--stencil); font-size:1.3rem; font-weight:800; width:2rem; text-align:center}
+@media (prefers-reduced-motion: reduce){ .car{transition:none} }
+.spec{border-collapse:collapse; width:100%; font-size:.92rem}
+.spec th,.spec td{border:2px solid var(--ink); padding:.25rem .45rem; text-align:center; vertical-align:middle}
+.spec th{background:var(--ink); color:#fff}
+.spec td.l{text-align:left}
+.spec .okc{color:var(--ok); font-weight:900} .spec .noc{color:var(--bad); font-weight:900}
+.chartbox{background:#fff; border:2px solid var(--ink); border-radius:4px; padding:.4rem}
+.chartbox svg{width:100%; height:auto; display:block}
+.ntable{border-collapse:collapse; width:100%; font-family:var(--mono); font-size:.9rem}
+.ntable th,.ntable td{border:2px solid var(--ink); padding:.2rem .4rem; text-align:center}
+.ntable th{background:var(--ink); color:#fff; font-family:var(--sans)}
+.counters{display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 .3rem}
+.counters span{font-family:var(--mono); font-weight:800; background:var(--ink); color:#fff; border-radius:3px; padding:.1rem .7rem}
+.counters span.c{background:var(--yellow); color:var(--ink)} .counters span.s{background:var(--red)}
+.pchips{display:flex; flex-wrap:wrap; gap:4px}
+.pchip{border:2px solid var(--ink); background:#fff; font-family:var(--mono); font-size:.82rem; padding:.1rem .35rem; min-width:4.6rem; text-align:center; border-radius:3px}
+.pchip.seen{background:#d9dde3; text-decoration:line-through}
+.pchip.hit{background:var(--yellow); font-weight:800; outline:3px solid var(--ink)}
+.pchip.hit::before{content:"✔ "}
+.pchip.cur{background:var(--yellow-soft); outline:3px dashed var(--ink)}
+.pchip.cur::before{content:"▶ "}
+.pit{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.pit h4{margin:.1rem 0 .4rem}
+.tests{display:grid; gap:.4rem}
+.trow{display:grid; grid-template-columns:minmax(8rem,1.2fr) repeat(3,minmax(0,1fr)); gap:.4rem; align-items:center; border:2px solid var(--ink); background:#fff; padding:.3rem .5rem; font-family:var(--mono); font-size:.9rem}
+.trow.head{background:var(--ink); color:#fff; font-family:var(--sans); font-weight:700}
+.big{font-family:var(--stencil); font-size:1.6rem; font-weight:800}
+@media (max-width: 900px){ .pit{grid-template-columns:minmax(0,1fr)} .lane .lname{width:6.5rem; font-size:.78rem} .lane .road{left:7rem} .trow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+</style>
+</head><body>
+<div class="series" role="banner">
+  <span>第 8 章 · 算法賽車場</span>
+  <span class="tools">
+    <button class="tog" id="sndBtn" aria-pressed="false">🔇 音效：關</button>
+    <button class="tog" id="bigBtn" aria-pressed="false">A+ 放大字體</button>
+  </span>
+</div>
+
+<header class="hero">
+  <div class="kicker">ALGORITHM GRAND PRIX</div>
+  <h1><span class="plate">算法賽車場</span></h1>
+  <p>每個算法是一架賽車：<b>步數</b>就是它跑完全程要用的時間，<b>額外記憶體</b>是它要帶上車的燃料。冠軍不一定是同一架——要看<b>賽道（數據）</b>和<b>比賽規則（具體情況）</b>。而且，衝線前先要<b>走對路線（正確性）</b>。</p>
+</header>
+
+<nav class="zones" aria-label="賽段">
+  <button class="zone" data-go="s81"><b>8.1 選擇合適的算法</b><small>CHOOSE</small><span class="badge" data-score="81"></span></button>
+  <button class="zone" data-go="s82"><b>8.1 時間及空間複雜度</b><small>BIG O</small><span class="badge" data-score="82"></span></button>
+  <button class="zone" data-go="s83"><b>8.1 數據結構的影響</b><small>DICT vs LIST</small><span class="badge" data-score="83"></span></button>
+  <button class="zone" data-go="s84"><b>8.2 權衡考慮</b><small>TRADE-OFFS</small><span class="badge" data-score="84"></span></button>
+  <button class="zone" data-go="s85"><b>8.2 正確性優先</b><small>CORRECTNESS</small><span class="badge" data-score="85"></span></button>
+</nav>
+
+<main>
+<\!-- ================= 8.1 選擇合適的算法 ================= -->
+<section class="sec" id="s81">
+  <div class="sec-banner"><h2>8.1 選擇合適的算法</h2><p>速度 · 記憶體用量 · 實作難度 · 正確性 · 「最佳」視乎數據及具體情況</p></div>
+  <div class="chips"><button data-jump="c81a">① 三架賽車比一比</button><button data-jump="c81b">② 逐步執行：雙重循環</button><button data-jump="drill81">🎯 練習</button></div>
+
+  <article class="card" id="c81a">
+    <div class="card-tag">① 同一個任務，三架賽車</div>
+    <div class="book"><ul>
+      <li>算法的選擇會影響程式的<b>速度</b>、<b>記憶體使用量</b>、<b>實作難度</b>及<b>正確性</b>。</li>
+      <li>「最佳」的算法很大程度上<b>取決於數據及具體情況</b>。</li></ul></div>
+    <p>任務：<b>檢查列表中有沒有重複的數值</b>。三個算法都可以「完成」，但表現各有不同：</p>
+    <div class="grid2">
+      <div><div class="boxtitle">A · 雙重循環：每一對都比較</div><div class="codebox"><pre class="pre" id="codeA"></pre></div></div>
+      <div><div class="boxtitle">B · 字典：記住見過的值</div><div class="codebox"><pre class="pre" id="codeB"></pre></div></div>
+    </div>
+    <div class="boxtitle" style="margin-top:.6rem">C · 只比較相鄰的兩個（最短、最快……但對嗎？）</div><div class="codebox"><pre class="pre" id="codeC"></pre></div>
+    <p class="try">揀一組數據（或自己輸入），看三架車的步數、要帶的額外記憶體和答案對不對。</p>
+    <div class="ctl presets" id="dupPre">
+      <b>數據：</b>
+      <button class="btn alt" data-pre="far">重複但不相鄰</button>
+      <button class="btn alt" data-pre="near">重複而且相鄰</button>
+      <button class="btn alt" data-pre="none">沒有重複</button>
+      <button class="btn alt" data-pre="big">大量數據（n = 200，沒有重複）</button>
+    </div>
+    <div class="ctl"><label class="field">nums <input class="mono" id="dupList" value="3, 8, 5, 1, 8" size="22"></label><button class="btn" id="dupGo">🏁 開賽</button></div>
+    <div class="track" id="dupTrack"></div>
+    <div style="overflow-x:auto;margin-top:.6rem"><table class="spec" id="dupSpec"></table></div>
+    <div class="callout" id="dupNote"></div>
+    <div class="takeaway">選算法要同時看四方面：速度（步數）、記憶體、實作難度、正確性。沒有一個算法在所有情況下都是「最佳」——要看數據有多大、有甚麼特點，以及實際的限制。</div>
+  </article>
+
+  <article class="card" id="c81b">
+    <div class="card-tag">② 逐步執行：雙重循環檢查重複（追蹤表）</div>
+    <p class="try">先預測，再逐行執行。留意每一對 (i, j) 只比較一次，找到相同便立即 return。</p>
+    <div class="ctl"><label class="field">nums <input class="mono" id="loopList" value="4, 7, 2, 7" size="18"></label></div>
+    <div id="loopStepper"></div>
+    <div class="takeaway">n 個項目最多要比較 n(n − 1) ÷ 2 對——所以雙重循環是 O(n²)。但它只用了 i、j 幾個變量，空間是 O(1)。</div>
+  </article>
+  <div class="drill" id="drill81"></div>
+</section>
+
+<\!-- ================= 8.1 時間及空間複雜度 ================= -->
+<section class="sec" id="s82">
+  <div class="sec-banner"><h2>8.1 時間及空間複雜度</h2><p>複雜度量度效率 · O(1) · O(log n) · O(n) · O(n²) · 空間複雜度</p></div>
+  <div class="chips"><button data-jump="c82a">① 四級賽車比賽</button><button data-jump="c82b">② 增長趨勢</button><button data-jump="drill82">🎯 練習</button></div>
+
+  <article class="card" id="c82a">
+    <div class="card-tag">① 四個級別的賽車</div>
+    <div class="book"><ul>
+      <li><b>複雜度量度效率</b>：通過<b>時間複雜度</b>（例如 O(1)、O(log n)、O(n)、O(n²)）來評估<b>運行時間</b>，而<b>空間複雜度</b>則用於評估<b>記憶體用量</b>。</li></ul></div>
+    <p class="try">拖動 n（數據量），按「開賽」。四架車跑同一份數據，各自數着步數；看名次和差距怎樣隨 n 改變。</p>
+    <div class="ctl"><label class="field">數據量 n <input type="range" id="rcN" min="0" max="15" value="6" style="width:14rem"></label><b class="big" id="rcNv"></b><button class="btn" id="rcGo">🏁 開賽</button></div>
+    <div class="track" id="rcTrack"></div>
+    <div style="overflow-x:auto;margin-top:.6rem"><table class="spec" id="rcSpec"></table></div>
+    <div class="callout" id="rcNote"></div>
+    <div class="takeaway">時間複雜度不是「秒數」，而是步數隨 n 增長的<b>趨勢</b>。n 很小時大家差不多；n 越大，O(n²) 與其他車的距離越拉越遠。</div>
+  </article>
+
+  <article class="card" id="c82b">
+    <div class="card-tag">② 增長趨勢：n 加倍，步數怎樣變？</div>
+    <p class="try">看圖和表：把 n 加倍，每一級的步數變成幾倍？</p>
+    <div class="grid2">
+      <div class="chartbox" id="grChart"></div>
+      <div style="overflow-x:auto"><table class="ntable" id="grTable"></table></div>
+    </div>
+    <div style="overflow-x:auto;margin-top:.8rem"><table class="spec">
+      <thead><tr><th>級別</th><th>例子</th><th>n 加倍時</th><th>額外記憶體（空間複雜度）</th></tr></thead>
+      <tbody>
+        <tr><td><b>O(1)</b></td><td class="l">用索引讀取 nums[0]；字典按鍵查找</td><td>步數不變</td><td>O(1)</td></tr>
+        <tr><td><b>O(log n)</b></td><td class="l">對分檢索（數據已排序）</td><td>只多 1 步</td><td>O(1)：只用 low、high、mid</td></tr>
+        <tr><td><b>O(n)</b></td><td class="l">線性檢索；用字典檢查重複</td><td>約 2 倍</td><td>線性檢索 O(1)；字典記錄見過的值 O(n)</td></tr>
+        <tr><td><b>O(n²)</b></td><td class="l">冒泡、插入、選擇排序；雙重循環檢查重複</td><td>約 4 倍</td><td>O(1)：原地進行</td></tr>
+      </tbody></table></div>
+    <div class="takeaway">時間複雜度估計「步數」怎樣增長；空間複雜度估計「額外記憶體」怎樣增長。兩者要分開看：快的算法不一定省記憶體。</div>
+  </article>
+  <div class="drill" id="drill82"></div>
+</section>
+
+<\!-- ================= 8.1 數據結構 ================= -->
+<section class="sec" id="s83">
+  <div class="sec-banner"><h2>8.1 數據結構的影響</h2><p>同一個查找任務 · 字典 O(1) · 列表 O(n)</p></div>
+  <div class="chips"><button data-jump="c83a">① 維修站查車手</button><button data-jump="c83b">② 逐步執行：列表 vs 字典</button><button data-jump="drill83">🎯 練習</button></div>
+
+  <article class="card" id="c83a">
+    <div class="card-tag">① 維修站：按名字查成績</div>
+    <div class="book"><ul>
+      <li><b>數據結構</b>會顯著影響算法的效能；例如，<b>字典檢索通常是 O(1)</b>，而<b>列表檢索則是 O(n)</b>。</li></ul></div>
+    <p class="try">揀車手數目和要找的車手，分別用列表和字典查找，數一數要看多少格。</p>
+    <div class="ctl"><label class="field">車手數目 <input type="range" id="luN" min="4" max="40" value="12" style="width:10rem"></label><b id="luNv"></b>
+      <label class="field">要找 <select id="luT"></select></label><button class="btn" id="luGo">🔍 查找</button></div>
+    <div class="pit">
+      <div><h4>📋 列表：由頭逐格比較名字</h4><div class="counters"><span class="c" id="luLc">比較 0 次</span></div><div class="pchips" id="luList"></div></div>
+      <div><h4>🗂 字典：按鍵（名字）直接找到</h4><div class="counters"><span class="c" id="luDc">查找 0 次</span></div><div class="pchips" id="luDict"></div></div>
+    </div>
+    <div class="callout" id="luNote"></div>
+    <div class="takeaway">任務一樣，換一個數據結構，效率便完全不同：列表要逐個比較（O(n)），字典按鍵直接存取（通常 O(1)）。要經常按「鍵」查找時，字典是更好的選擇。</div>
+  </article>
+
+  <article class="card" id="c83b">
+    <div class="card-tag">② 逐步執行：列表檢索 vs 字典檢索</div>
+    <div class="ctl"><b>數據結構：</b><button class="btn alt" data-lu="list" aria-pressed="true">列表</button><button class="btn alt" data-lu="dict" aria-pressed="false">字典</button>
+      <label class="field">name <select id="luName"><option>Amy</option><option>Ben</option><option>Cat</option><option selected>Dan</option><option>Zoe</option></select></label></div>
+    <div id="luStepper"></div>
+    <div class="takeaway">列表版本：要找的名字越後（或根本不存在），比較次數越多，最壞 n 次。字典版本：不論有多少車手，name in scores 和 scores[name] 都是直接按鍵存取。</div>
+  </article>
+  <div class="drill" id="drill83"></div>
+</section>
+
+<\!-- ================= 8.2 權衡 ================= -->
+<section class="sec" id="s84">
+  <div class="sec-banner"><h2>8.2 選擇算法時的權衡考慮</h2><p>速度與記憶體 · 排序時間與檢索時間 · 簡潔度與效能</p></div>
+  <div class="chips"><button data-jump="c84a">① 速度與記憶體</button><button data-jump="c84b">② 排序時間與檢索時間</button><button data-jump="c84c">③ 簡潔度與效能</button><button data-jump="drill84">🎯 練習</button></div>
+
+  <article class="card" id="c84a">
+    <div class="card-tag">① 速度與記憶體</div>
+    <div class="book"><ul>
+      <li>選擇算法時，通常必須作出<b>權衡</b>，例如在<b>速度與記憶體</b>、<b>排序時間與檢索時間</b>，以及<b>程式碼的簡潔度與效能</b>之間取得平衡。</li></ul></div>
+    <p class="try">拖動 n：A（雙重循環）和 B（字典）檢查重複，在最壞情況（沒有重複）下各要多少步、多少額外記憶體？</p>
+    <div class="ctl"><label class="field">n <input type="range" id="smN" min="10" max="2000" step="10" value="100" style="width:14rem"></label><b class="big" id="smNv"></b>
+      <label class="field">記憶體上限（可額外儲存的值） <select id="smCap"><option value="0">不限</option><option value="50">50 個</option><option value="500">500 個</option></select></label></div>
+    <div id="smBox"></div>
+    <div class="takeaway">B 較快，代價是要多用記憶體（字典最多要存 n 個值）；A 較慢，但幾乎不用額外記憶體。記憶體充足 → 選 B；記憶體極有限 → 可能要退而選 A。</div>
+  </article>
+
+  <article class="card" id="c84b">
+    <div class="card-tag">② 排序時間與檢索時間：先排序值得嗎？</div>
+    <p class="try">要在 n 個未排序的數據中查找 k 次。方案甲：每次都線性檢索。方案乙：先排序一次，之後每次用對分檢索。找出「查找多少次，先排序才值得」的轉折點。</p>
+    <div class="ctl">
+      <label class="field">n <input class="mono" id="ssN" type="number" min="10" max="100000" value="1000" style="width:7rem"></label>
+      <label class="field">查找次數 k <input class="mono" id="ssK" type="number" min="1" max="100000" value="100" style="width:7rem"></label>
+      <label class="field">排序方法 <select id="ssSort"><option value="n2">冒泡／插入／選擇（最壞 n(n − 1) ÷ 2）</option><option value="nlog">合併排序（約 n × log₂n）</option></select></label>
+    </div>
+    <div class="grid2">
+      <div id="ssBox"></div>
+      <div class="chartbox" id="ssChart"></div>
+    </div>
+    <p class="hint">計法（只算比較次數的最壞情況）：線性檢索每次 n 次；對分檢索每次 ⌊log₂n⌋ + 1 次。</p>
+    <div class="takeaway">排序要先付一筆「時間」，之後每次檢索都省時間。只查一兩次 → 直接線性檢索；要查很多次 → 先排序再用對分檢索更划算。</div>
+  </article>
+
+  <article class="card" id="c84c">
+    <div class="card-tag">③ 程式碼的簡潔度與效能</div>
+    <div class="grid2">
+      <div><div class="boxtitle">線性檢索：5 行，數據不用排序</div><div class="codebox"><pre class="pre" id="codeLin"></pre></div></div>
+      <div><div class="boxtitle">對分檢索：11 行，數據必須已排序，較易寫錯</div><div class="codebox"><pre class="pre" id="codeBin"></pre></div></div>
+    </div>
+    <p class="try">拖動 n，看兩者的步數和大約時間（假設電腦每秒執行 10⁷ 步，只作比較用）。</p>
+    <div class="ctl"><label class="field">n <input type="range" id="scN" min="1" max="8" value="2" style="width:12rem"></label><b class="big" id="scNv"></b></div>
+    <div id="scBox"></div>
+    <div class="takeaway">數據少、只用一兩次 → 簡單易讀、不易出錯的程式已足夠；數據龐大、要經常查找 → 才值得花功夫寫較複雜但更有效率的算法。</div>
+  </article>
+  <div class="drill" id="drill84"></div>
+</section>
+
+<\!-- ================= 8.2 正確性 ================= -->
+<section class="sec" id="s85">
+  <div class="sec-banner"><h2>8.2 正確性優先</h2><p>又快又錯的算法沒有用 · 對所有有效輸入都要正確</p></div>
+  <div class="chips"><button data-jump="c85a">① 測試站</button><button data-jump="c85b">② 錯誤示範：又快又錯</button><button data-jump="drill85">🎯 練習</button></div>
+
+  <article class="card" id="c85a">
+    <div class="card-tag">① 賽前檢查站：每一組測試數據都要過關</div>
+    <div class="book"><ul>
+      <li>評估算法時會<b>優先考慮正確性而非效率</b>，以確保算法對<b>所有有效輸入</b>都能產生正確的輸出。</li></ul></div>
+    <p class="try">用同一批測試數據檢查 A、B、C 三個算法。再加入你自己的測試數據。</p>
+    <div class="ctl"><label class="field">自訂 nums <input class="mono" id="tbIn" value="6, 2, 9, 2" size="18"></label><button class="btn" id="tbAdd">＋ 加入測試</button><button class="btn alt" id="tbReset">⟲ 還原</button></div>
+    <div class="tests" id="tbBox"></div>
+    <div class="callout" id="tbNote"></div>
+    <div class="takeaway">C 最快、最短，但只要有一組有效輸入答錯，它便不是一個可接受的算法。先確保正確，再比較效率。</div>
+  </article>
+
+  <article class="card" id="c85b">
+    <div class="card-tag">② 錯誤示範：又快又錯（追蹤表）</div>
+    <p class="try">用 C 逐步執行 [3, 1, 3]：它漏掉了哪一對？再切換到 B 比較。</p>
+    <div class="ctl"><b>算法：</b><button class="btn alt" data-wr="fast" aria-pressed="true">C 只比較相鄰</button><button class="btn alt" data-wr="dict" aria-pressed="false">B 字典</button>
+      <label class="field">nums <input class="mono" id="wrList" value="3, 1, 3" size="16"></label></div>
+    <div id="wrStepper"></div>
+    <div class="takeaway">C 只檢查了相鄰的一對對；重複的值若不相鄰便看不見。除非課題保證數據已排序（重複值必定相鄰），否則 C 是錯的。</div>
+  </article>
+  <div class="drill" id="drill85"></div>
+</section>
+
+<section class="card" id="report" style="margin-top:3rem">
+  <div class="card-tag">✔ 賽後成績表</div>
+  <div class="report" id="reportCards"></div>
+  <div class="ctl" style="margin-top:.8rem"><span class="hint" id="reportTotal"></span><button class="btn alt" id="clearAll" style="margin-left:auto">清除本裝置上的紀錄</button></div>
+  <details class="teacher" style="margin-top:1rem">
+    <summary>教師用：課本重點 → 對應的互動或練習</summary>
+    <div class="map-wrap" style="padding-top:.5rem"><table class="map" id="mapTable"></table></div>
+  </details>
+</section>
+</main>
+<footer>算法賽車場 · DSE ICT 選修單元 C 第 8 章 · 呂Sir 的 ICT 互動課件</footer>
+<script>
+const CONFIG = { INDEX_URL: "./", STORAGE_KEY: "electiveC-ch8-progress-v1" };
+const SECTIONS = [
+  { id: '81', name: '8.1 選擇合適的算法', anchor: '#s81' },
+  { id: '82', name: '8.1 時間及空間複雜度', anchor: '#s82' },
+  { id: '83', name: '8.1 數據結構的影響', anchor: '#s83' },
+  { id: '84', name: '8.2 權衡考慮', anchor: '#s84' },
+  { id: '85', name: '8.2 正確性優先', anchor: '#s85' }
+];
+const QUESTIONS = [
+  /* ---------- 8.1 選擇合適的算法 ---------- */
+  { id: 'q1', sec: '81', type: 'mc', tag: '概念', stem: '根據課本，算法的選擇會影響程式的哪些方面？',
+    options: [
+      { t: '速度、記憶體使用量、實作難度及正確性', ok: 1, why: '課本列出的四方面：速度、記憶體使用量、實作難度及正確性。' },
+      { t: '只會影響速度', why: '除了速度，還會影響記憶體用量、實作難度及正確性。' },
+      { t: '只會影響程式碼的長短', why: '程式碼長短只關乎實作難度的一部分。' },
+      { t: '螢幕顯示的字體和顏色', why: '這與算法無關。' }] },
+  { id: 'q2', sec: '81', type: 'mc', tag: '概念', stem: '「最佳」的算法主要取決於甚麼？',
+    options: [
+      { t: '時間複雜度最低的一定是最佳', why: '還要看記憶體、實作難度、正確性和數據情況，例如數據很少時差別不大。' },
+      { t: '數據及具體情況', ok: 1, why: '課本：「最佳」的算法很大程度上取決於數據及具體情況。' },
+      { t: '程式碼最短的', why: '最短的不一定正確，也不一定最快（例如 C 只比較相鄰）。' },
+      { t: '最新發明的算法', why: '新舊與是否合適無關。' }] },
+  { id: 'q3', sec: '81', type: 'mc', tag: '情境選擇', stem: '一個未排序的列表只有 10 個數值，程式只需要檢索一次。最合適的做法是：',
+    options: [
+      { t: '直接用線性檢索', ok: 1, why: '數據少、只查一次：線性檢索簡單、不用排序，最多 10 次比較。' },
+      { t: '先排序，再用對分檢索', why: '排序本身要花的步數比一次線性檢索還多，不值得。' },
+      { t: '直接對未排序的列表用對分檢索', why: '對分檢索要求數據已排序，否則可能找錯。' },
+      { t: '寫一個雙重循環比較每一對數值', why: '檢索一個值不需要比較每一對。' }] },
+  { id: 'q4', sec: '81', type: 'trace', tag: '填寫追蹤表', stem: '執行 has_dup_loop([4, 7, 2, 7])，完成追蹤表（每一次比較一行），並寫出輸出。',
+    code: 'def has_dup_loop(nums):\n    n = len(nums)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if nums[i] == nums[j]:\n                return True\n    return False\n\nprint(has_dup_loop([4, 7, 2, 7]))',
+    cols: ['i', 'j', 'nums[i] == nums[j]'],
+    rows: [
+      { c: [{ g: '0' }, { g: '1' }, { a: ['False'] }], why: '4 == 7 → False。' },
+      { c: [{ g: '0' }, { g: '2' }, { a: ['False'] }], why: '4 == 2 → False。' },
+      { c: [{ g: '0' }, { g: '3' }, { a: ['False'] }], why: '4 == 7 → False。' },
+      { c: [{ g: '1' }, { g: '2' }, { a: ['False'] }], why: '7 == 2 → False。' },
+      { c: [{ g: '1' }, { g: '3' }, { a: ['True'] }], why: '7 == 7 → True，立即 return True。' }],
+    output: { a: ['True'], why: '找到重複的 7，傳回 True；共比較 5 次，i = 2 那一輪不用做。' } },
+
+  /* ---------- 8.1 時間及空間複雜度 ---------- */
+  { id: 'q5', sec: '82', type: 'mc', tag: '概念', stem: '以下哪一個算法的時間複雜度是 O(log n)？',
+    options: [
+      { t: '對已排序列表進行對分檢索', ok: 1, why: '每次把範圍減半，n 加倍只多 1 步。' },
+      { t: '線性檢索', why: '線性檢索最壞要看 n 個，是 O(n)。' },
+      { t: '冒泡排序', why: '冒泡排序是 O(n²)。' },
+      { t: '用索引讀取 nums[0]', why: '用索引直接讀取是 O(1)。' }] },
+  { id: 'q6', sec: '82', type: 'mc', tag: '預測', stem: '一個 O(n²) 的算法處理 1000 個數據要 100 萬步。數據增加到 2000 個，大約要多少步？',
+    options: [
+      { t: '約 200 萬步', why: '這是 O(n) 的增長（加倍）。' },
+      { t: '約 400 萬步', ok: 1, why: 'O(n²)：n 加倍，步數約變成 2² = 4 倍。' },
+      { t: '約 100 萬零 1 步', why: '這是 O(log n) 的增長（只多 1 步）。' },
+      { t: '仍然約 100 萬步', why: '這是 O(1) 的特性。' }] },
+  { id: 'q7', sec: '82', type: 'mc', tag: '概念', stem: '為甚麼用索引讀取 nums[k] 是 O(1)？',
+    options: [
+      { t: '用索引直接存取，步數不會隨 n 改變', ok: 1, why: '不論列表有多長，都是一步到位。' },
+      { t: '因為 k 一定很小', why: 'k 可以是任何有效索引，步數仍然一樣。' },
+      { t: '因為要由頭逐個數到第 k 個', why: '這是鏈表的做法，需要 O(n)。' },
+      { t: '因為列表已排序', why: '索引存取與是否排序無關。' }] },
+  { id: 'q8', sec: '82', type: 'trace', tag: '填寫追蹤表', stem: '對分檢索在最壞情況（目標比所有數都大）下要比較多少輪？完成下表，然後寫出 n = 1024 時的輪數作為輸出。',
+    code: 'def rounds(n):\n    low = 0\n    high = n - 1\n    count = 0\n    while low <= high:\n        mid = (low + high) // 2\n        count = count + 1\n        low = mid + 1      # 目標比 nums[mid] 大\n    return count\n\nprint(rounds(1024))',
+    cols: ['n', '輪數 count'],
+    rows: [
+      { c: [{ g: '8' }, { a: ['4'] }], why: 'mid 依次為 3、5、6、7，共 4 輪。' },
+      { c: [{ g: '16' }, { a: ['5'] }], why: 'n 加倍，只多 1 輪。' },
+      { c: [{ g: '32' }, { a: ['6'] }], why: '再加倍，再多 1 輪。' }],
+    output: { a: ['11'], why: '1024 = 2¹⁰，輪數 = 10 + 1 = 11。這就是 O(log n)。' } },
+  { id: 'q9', sec: '82', type: 'mc', tag: '概念', stem: '空間複雜度用來評估甚麼？',
+    options: [
+      { t: '運行時間', why: '運行時間由時間複雜度評估。' },
+      { t: '記憶體用量', ok: 1, why: '課本：空間複雜度用於評估記憶體用量。' },
+      { t: '程式碼的行數', why: '行數與空間複雜度無關。' },
+      { t: '硬碟上檔案的大小', why: '空間複雜度指算法執行時所需的記憶體。' }] },
+
+  /* ---------- 8.1 數據結構的影響 ---------- */
+  { id: 'q10', sec: '83', type: 'mc', tag: '概念', stem: '根據課本，字典檢索和列表檢索的時間複雜度通常分別是：',
+    options: [
+      { t: '字典 O(1)；列表 O(n)', ok: 1, why: '字典按鍵直接存取；列表要逐個比較。' },
+      { t: '字典 O(n)；列表 O(1)', why: '剛好相反。' },
+      { t: '兩者都是 O(log n)', why: 'O(log n) 是對已排序列表進行對分檢索。' },
+      { t: '兩者都是 O(n²)', why: '檢索一個值不需要比較每一對。' }] },
+  { id: 'q11', sec: '83', type: 'mc', tag: '預測輸出', stem: '以下程式的輸出是甚麼？',
+    code: 'scores = {"Amy": 78, "Ben": 92, "Cat": 65}\nprint(scores["Ben"])\nprint("Dan" in scores)',
+    options: [
+      { t: '92\nFalse', ok: 1, why: 'scores["Ben"] 按鍵取出 92；"Dan" 不是字典的鍵，in 得 False。' },
+      { t: '1\nFalse', why: '字典按「鍵」取值，不是取索引；"Ben" 對應的值是 92。' },
+      { t: '92\n-1', why: 'in 運算傳回布爾值 True／False，不是 -1。' },
+      { t: '"Ben"\nTrue', why: 'scores["Ben"] 取出的是值 92；Dan 不在字典內。' }] },
+  { id: 'q12', sec: '83', type: 'fill', tag: '程式碼填空', stem: '完成用列表按名字找成績的函數（scores_list 的每個項目是 [名字, 成績]）。',
+    code: 'def find_score(name):\n    for pair in scores_list:\n        if pair[0] == [[0]]:\n            return pair[[[1]]]\n    return -1',
+    blanks: [
+      { a: ['name'], wrong: { 'pair': 'pair 是整個 [名字, 成績]；要比較的是參數 name。', '"name"': '加了引號便變成字串 "name"，不是變量。' }, model: 'name', why: '把這個項目的名字與要找的 name 比較。' },
+      { a: ['1'], wrong: { '0': 'pair[0] 是名字；成績在 pair[1]。', '2': '每個項目只有兩個元素，索引是 0 和 1。' }, model: '1', why: '成績是每個項目的第二個元素，索引 1。' }] },
+  { id: 'q13', sec: '83', type: 'mc', tag: '情境選擇', stem: '學校系統每天要按學生編號查找成績數千次，學生有 1500 人。最合適的數據結構是：',
+    options: [
+      { t: '字典：學生編號作鍵', ok: 1, why: '按鍵直接存取，通常 O(1)，查找次數多也很快。' },
+      { t: '未排序的列表，每次線性檢索', why: '每次最壞要比較 1500 次，查找數千次便很慢。' },
+      { t: '堆疊', why: '堆疊只能存取頂端，不適合按編號查找。' },
+      { t: '隊列', why: '隊列只能由前端取出，不適合按編號查找。' }] },
+
+  /* ---------- 8.2 權衡考慮 ---------- */
+  { id: 'q14', sec: '84', type: 'mc', tag: '概念', stem: '用字典檢查列表有沒有重複（O(n)），比雙重循環（O(n²)）快。它付出的代價是：',
+    options: [
+      { t: '要額外記憶體儲存見過的值（最多 n 個）', ok: 1, why: '這就是速度與記憶體之間的權衡。' },
+      { t: '答案有時會錯', why: '字典方法對所有輸入都正確。' },
+      { t: '數據必須先排序', why: '字典方法不需要排序。' },
+      { t: '沒有任何代價', why: '字典要佔用額外記憶體，空間複雜度 O(n)。' }] },
+  { id: 'q15', sec: '84', type: 'trace', tag: '填寫追蹤表', stem: '在 n = 1000 個未排序的數據中查找 k 次（只算最壞情況的比較次數）。\n方案甲：每次線性檢索，每次 1000 次。\n方案乙：先用冒泡排序（499500 次），之後每次對分檢索 10 次。\n完成下表，再寫出「最少要查找多少次，方案乙才較快」作為輸出。',
+    cols: ['k', '方案甲總次數', '方案乙總次數'], wide: 1,
+    rows: [
+      { c: [{ g: '1' }, { a: ['1000'] }, { a: ['499510'] }], why: '甲：1 × 1000；乙：499500 + 1 × 10。' },
+      { c: [{ g: '100' }, { a: ['100000'] }, { a: ['500500'] }], why: '甲：100 × 1000；乙：499500 + 100 × 10。' },
+      { c: [{ g: '1000' }, { a: ['1000000'] }, { a: ['509500'] }], why: '甲：1000 × 1000；乙：499500 + 1000 × 10。' }],
+    output: { a: ['505'], why: '1000k > 499500 + 10k → 990k > 499500 → k > 504.5，所以最少 505 次。' } },
+  { id: 'q16', sec: '84', type: 'mc', tag: '情境選擇', stem: '一個未排序的大型列表，程式只需要檢索「一次」。以下哪一項正確？',
+    options: [
+      { t: '先排序再對分檢索一定較快', why: '排序至少要看每個項目，代價比一次線性檢索大。' },
+      { t: '直接線性檢索較合適，因為排序時間不能由一次檢索省回來', ok: 1, why: '這是排序時間與檢索時間的權衡：只查一次，不值得先排序。' },
+      { t: '對分檢索不需要排序', why: '對分檢索要求數據已排序。' },
+      { t: '兩種方法的步數一樣', why: '先排序的總步數遠多於一次線性檢索。' }] },
+  { id: 'q17', sec: '84', type: 'mc', tag: '情境選擇', stem: '一個班會的小程式只處理 30 個名字，偶爾查一次。小明想把簡單的線性檢索改寫成複雜的算法以「提升效能」。你的意見是：',
+    options: [
+      { t: '必須改寫，任何情況都要用最快的算法', why: '數據少時，複雜算法帶來的分別微不足道，卻較難讀、較易出錯。' },
+      { t: '不需要：數據少，簡潔易讀的線性檢索已足夠', ok: 1, why: '這是程式碼簡潔度與效能之間的權衡。' },
+      { t: '應改用雙重循環', why: '雙重循環 O(n²) 更慢，也不是檢索的方法。' },
+      { t: '應刪除檢索功能', why: '功能仍然需要；問題是用哪一種算法。' }] },
+  { id: 'q18', sec: '84', type: 'parsons', tag: '排列程式碼', stem: '排列以下程式碼，完成用字典檢查重複的函數（已縮排好）。',
+    lines: [
+      { c: 'def has_dup_dict(nums):', why: '函數定義在最前。' },
+      { c: '    seen = {}', why: '先建立空字典。' },
+      { c: '    for x in nums:', why: '逐個看列表中的值。' },
+      { c: '        if x in seen:', why: '檢查之前有沒有見過。' },
+      { c: '            return True', why: '見過便是重複。' },
+      { c: '        seen[x] = True', why: '沒見過便記住它。' },
+      { c: '    return False', why: '全部看完沒有重複。' }] },
+
+  /* ---------- 8.2 正確性優先 ---------- */
+  { id: 'q19', sec: '85', type: 'mc', tag: '概念', stem: '評估算法時，課本指出應優先考慮：',
+    options: [
+      { t: '效率', why: '效率重要，但要在正確的前提下才比較。' },
+      { t: '正確性', ok: 1, why: '要確保算法對所有有效輸入都能產生正確的輸出。' },
+      { t: '程式碼最短', why: '短而錯的程式沒有用。' },
+      { t: '用最多的數據結構', why: '這不是評估算法的標準。' }] },
+  { id: 'q20', sec: '85', type: 'find', tag: '找錯', stem: '這個函數應檢查列表有沒有重複的值，但 has_dup_fast([3, 1, 3]) 傳回 False。點選導致錯誤的一行。',
+    lines: [
+      { c: 'def has_dup_fast(nums):', why: '函數定義正確。' },
+      { c: '    for i in range(len(nums) - 1):', why: '範圍本身沒有超出列表；問題在比較甚麼。' },
+      { c: '        if nums[i] == nums[i + 1]:', ok: 1, why: '只比較相鄰的兩個，不相鄰的重複值（例如兩個 3）永遠比較不到。' },
+      { c: '            return True', why: '找到便傳回 True 是正確的。' },
+      { c: '    return False', why: '沒有找到才傳回 False 是正確的；錯在之前漏了比較。' }] },
+  { id: 'q21', sec: '85', type: 'trace', tag: '填寫追蹤表', stem: '執行 has_dup_fast([3, 1, 3])，完成追蹤表並寫出輸出。',
+    code: 'def has_dup_fast(nums):\n    for i in range(len(nums) - 1):\n        if nums[i] == nums[i + 1]:\n            return True\n    return False\n\nprint(has_dup_fast([3, 1, 3]))',
+    cols: ['i', 'nums[i]', 'nums[i + 1]', 'nums[i] == nums[i + 1]'],
+    rows: [
+      { c: [{ g: '0' }, { a: ['3'] }, { a: ['1'] }, { a: ['False'] }], why: '3 == 1 → False。' },
+      { c: [{ g: '1' }, { a: ['1'] }, { a: ['3'] }, { a: ['False'] }], why: '1 == 3 → False。range(2) 只有 0、1，循環結束。' }],
+    output: { a: ['False'], why: '輸出 False——但列表有兩個 3，正確答案應是 True。算法很快，卻是錯的。' } },
+  { id: 'q22', sec: '85', type: 'mc', tag: '情境選擇', stem: '算法 X 比算法 Y 快 10 倍，但在約 1% 的有效輸入下會給出錯誤答案；Y 對所有有效輸入都正確。應選擇：',
+    options: [
+      { t: '算法 X，因為它快得多', why: '正確性優先：會出錯的算法不可接受。' },
+      { t: '算法 Y，因為它對所有有效輸入都正確', ok: 1, why: '先確保正確，才比較效率。' },
+      { t: '隨機選一個', why: '應按正確性選擇。' },
+      { t: '兩個都用，取較快得出的答案', why: '較快得出的可能正是錯誤的答案。' }] }
+];
+const MAPPING = [
+  ['8.1 (1) 算法的選擇影響速度、記憶體使用量、實作難度及正確性', '8.1 ① 三架賽車比一比（步數、額外記憶體、實作難度、正確性）', 'Q1、Q4'],
+  ['8.1 (1) 「最佳」的算法取決於數據及具體情況', '8.1 ① 四組數據預設（C 有時對、有時錯；數據少時 A 也合適）', 'Q2、Q3'],
+  ['8.1 (2) 時間複雜度 O(1)、O(log n)、O(n)、O(n²) 評估運行時間', '8.1 時間及空間複雜度 ① 四級賽車（拖動 n）、② 增長圖及 n 加倍表', 'Q5、Q6、Q7、Q8'],
+  ['8.1 (2) 空間複雜度評估記憶體用量', '② 表格的「額外記憶體」欄；8.2 ① 速度與記憶體', 'Q9、Q14'],
+  ['8.1 (3) 數據結構影響效能：字典檢索 O(1)，列表檢索 O(n)', '8.1 數據結構 ① 維修站查車手、② 列表 vs 字典逐步執行', 'Q10、Q11、Q12、Q13'],
+  ['8.2 (1) 權衡：速度與記憶體', '8.2 ① A／B 步數及記憶體條、記憶體上限', 'Q14、Q18'],
+  ['8.2 (1) 權衡：排序時間與檢索時間', '8.2 ② 先排序值得嗎？轉折點計算器及圖', 'Q15、Q16'],
+  ['8.2 (1) 權衡：程式碼的簡潔度與效能', '8.2 ③ 線性 vs 對分檢索（行數、前提、時間）', 'Q17'],
+  ['8.2 (2) 優先考慮正確性，對所有有效輸入都要正確', '8.2 正確性 ① 測試站、② 錯誤示範：又快又錯（追蹤表）', 'Q19、Q20、Q21、Q22']
+];
+<\/script>
+<script>
+
+/* ================= 共用工具 ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function parseIntList(s, max = 12) {
+  const out = [];
+  String(s).split(/[,，\s]+/).forEach(t => { if (t === '') return; const n = Number(t); if (Number.isInteger(n) && Math.abs(n) <= 9999) out.push(n); });
+  return out.slice(0, max);
+}
+function clampInt(v, lo, hi, d) { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; }
+
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || '{}') || {}; } catch (e) { return {}; } },
+  get(k, d) { const o = this.read(); return (o && k in o) ? o[k] : d; },
+  set(k, v) { try { const o = this.read(); o[k] = v; localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(o)); } catch (e) { /* 寫入失敗也照常運作 */ } },
+  clear() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+};
+
+const Sound = {
+  on: false, ctx: null,
+  beep(f = 600, d = .06, type = 'square', vol = .06) {
+    if (!this.on) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + d + .02);
+    } catch (e) {}
+  },
+  step() { this.beep(520, .04); }, ok() { this.beep(880, .14, 'triangle', .09); }, bad() { this.beep(170, .2, 'sawtooth', .05); }
+};
+
+/* ================= Python 值的表示（與 Python 3 repr 一致） ================= */
+const PY = {
+  int: n => String(n),
+  float(x) {
+    if (Number.isNaN(x)) return 'nan';
+    if (!Number.isFinite(x)) return x > 0 ? 'inf' : '-inf';
+    if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+    const a = Math.abs(x);
+    if (a >= 1e16 || a < 1e-4) {
+      let [m, e] = x.toExponential().split('e');
+      const sign = e[0] === '-' ? '-' : '+'; let d = e.replace(/^[+-]/, ''); if (d.length < 2) d = '0' + d;
+      return m + 'e' + sign + d;
+    }
+    if (Number.isInteger(x)) return x.toFixed(0) + '.0';
+    return String(x);
+  },
+  str(s) {
+    s = String(s);
+    const q = (s.includes("'") && !s.includes('"')) ? '"' : "'";
+    let b = s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t').replace(/\r/g, '\\r');
+    if (q === "'") b = b.replace(/'/g, "\\'");
+    return q + b + q;
+  },
+  bool: b => b ? 'True' : 'False',
+  list: arr => '[' + arr.join(', ') + ']'
+};
+function noisyFloat(s) { const m = /\.(\d+)/.exec(s); return !!(m && m[1].length >= 10); }
+
+/* ================= 語法顯示 ================= */
+const PY_KW = new Set(['def', 'return', 'for', 'in', 'if', 'elif', 'else', 'while', 'class', 'True', 'False', 'None', 'and', 'or', 'not', 'import', 'with', 'as', 'pass', 'global']);
+const PY_BI = new Set(['print', 'len', 'int', 'float', 'str', 'range', 'input', 'self', 'append', 'pop', 'sum']);
+function hlPy(src) {
+  const re = /("""[\s\S]*?"""|"[^"]*"|'[^']*'|#[^\n]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); const t = m[0];
+    if (t[0] === '#') out += `<span class="c">${esc(t)}</span>`;
+    else if (t[0] === '"' || t[0] === "'") out += `<span class="s">${esc(t)}</span>`;
+    else if (/^\d/.test(t)) out += `<span class="n">${esc(t)}</span>`;
+    else if (PY_KW.has(t)) out += `<span class="k">${t}</span>`;
+    else if (PY_BI.has(t)) out += `<span class="b">${t}</span>`;
+    else if (/^[A-Z][A-Z0-9_]+$/.test(t)) out += `<span class="cn">${t}</span>`;
+    else out += esc(t);
+    last = m.index + t.length;
+  }
+  return out + esc(src.slice(last));
+}
+const PC_KW = /\b(FUNCTION|END|RETURN|FOR|EACH|IN|NEXT|IF|THEN|ELSE|OUTPUT|WHILE|DO|TYPE|ENDTYPE|NEW|AND|OR|NOT|TRUE|FALSE|OPEN|READ|WRITE|APPEND|AS|CLOSE|REPLACE|WITH|SPLIT|TRIM|INT|LENGTH|DOWNTO|TO|SWAP|EXIT|APPEND)\b/g;
+function hlPc(src) {
+  const ci = src.indexOf('//');
+  const code = ci >= 0 ? src.slice(0, ci) : src, com = ci >= 0 ? src.slice(ci) : '';
+  let h = esc(code).replace(PC_KW, '<span class="pk">$1</span>').replace(/←/g, '<span class="arr">←</span>');
+  return h + (com ? `<span class="c">${esc(com)}</span>` : '');
+}
+
+/* ================= 執行記錄器 ================= */
+class Rec {
+  constructor(startNote) { this.steps = []; this.v = {}; this.out = []; this.touched = new Set(); this.push(null, startNote || '按「▶ 下一步」開始逐行執行。'); }
+  set(k, val) { this.v[k] = val; this.touched.add(k); }
+  del(...ks) { ks.forEach(k => delete this.v[k]); }
+  print(s) { this.out.push(String(s)); }
+  push(line, note, extra = {}) {
+    const prev = this.steps[this.steps.length - 1];
+    const vars = Object.assign({}, this.v), changed = [];
+    for (const k in vars) if (this.touched.has(k) || !prev || prev.vars[k] !== vars[k]) changed.push(k);
+    const newOut = prev ? this.out.slice(prev.out.length) : [];
+    this.steps.push(Object.assign({ line, vars, out: this.out.slice(), newOut, note, changed: prev ? changed : [] }, extra));
+    this.touched = new Set();
+  }
+}
+
+/* ================= 逐步執行器 ================= */
+class Stepper {
+  /* prog: { rows(p), cols(p), run(p), predict?(p), explain?(p), varLabel?(k) }  getP: () => params  hooks: { onStep(step, i, steps) } */
+  constructor(root, prog, getP, hooks = {}) {
+    this.root = root; this.prog = prog; this.getP = getP; this.hooks = hooks; this.timer = null; this.view = 'py';
+    root.classList.add('stepper'); if (hooks.breakpoints) root.classList.add('bp-on'); if (hooks.wide) root.classList.add('wide'); if (hooks.noVars) root.classList.add('novars');
+    root.innerHTML = `
+      <div class="st-pred"></div>
+      <div class="st-grid">
+        <div>
+          <div class="st-codehead"><b>程式碼（Python ｜ 偽代碼）</b>
+            <span class="viewsw" role="group" aria-label="切換顯示"><button class="btn alt" data-v="py" aria-pressed="true">Python</button><button class="btn alt" data-v="pc" aria-pressed="false">偽代碼</button></span></div>
+          <div class="codebox"><table class="codetab only-py"><thead><tr><th></th><th></th><th class="pyh">Python</th><th class="pch">偽代碼</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="st-side">
+          <div${hooks.noVars ? ' hidden' : ''}><div class="boxtitle">📦 變量（貨箱）</div><div class="vars"></div></div>
+          <div><div class="boxtitle">🖨 輸出</div><div class="console" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <div class="note" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn alt" data-a="reset" title="重設">⟲ 重設</button>
+        <button class="btn alt" data-a="prev" title="上一步">◀ 上一步</button>
+        <button class="btn" data-a="next" title="下一步">▶ 下一步</button>
+        <button class="btn dark" data-a="play" aria-pressed="false">⏵ 自動播放</button>
+        ${hooks.breakpoints ? '<button class="btn alt" data-a="bp">⏩ 執行到斷點</button>' : ''}
+        <label>速度 <input type="range" min="1" max="5" value="3" data-a="speed" aria-label="自動播放速度"></label>
+        <span class="cnt" aria-live="off"></span>
+      </div>
+      <div class="hook"></div>
+      <details class="trace-box"${hooks.traceOpen ? ' open' : ''}><summary>📋 追蹤表 <span class="hint">（只記下該步改變了的值；▶ 為目前一步）</span></summary>
+      <div class="trace-wrap"><table class="trace"></table></div></details>`;
+    this.$ = s => root.querySelector(s);
+    root.querySelector('.ctrl').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'next') { this.stop(); this.step(1); } else if (a === 'prev') { this.stop(); this.step(-1); }
+      else if (a === 'reset') { this.stop(); this.go(0); } else if (a === 'bp') { this.stop(); this.runToBp(); } else if (a === 'play') { this.timer ? this.stop() : this.play(); }
+    });
+    root.querySelector('.viewsw').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; this.view = b.dataset.v;
+      $$('.viewsw button', root).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const t = this.$('.codetab'); t.classList.toggle('only-py', this.view === 'py'); t.classList.toggle('only-pc', this.view === 'pc');
+    });
+    this.bps = new Set();
+    if (hooks.breakpoints) root.querySelector('.codetab tbody').addEventListener('click', e => {
+      const td = e.target.closest('td.ln'); if (!td || !td.textContent) return;
+      const id = td.parentElement.dataset.id; this.bps.has(id) ? this.bps.delete(id) : this.bps.add(id); this.paintBps();
+    });
+    this.rebuild();
+  }
+  paintBps() {
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = this.bps.has(tr.dataset.id); tr.classList.toggle('bp', on); tr.querySelector('.ln').setAttribute('aria-pressed', on); });
+    if (this.hooks.onBp) this.hooks.onBp(this);
+  }
+  runToBp() {
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    // 斷點：在該行「執行之前」暫停 → 顯示上一步的狀態，並標示即將執行的行
+    let k = this.i + 1;
+    if (this.pauseLine != null) k = this.i + 2;
+    while (k < this.steps.length && !this.bps.has(this.steps[k].line)) k++;
+    if (this.bps.size === 0 || k >= this.steps.length) {
+      this.go(this.steps.length - 1);
+      this.$('.note').textContent = (this.bps.size === 0 ? '未設定斷點：先點選左邊的行號（出現 ●）。' : '之後再沒有經過斷點的步驟，') + '程式已執行到最後。';
+      return;
+    }
+    this.go(k - 1);
+    this.pauseLine = this.steps[k].line;
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = tr.dataset.id === this.pauseLine; tr.classList.toggle('pause', on); if (on) tr.querySelector('.gut').textContent = '⏸'; });
+    this.$('.note').textContent = `⏸ 在斷點暫停：第 ${this.lineNo[this.pauseLine]} 行「即將執行」，還未執行。右邊是此刻的變量，檢查後再按「⏩ 執行到斷點」繼續。`;
+  }
+  rebuild() {
+    this.stop();
+    this.p = this.getP();
+    this.rows = this.prog.rows(this.p).filter(Boolean);
+    this.cols = this.prog.cols(this.p);
+    this.steps = this.prog.run(this.p);
+    this.pred = this.prog.predict ? this.prog.predict(this.p) : null;
+    this.choice = null; this.skipPred = false;
+    // Python 行號
+    let n = 0; this.lineNo = {};
+    this.rows.forEach(r => { if (r.py !== '' || r.blank) { n++; this.lineNo[r.id] = n; } });
+    const tb = this.$('.codetab tbody');
+    tb.innerHTML = this.rows.map(r => `<tr data-id="${r.id}"><td class="gut"></td><td class="ln">${this.lineNo[r.id] || ''}</td><td class="py">${hlPy(r.py)}</td><td class="pc">${hlPc(r.pc || '')}</td></tr>`).join('');
+    // 追蹤表
+    const th = `<thead><tr><th>步</th><th>行</th>${this.cols.map(c => `<th>${esc(c)}</th>`).join('')}<th>輸出</th></tr></thead>`;
+    const body = this.steps.slice(1).map((s, i) => `<tr class="fut"><td>${i + 1}</td><td>${this.lineNo[s.line] || '–'}</td>${this.cols.map(c => {
+      const v = s.changed.includes(c) && c in s.vars ? s.vars[c] : ''; return `<td>${esc(v)}</td>`; }).join('')}<td class="${s.err ? 'er' : ''}">${esc(s.newOut.join(' ⏎ '))}</td></tr>`).join('');
+    this.$('.trace').innerHTML = th + '<tbody>' + body + '</tbody>';
+    this.renderPred();
+    if (this.hooks.breakpoints) { const valid = new Set(this.rows.map(r => r.id)); this.bps.forEach(b => { if (!valid.has(b)) this.bps.delete(b); }); this.paintBps(); }
+    this.go(0);
+  }
+  renderPred() {
+    const box = this.$('.st-pred');
+    if (!this.pred) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="predict"><div class="q">${this.pred.q}</div><div class="opts">${this.pred.options.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false">${esc(o.t)}</button>`).join('')}</div><div class="verdict" aria-live="polite"></div></div>`;
+    box.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      this.choice = +b.dataset.i;
+      $$('.opt', box).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const v = box.querySelector('.verdict'); v.className = 'verdict'; v.textContent = '已記下你的預測。現在逐行執行，看看結果。';
+      if (this.i === this.steps.length - 1) this.revealPred();
+    });
+  }
+  revealPred() {
+    if (!this.pred) return;
+    const v = this.$('.st-pred .verdict'); if (!v) return;
+    if (this.choice == null) { v.className = 'verdict'; v.textContent = '（你沒有作預測）' + (this.pred.options.find(o => o.ok) ? ` 正確答案：${this.pred.options.find(o => o.ok).t}` : ''); return; }
+    const o = this.pred.options[this.choice];
+    v.className = 'verdict ' + (o.ok ? 'ok' : 'no');
+    v.textContent = (o.ok ? '預測正確！' : '預測不正確。') + ' ' + (o.why || '');
+    o.ok ? Sound.ok() : Sound.bad();
+  }
+  step(d) {
+    if (d > 0 && this.i === 0 && this.pred && this.choice == null && !this.skipPred) {
+      this.skipPred = true;
+      const v = this.$('.st-pred .verdict'); if (v) { v.className = 'verdict'; v.textContent = '先作預測，再執行！（再按一次「下一步」可略過預測）'; }
+      return;
+    }
+    this.go(this.i + d);
+  }
+  go(i) {
+    i = Math.max(0, Math.min(this.steps.length - 1, i)); this.pauseLine = null; $$('.codetab tr.pause', this.root).forEach(tr => tr.classList.remove('pause'));
+    const moved = i !== this.i; this.i = i;
+    const s = this.steps[i];
+    // 程式碼高亮
+    $$('.codetab tbody tr', this.root).forEach(tr => {
+      const on = tr.dataset.id === s.line; tr.classList.toggle('cur', on && !s.err); tr.classList.toggle('err', on && !!s.err);
+      tr.querySelector('.gut').textContent = on ? (s.err ? '✘' : '▶') : '';
+    });
+    const cur = this.root.querySelector('.codetab tr.cur, .codetab tr.err');
+    if (cur && moved) { const box = this.root.querySelector('.codebox'); const top = cur.offsetTop - box.clientHeight / 2; if (box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, top); }
+    // 變量
+    const vb = this.$('.vars'); const keys = Object.keys(s.vars);
+    const order = this.cols.filter(c => keys.includes(c)).concat(keys.filter(k => !this.cols.includes(k)));
+    vb.innerHTML = order.length ? order.map(k => {
+      const lab = this.prog.varLabel ? this.prog.varLabel(k) : ''; const chg = s.changed.includes(k);
+      return `<div class="crate${chg ? ' chg' : ''}${chg && !REDUCED ? ' anim' : ''}"><div class="lbl">${esc(k)}${lab ? ' · ' + lab : ''}</div><div class="val">${esc(s.vars[k])}</div></div>`;
+    }).join('') : '<span class="empty">（未有任何變量）</span>';
+    // 輸出
+    const con = this.$('.console'); const old = s.out.length - s.newOut.length;
+    con.innerHTML = s.out.length ? s.out.map((o, k) => {
+      const er = /^(Traceback|\s+File|\w*Error)/.test(o) || (s.err && k >= old);
+      return `<div class="${er ? 'er' : ''} ${k >= old ? 'new' : ''}"><span class="pr">${er ? '✘' : '&gt;'}</span> ${esc(o)}</div>`;
+    }).join('') : '<span class="hint" style="color:#999">（未有輸出）</span>';
+    // 解說
+    const nt = this.$('.note'); nt.classList.toggle('err', !!s.err); nt.textContent = s.note || '';
+    // 追蹤表
+    $$('.trace tbody tr', this.root).forEach((tr, k) => { tr.classList.toggle('fut', k + 1 > i); tr.classList.toggle('cur', k + 1 === i); });
+    const ct = this.root.querySelector('.trace tr.cur'); const tw = this.$('.trace-wrap');
+    if (ct && moved) tw.scrollTop = Math.max(0, ct.offsetTop - tw.clientHeight + ct.offsetHeight + 8);
+    // 計數
+    this.$('.cnt').textContent = `第 ${i} / ${this.steps.length - 1} 步`;
+    this.root.querySelector('[data-a=prev]').disabled = i === 0;
+    this.root.querySelector('[data-a=next]').disabled = i === this.steps.length - 1;
+    if (moved && i > 0) Sound.step();
+    if (i === this.steps.length - 1 && moved) { this.revealPred(); if (s.err) Sound.bad(); }
+    if (this.hooks.onStep) this.hooks.onStep(s, i, this.steps, this);
+  }
+  play() {
+    if (this.i === this.steps.length - 1) this.go(0);
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    const b = this.root.querySelector('[data-a=play]'); b.setAttribute('aria-pressed', 'true'); b.textContent = '⏸ 暫停';
+    const tick = () => {
+      if (this.i >= this.steps.length - 1) { this.stop(); return; }
+      this.go(this.i + 1);
+      const sp = +this.root.querySelector('[data-a=speed]').value;
+      this.timer = setTimeout(tick, [0, 2000, 1400, 900, 550, 300][sp]);
+    };
+    this.timer = setTimeout(tick, 150);
+  }
+  stop() {
+    if (this.timer) clearTimeout(this.timer); this.timer = null;
+    const b = this.root && this.root.querySelector('[data-a=play]'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '⏵ 自動播放'; }
+  }
+}
+
+/* 拖放工具（滑鼠與觸控通用） */
+function makeDraggable(node, { onDrop, onTap, ghostClass = '' }) {
+  let sx, sy, ghost = null, active = false, pid = null;
+  node.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (node.dataset.locked === '1') return;
+    sx = e.clientX; sy = e.clientY; active = true; pid = e.pointerId;
+    try { node.setPointerCapture(pid); } catch (er) {}
+  });
+  node.addEventListener('pointermove', e => {
+    if (!active) return;
+    if (!ghost && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+      ghost = node.cloneNode(true); ghost.classList.add('ghost'); if (ghostClass) ghost.classList.add(ghostClass);
+      ghost.style.width = node.offsetWidth + 'px'; document.body.appendChild(ghost);
+    }
+    if (ghost) {
+      e.preventDefault();
+      ghost.style.left = (e.clientX - 20) + 'px'; ghost.style.top = (e.clientY - 20) + 'px';
+      const t = document.elementFromPoint(e.clientX, e.clientY); $$('.hov').forEach(x => x.classList.remove('hov'));
+      const slot = t && t.closest('[data-drop]'); if (slot) slot.classList.add('hov');
+    }
+  });
+  const end = e => {
+    if (!active) return; active = false;
+    try { node.releasePointerCapture(pid); } catch (er) {}
+    $$('.hov').forEach(x => x.classList.remove('hov'));
+    if (ghost) {
+      ghost.remove(); ghost = null;
+      const t = document.elementFromPoint(e.clientX, e.clientY); const slot = t && t.closest('[data-drop]');
+      if (slot && e.type === 'pointerup') onDrop(slot);
+    } else if (e.type === 'pointerup') onTap && onTap();
+  };
+  node.addEventListener('pointerup', end); node.addEventListener('pointercancel', end);
+  node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap && onTap(); } });
+}
+<\/script>
+<script>
+/* ================= 共用：三個檢查重複的算法 ================= */
+const SRC = {
+  loop: 'def has_dup_loop(nums):\n    n = len(nums)\n    for i in range(n):\n        for j in range(i + 1, n):\n            if nums[i] == nums[j]:\n                return True\n    return False',
+  dict: 'def has_dup_dict(nums):\n    seen = {}\n    for x in nums:\n        if x in seen:\n            return True\n        seen[x] = True\n    return False',
+  fast: 'def has_dup_fast(nums):\n    for i in range(len(nums) - 1):\n        if nums[i] == nums[i + 1]:\n            return True\n    return False'
+};
+function dupLoop(a) { let c = 0; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) { c++; if (a[i] === a[j]) return { res: true, steps: c, mem: 0 }; } return { res: false, steps: c, mem: 0 }; }
+function dupDict(a) { const seen = new Set(); let c = 0; for (const x of a) { c++; if (seen.has(x)) return { res: true, steps: c, mem: seen.size }; seen.add(x); } return { res: false, steps: c, mem: seen.size }; }
+function dupFast(a) { let c = 0; for (let i = 0; i < a.length - 1; i++) { c++; if (a[i] === a[i + 1]) return { res: true, steps: c, mem: 0 }; } return { res: false, steps: c, mem: 0 }; }
+function fmt(n) { return Number(n).toLocaleString('en-US'); }
+function shuffled(n, seed) { let s = seed || 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; const a = Array.from({ length: n }, (_, i) => i + 1); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ================= 賽道動畫 ================= */
+const raceTimers = new WeakMap();
+function race(track, cars, onDone) {
+  track.innerHTML = cars.map((c, k) => `<div class="lane"><div class="lname">${esc(c.name)}<small>${esc(c.sub || '')}</small></div><div class="road"><span class="car" data-k="${k}" style="left:0%">0</span></div><div class="finish" aria-hidden="true"></div><div class="rank" data-r="${k}"></div></div>`).join('');
+  const max = Math.max(1, ...cars.map(c => c.steps));
+  const sorted = [...new Set(cars.filter(c => !c.wrong).map(c => c.steps))].sort((a, b) => a - b);
+  const finishAll = () => cars.forEach((c, k) => { const car = track.querySelector(`[data-k="${k}"]`); car.style.left = '100%'; car.style.transform = 'translate(-100%,-50%)'; car.textContent = (c.wrong ? '✘ ' : '🏁 ') + fmt(c.steps) + ' 步'; car.classList.add(c.wrong ? 'wrong' : 'done'); track.querySelector(`[data-r="${k}"]`).textContent = c.wrong ? '✘' : '#' + (sorted.indexOf(c.steps) + 1); });
+  const old = raceTimers.get(track); if (old) cancelAnimationFrame(old);
+  if (REDUCED) { finishAll(); onDone && onDone(); return; }
+  const D = 2600, t0 = performance.now();
+  const tick = now => {
+    const t = Math.min(1, (now - t0) / D), stepNow = t * max;
+    cars.forEach((c, k) => { const car = track.querySelector(`[data-k="${k}"]`); const done = stepNow >= c.steps; const s = done ? c.steps : Math.floor(stepNow); { const pc = c.steps === 0 ? 100 : Math.min(100, 100 * s / c.steps); car.style.left = pc + '%'; car.style.transform = `translate(-${pc}%,-50%)`; }
+      if (done) { if (!car.classList.contains('done') && !car.classList.contains('wrong')) { car.classList.add(c.wrong ? 'wrong' : 'done'); car.textContent = (c.wrong ? '✘ ' : '🏁 ') + fmt(c.steps) + ' 步'; track.querySelector(`[data-r="${k}"]`).textContent = c.wrong ? '✘' : '#' + (sorted.indexOf(c.steps) + 1); Sound.beep(c.wrong ? 180 : 660 + 80 * k, .08, 'triangle', .07); } }
+      else car.textContent = fmt(s) + ' 步'; });
+    if (t < 1) raceTimers.set(track, requestAnimationFrame(tick)); else { finishAll(); onDone && onDone(); }
+  };
+  raceTimers.set(track, requestAnimationFrame(tick));
+}
+/* 讓車子貼着賽道寬度：car 的 left 以 road 為基準 */
+
+/* ================= 8.1 ① 三架賽車 ================= */
+function dupData(pre) {
+  if (pre === 'far') return [3, 8, 5, 1, 8];
+  if (pre === 'near') return [3, 8, 8, 5, 1];
+  if (pre === 'none') return [3, 8, 5, 1, 9];
+  return shuffled(200, 11);
+}
+function runDup() {
+  const a = parseIntList($('#dupList').value, 400);
+  const A = dupLoop(a), B = dupDict(a), C = dupFast(a), truth = A.res;
+  const cars = [
+    { name: 'A 雙重循環', sub: 'O(n²)', steps: A.steps },
+    { name: 'B 字典', sub: 'O(n)', steps: B.steps },
+    { name: 'C 只比較相鄰', sub: 'O(n)', steps: C.steps, wrong: C.res !== truth }];
+  race($('#dupTrack'), cars);
+  const row = (n, r, mem, diff) => `<tr><td class="l"><b>${n}</b></td><td>${fmt(r.steps)}</td><td>${mem}</td><td>${diff}</td><td class="mono">${PY.bool(r.res)}</td><td class="${r.res === truth ? 'okc' : 'noc'}">${r.res === truth ? '✔ 正確' : '✘ 錯誤'}</td></tr>`;
+  $('#dupSpec').innerHTML = `<thead><tr><th>算法</th><th>速度：步數（比較／查找次數）</th><th>記憶體：額外儲存的值</th><th>實作難度</th><th>輸出</th><th>正確性</th></tr></thead><tbody>
+    ${row('A 雙重循環', A, '0 個（只有 i、j）', '簡單')}${row('B 字典', B, `${B.mem} 個（seen 字典）`, '要懂得用字典')}${row('C 只比較相鄰', C, '0 個（只有 i）', '最簡單')}</tbody>`;
+  const n = a.length;
+  $('#dupNote').innerHTML = `n = ${n}，正確答案是 <b class="mono">${PY.bool(truth)}</b>。` +
+    (C.res !== truth ? 'C 跑得最快，卻<b>答錯</b>——重複的值不相鄰，它看不見。' : 'C 這一次碰巧答對，但這<b>不代表</b>它對所有輸入都正確（試試「重複但不相鄰」）。') +
+    (n >= 100 ? ` 數據量大時，A 要 ${fmt(A.steps)} 步，B 只要 ${fmt(B.steps)} 步，但 B 要多記住 ${B.mem} 個值。` : ' 數據量小，A 和 B 的步數差別不大——此時簡單的 A 也很合適。');
+}
+function initDup() {
+  $('#codeA').innerHTML = hlPy(SRC.loop); $('#codeB').innerHTML = hlPy(SRC.dict); $('#codeC').innerHTML = hlPy(SRC.fast);
+  $('#dupPre').addEventListener('click', e => { const b = e.target.closest('[data-pre]'); if (!b) return; $('#dupList').value = dupData(b.dataset.pre).join(', '); runDup(); });
+  $('#dupGo').addEventListener('click', runDup);
+  $('#dupList').addEventListener('change', runDup);
+  runDup();
+}
+
+/* ================= 逐步執行：三個檢查重複的程式 ================= */
+const PROG_DUP = {
+  rows(p) {
+    const L = `nums = [${p.list.join(', ')}]`, PcL = `nums ← [${p.list.join(', ')}]`;
+    if (p.algo === 'loop') return [
+      { id: 'D1', py: 'def has_dup_loop(nums):', pc: 'FUNCTION has_dup_loop(nums)' },
+      { id: 'D2', py: '    n = len(nums)', pc: '  n ← LENGTH(nums)' },
+      { id: 'D3', py: '    for i in range(n):', pc: '  FOR i ← 0 TO n - 1' },
+      { id: 'D4', py: '        for j in range(i + 1, n):', pc: '    FOR j ← i + 1 TO n - 1' },
+      { id: 'D5', py: '            if nums[i] == nums[j]:', pc: '      IF nums[i] = nums[j] THEN' },
+      { id: 'D6', py: '                return True', pc: '        RETURN TRUE' },
+      { id: 'DE', py: '', pc: '      END IF\n    NEXT j\n  NEXT i' },
+      { id: 'D7', py: '    return False', pc: '  RETURN FALSE' },
+      { id: 'DF', py: '', pc: 'END FUNCTION' },
+      { id: 'M1', py: L, pc: PcL }, { id: 'M2', py: 'print(has_dup_loop(nums))', pc: 'OUTPUT has_dup_loop(nums)' }];
+    if (p.algo === 'dict') return [
+      { id: 'B1', py: 'def has_dup_dict(nums):', pc: 'FUNCTION has_dup_dict(nums)' },
+      { id: 'B2', py: '    seen = {}', pc: '  seen ← {}   // 空字典' },
+      { id: 'B3', py: '    for x in nums:', pc: '  FOR EACH x IN nums' },
+      { id: 'B4', py: '        if x in seen:', pc: '    IF x IN seen THEN' },
+      { id: 'B5', py: '            return True', pc: '      RETURN TRUE' },
+      { id: 'BE', py: '', pc: '    END IF' },
+      { id: 'B6', py: '        seen[x] = True', pc: '    seen[x] ← TRUE' },
+      { id: 'BN', py: '', pc: '  NEXT x' },
+      { id: 'B7', py: '    return False', pc: '  RETURN FALSE' },
+      { id: 'BF', py: '', pc: 'END FUNCTION' },
+      { id: 'M1', py: L, pc: PcL }, { id: 'M2', py: 'print(has_dup_dict(nums))', pc: 'OUTPUT has_dup_dict(nums)' }];
+    return [
+      { id: 'C1', py: 'def has_dup_fast(nums):', pc: 'FUNCTION has_dup_fast(nums)' },
+      { id: 'C2', py: '    for i in range(len(nums) - 1):', pc: '  FOR i ← 0 TO LENGTH(nums) - 2' },
+      { id: 'C3', py: '        if nums[i] == nums[i + 1]:', pc: '    IF nums[i] = nums[i + 1] THEN' },
+      { id: 'C4', py: '            return True', pc: '      RETURN TRUE' },
+      { id: 'CE', py: '', pc: '    END IF\n  NEXT i' },
+      { id: 'C5', py: '    return False', pc: '  RETURN FALSE' },
+      { id: 'CF', py: '', pc: 'END FUNCTION' },
+      { id: 'M1', py: L, pc: PcL }, { id: 'M2', py: 'print(has_dup_fast(nums))', pc: 'OUTPUT has_dup_fast(nums)' }];
+  },
+  cols(p) { return p.algo === 'loop' ? ['i', 'j', 'nums[i] == nums[j]'] : p.algo === 'dict' ? ['x', 'x in seen', 'seen'] : ['i', 'nums[i] == nums[i + 1]']; },
+  run(p) {
+    const r = new Rec(), a = p.list, n = a.length; let C = 0;
+    const X = o => Object.assign({ cnt: C, algo: p.algo }, o || {});
+    const fn = { loop: 'has_dup_loop', dict: 'has_dup_dict', fast: 'has_dup_fast' }[p.algo];
+    r.set('nums', PY.list(a.map(String))); r.push('M1', '建立列表 nums。', X());
+    r.push('M2', `呼叫 ${fn}(nums)。`, X());
+    let res = false;
+    if (p.algo === 'loop') {
+      r.set('n', String(n)); r.push('D2', `n = ${n}。`, X());
+      outer: for (let i = 0; i < n; i++) {
+        r.set('i', String(i)); r.push('D3', `i = ${i}。`, X({ hi: [i] }));
+        for (let j = i + 1; j < n; j++) {
+          r.set('j', String(j)); r.push('D4', `j = ${j}：比較第 ${i} 和第 ${j} 個。`, X({ hi: [i, j] }));
+          C++; const eq = a[i] === a[j]; r.set('nums[i] == nums[j]', PY.bool(eq));
+          r.push('D5', `${a[i]} == ${a[j]} → ${PY.bool(eq)}。`, X({ hi: [i, j] }));
+          if (eq) { res = true; r.push('D6', `找到重複的 ${a[i]}！立即傳回 True。共比較 ${C} 次。`, X({ hi: [i, j], found: true })); break outer; }
+        }
+      }
+      if (!res) r.push('D7', `每一對都比較過（共 ${C} 次），沒有重複，傳回 False。`, X());
+      r.del('n', 'i', 'j', 'nums[i] == nums[j]');
+    } else if (p.algo === 'dict') {
+      const seen = []; const S = () => '{' + seen.map(v => `${v}: True`).join(', ') + '}';
+      r.set('seen', '{}'); r.push('B2', 'seen 是空字典，用來記住見過的值。', X({ mem: 0 }));
+      for (let k = 0; k < n; k++) {
+        const x = a[k]; r.set('x', String(x)); r.push('B3', `x = ${x}（第 ${k} 個）。`, X({ hi: [k], mem: seen.length }));
+        C++; const hit = seen.includes(x); r.set('x in seen', PY.bool(hit));
+        r.push('B4', `${x} in seen → ${PY.bool(hit)}。字典按鍵直接查找，一步完成。`, X({ hi: [k], mem: seen.length }));
+        if (hit) { res = true; r.push('B5', `${x} 之前見過！傳回 True。`, X({ hi: [k], found: true, mem: seen.length })); break; }
+        seen.push(x); r.set('seen', S()); r.push('B6', `記住 ${x}：字典現在存了 ${seen.length} 個值。`, X({ hi: [k], mem: seen.length }));
+      }
+      if (!res) r.push('B7', `全部看完，沒有重複，傳回 False。`, X({ mem: seen.length }));
+      r.del('seen', 'x', 'x in seen');
+    } else {
+      for (let i = 0; i < n - 1; i++) {
+        r.set('i', String(i)); r.push('C2', `i = ${i}：只看相鄰的第 ${i} 和第 ${i + 1} 個。`, X({ hi: [i, i + 1] }));
+        C++; const eq = a[i] === a[i + 1]; r.set('nums[i] == nums[i + 1]', PY.bool(eq));
+        r.push('C3', `${a[i]} == ${a[i + 1]} → ${PY.bool(eq)}。`, X({ hi: [i, i + 1] }));
+        if (eq) { res = true; r.push('C4', `相鄰兩個相同，傳回 True。`, X({ hi: [i, i + 1], found: true })); break; }
+      }
+      if (!res) {
+        const truth = dupLoop(a).res;
+        r.push('C5', `相鄰的都不相同，傳回 False。${truth ? '⚠ 但列表其實有重複的值（不相鄰）——答案錯了！' : ''}`, X({ wrongNow: truth }));
+      }
+      r.del('i', 'nums[i] == nums[i + 1]');
+    }
+    r.print(PY.bool(res));
+    const truth = dupLoop(a).res;
+    r.push('M2', `輸出 ${PY.bool(res)}。${res === truth ? '' : '✘ 正確答案應是 ' + PY.bool(truth) + '。'}`, X({ end: true, wrongNow: res !== truth }));
+    return r.steps;
+  },
+  predict(p) {
+    const f = { loop: dupLoop, dict: dupDict, fast: dupFast }[p.algo], r = f(p.list);
+    const truth = dupLoop(p.list).res;
+    return { q: '程式會輸出甚麼？', options: [
+      { t: 'True', ok: r.res, why: r.res ? '有兩個相同的值被比較到，便傳回 True。' : (truth ? '列表確實有重複，但這個算法沒有比較到那一對——它會輸出 False。' : '列表中沒有重複的值。') },
+      { t: 'False', ok: !r.res, why: !r.res ? (truth ? '這個算法看不見不相鄰的重複值，所以輸出 False（其實是錯的）。' : '沒有任何兩個值相同。') : '程式找到重複的值後便傳回 True。' }] };
+  }
+};
+function dupHook(s, i, steps, st) {
+  const box = st.root.querySelector('.hook'); if (!box) return;
+  const a = st.p.list;
+  const lab = s.algo === 'dict' ? '查找' : '比較';
+  box.innerHTML = `<div class="counters"><span class="c">${lab} ${s.cnt || 0} 次</span>${s.mem != null ? `<span>seen 存了 ${s.mem} 個值</span>` : ''}${s.wrongNow ? '<span class="s">✘ 答案錯誤</span>' : ''}</div>
+    <div class="pchips">${a.map((v, k) => `<span class="pchip ${(s.hi || []).includes(k) ? (s.found ? 'hit' : 'cur') : ''}">[${k}] ${esc(v)}</span>`).join('')}</div>`;
+}
+let loopStepper, wrStepper, wrAlgo = 'fast';
+function initLoop() {
+  loopStepper = new Stepper($('#loopStepper'), PROG_DUP, () => ({ algo: 'loop', list: parseIntList($('#loopList').value, 8) }), { onStep: dupHook, traceOpen: true, wide: true });
+  $('#loopList').addEventListener('change', () => loopStepper.rebuild());
+}
+function initWr() {
+  wrStepper = new Stepper($('#wrStepper'), PROG_DUP, () => ({ algo: wrAlgo, list: parseIntList($('#wrList').value, 8) }), { onStep: dupHook, traceOpen: true, wide: true });
+  $$('[data-wr]').forEach(b => b.addEventListener('click', () => { wrAlgo = b.dataset.wr; $$('[data-wr]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); wrStepper.rebuild(); }));
+  $('#wrList').addEventListener('change', () => wrStepper.rebuild());
+}
+
+/* ================= 8.1 ② 四級賽車 ================= */
+const NS = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 128, 256, 512, 1024];
+function bsRounds(n) { let lo = 0, hi = n - 1, r = 0; while (lo <= hi) { const mid = Math.floor((lo + hi) / 2); r++; lo = mid + 1; } return r; }
+function lvSteps(n) { return { o1: 1, log: bsRounds(n), n: n, n2: n * (n - 1) / 2 }; }
+const LV = [['o1', 'O(1)', '讀取 nums[0]'], ['log', 'O(log n)', '對分檢索（最壞）'], ['n', 'O(n)', '線性檢索（最壞）'], ['n2', 'O(n²)', '冒泡排序（反序）']];
+function rcShow(go) {
+  const n = NS[+$('#rcN').value], s = lvSteps(n); $('#rcNv').textContent = 'n = ' + fmt(n);
+  const cars = LV.map(([k, b, name]) => ({ name, sub: b, steps: s[k] }));
+  if (go) race($('#rcTrack'), cars); else { const old = raceTimers.get($('#rcTrack')); if (old) cancelAnimationFrame(old); $('#rcTrack').innerHTML = cars.map(c => `<div class="lane"><div class="lname">${esc(c.name)}<small>${c.sub}</small></div><div class="road"><span class="car" style="left:0%">起點</span></div><div class="finish"></div><div class="rank"></div></div>`).join(''); }
+  const s2 = lvSteps(2 * n);
+  $('#rcSpec').innerHTML = `<thead><tr><th>賽車</th><th>時間複雜度</th><th>n = ${fmt(n)} 時的步數</th><th>n 加倍（${fmt(2 * n)}）時</th></tr></thead><tbody>${LV.map(([k, b, name]) => `<tr><td class="l">${name}</td><td><b>${b}</b></td><td class="mono">${fmt(s[k])}</td><td class="mono">${fmt(s2[k])}</td></tr>`).join('')}</tbody>`;
+  $('#rcNote').innerHTML = n <= 3 ? `n 只有 ${n}：四架車的步數都差不多，O(n²) 的冒泡排序（${fmt(s.n2)} 步）甚至不比其他慢——數據少時，複雜度的分別並不重要。` :
+    `n = ${fmt(n)}：O(n²) 要 ${fmt(s.n2)} 步，是 O(n) 的 ${fmt(Math.round(s.n2 / s.n))} 倍；O(log n) 只要 ${s.log} 步。`;
+}
+function initRace8() {
+  $('#rcN').addEventListener('input', () => rcShow(false));
+  $('#rcGo').addEventListener('click', () => rcShow(true));
+  rcShow(false);
+}
+function initGrowth8() {
+  const pts = [1, 4, 8, 16, 24, 32, 40, 48, 56, 64];
+  const W = 520, H = 330, l = 60, rg = 96, t = 22, b = 40, ymax = 64 * 63 / 2;
+  const X = n => l + n / 64 * (W - l - rg), Y = v => t + (1 - v / ymax) * (H - t - b);
+  const MK = [(x, y) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#16181d"/>`, (x, y) => `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" fill="#0f7c7e"/>`, (x, y) => `<path d="M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z" fill="#d7263d"/>`, (x, y) => `<path d="M${x} ${y - 6} L${x + 6} ${y} L${x} ${y + 6} L${x - 6} ${y} Z" fill="#16181d"/>`];
+  const DASH = ['2 4', '6 3', '10 4', ''];
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="四個級別的步數與 n 的關係">`;
+  for (let k = 0; k <= 4; k++) { const v = Math.round(ymax * k / 4); g += `<line x1="${l}" x2="${W - rg}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e6ea"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#16181d">${v}</text>`; }
+  [1, 16, 32, 48, 64].forEach(n => { g += `<text x="${X(n)}" y="${H - b + 18}" text-anchor="middle" font-size="12" fill="#16181d">${n}</text>`; });
+  g += `<line x1="${l}" x2="${l}" y1="${t}" y2="${H - b}" stroke="#16181d" stroke-width="2"/><line x1="${l}" x2="${W - rg}" y1="${H - b}" y2="${H - b}" stroke="#16181d" stroke-width="2"/>`;
+  g += `<text x="${(l + W - rg) / 2}" y="${H - 4}" text-anchor="middle" font-size="13" fill="#16181d">數據量 n</text><text x="14" y="${(t + H - b) / 2}" transform="rotate(-90 14 ${(t + H - b) / 2})" text-anchor="middle" font-size="13" fill="#16181d">步數</text>`;
+  const labs = [];
+  LV.forEach(([k, bName], idx) => { const P = pts.map(n => [X(n), Y(lvSteps(n)[k])]); g += `<polyline points="${P.map(p => p.join(',')).join(' ')}" fill="none" stroke="#16181d" stroke-width="2.5" stroke-dasharray="${DASH[idx]}"/>` + P.map(p => MK[idx](p[0], p[1])).join(''); labs.push({ name: bName, y: Y(lvSteps(64)[k]) + 4 }); });
+  labs.sort((a, c) => a.y - c.y); for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 15) labs[k].y = labs[k - 1].y + 15;
+  labs.forEach(o => { g += `<text x="${W - rg + 8}" y="${o.y}" font-size="13" font-weight="700" fill="#16181d">${o.name}</text>`; });
+  $('#grChart').innerHTML = g + '</svg><div class="hint">● O(1) 點線　■ O(log n) 短虛線　▲ O(n) 長虛線　◆ O(n²) 實線</div>';
+  const NN = [8, 16, 32, 64, 128, 256, 512, 1024];
+  $('#grTable').innerHTML = `<thead><tr><th>n</th><th>O(1)</th><th>O(log n)</th><th>O(n)</th><th>O(n²)</th></tr></thead><tbody>${NN.map(n => { const s = lvSteps(n); return `<tr><td>${fmt(n)}</td><td>${s.o1}</td><td>${s.log}</td><td>${fmt(s.n)}</td><td>${fmt(s.n2)}</td></tr>`; }).join('')}</tbody>`;
+}
+
+/* ================= 8.1 ③ 字典 vs 列表 ================= */
+const NAMES = ['Amy', 'Ben', 'Cat', 'Dan', 'Eva', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jay', 'Kim', 'Leo', 'May', 'Ned', 'Oli', 'Pat', 'Quin', 'Ray', 'Sam', 'Tom', 'Una', 'Val', 'Wes', 'Xia', 'Yan', 'Zed', 'Ada', 'Bob', 'Cy', 'Dee', 'Eli', 'Fox', 'Gem', 'Hugo', 'Ian', 'Joy', 'Kai', 'Lux', 'Mo', 'Nia'];
+let luTimer = null;
+function luSetup() {
+  const n = +$('#luN').value; $('#luNv').textContent = n + ' 位';
+  const keep = $('#luT').value;
+  $('#luT').innerHTML = NAMES.slice(0, n).map(x => `<option>${x}</option>`).join('') + '<option value="__none">Zoe（不在名單）</option>';
+  if ([...$('#luT').options].some(o => o.value === keep)) $('#luT').value = keep; else $('#luT').value = NAMES[n - 1];
+  luDraw(-1, null, 0, 0);
+  $('#luNote').textContent = '按「查找」開始。';
+}
+function luDraw(upTo, hitIdx, lc, dc, dictHit) {
+  const n = +$('#luN').value, score = i => 50 + (i * 37) % 50;
+  $('#luList').innerHTML = NAMES.slice(0, n).map((x, i) => `<span class="pchip ${i === hitIdx ? 'hit' : i <= upTo ? 'seen' : ''}">[${i}] ${x} ${score(i)}</span>`).join('');
+  $('#luDict').innerHTML = NAMES.slice(0, n).map((x, i) => `<span class="pchip ${dictHit === i ? 'hit' : ''}">"${x}": ${score(i)}</span>`).join('');
+  $('#luLc').textContent = `比較 ${lc} 次`; $('#luDc').textContent = `按鍵查找 ${dc} 次`;
+}
+function luGo() {
+  clearTimeout(luTimer);
+  const n = +$('#luN').value, t = $('#luT').value, idx = NAMES.slice(0, n).indexOf(t);
+  const total = idx >= 0 ? idx + 1 : n;
+  const fin = () => { luDraw(idx >= 0 ? idx - 1 : n - 1, idx >= 0 ? idx : null, total, 1, idx >= 0 ? idx : null);
+    $('#luNote').innerHTML = idx >= 0 ? `列表要比較 <b>${total}</b> 次才找到 ${t}；字典按鍵「${t}」直接找到，只需 <b>1</b> 次。` : `Zoe 不在名單：列表要比較全部 <b>${n}</b> 次才知道找不到；字典一次便知道 "Zoe" 不是鍵。`; };
+  if (REDUCED) { fin(); return; }
+  luDraw(-1, null, 0, 1, idx >= 0 ? idx : null);
+  let k = 0;
+  const step = () => { if (k >= total) { fin(); return; } const hit = k === idx; luDraw(hit ? k - 1 : k, hit ? k : null, k + 1, 1, idx >= 0 ? idx : null); Sound.step(); k++; luTimer = setTimeout(step, 140); };
+  step();
+}
+function initLu() { $('#luN').addEventListener('input', luSetup); $('#luGo').addEventListener('click', luGo); luSetup(); }
+
+const SC_DATA = [['Amy', 78], ['Ben', 92], ['Cat', 65], ['Dan', 88]];
+const PROG_LU = {
+  rows(p) {
+    const q = `"${p.name}"`;
+    if (p.mode === 'list') return [
+      { id: 'L0', py: 'scores_list = [' + SC_DATA.map(([a, b]) => `["${a}", ${b}]`).join(', ') + ']', pc: 'scores_list ← [' + SC_DATA.map(([a, b]) => `["${a}", ${b}]`).join(', ') + ']' },
+      { id: 'L1', py: 'def find_score(name):', pc: 'FUNCTION find_score(name)' },
+      { id: 'L2', py: '    for pair in scores_list:', pc: '  FOR EACH pair IN scores_list' },
+      { id: 'L3', py: '        if pair[0] == name:', pc: '    IF pair[0] = name THEN' },
+      { id: 'L4', py: '            return pair[1]', pc: '      RETURN pair[1]' },
+      { id: 'LE', py: '', pc: '    END IF\n  NEXT pair' },
+      { id: 'L5', py: '    return -1', pc: '  RETURN -1' },
+      { id: 'LF', py: '', pc: 'END FUNCTION' },
+      { id: 'M1', py: `print(find_score(${q}))`, pc: `OUTPUT find_score(${q})` }];
+    return [
+      { id: 'K0', py: 'scores = {' + SC_DATA.map(([a, b]) => `"${a}": ${b}`).join(', ') + '}', pc: 'scores ← {' + SC_DATA.map(([a, b]) => `"${a}": ${b}`).join(', ') + '}' },
+      { id: 'K1', py: 'def find_score(name):', pc: 'FUNCTION find_score(name)' },
+      { id: 'K2', py: '    if name in scores:', pc: '  IF name IN scores THEN' },
+      { id: 'K3', py: '        return scores[name]', pc: '    RETURN scores[name]' },
+      { id: 'KE', py: '', pc: '  END IF' },
+      { id: 'K4', py: '    return -1', pc: '  RETURN -1' },
+      { id: 'KF', py: '', pc: 'END FUNCTION' },
+      { id: 'M1', py: `print(find_score(${q}))`, pc: `OUTPUT find_score(${q})` }];
+  },
+  cols(p) { return p.mode === 'list' ? ['name', 'pair', 'pair[0] == name'] : ['name', 'name in scores']; },
+  run(p) {
+    const r = new Rec(); let C = 0; const X = o => Object.assign({ cnt: C, mode: p.mode }, o || {});
+    r.push(p.mode === 'list' ? 'L0' : 'K0', p.mode === 'list' ? '建立列表：每個項目是 [名字, 成績]。' : '建立字典：名字是鍵，成績是值。', X());
+    r.push('M1', `呼叫 find_score("${p.name}")。`, X());
+    r.set('name', PY.str(p.name)); r.push(p.mode === 'list' ? 'L1' : 'K1', `name = ${PY.str(p.name)}。`, X());
+    let res = -1;
+    if (p.mode === 'list') {
+      let found = false;
+      for (let k = 0; k < SC_DATA.length; k++) {
+        const [a, b] = SC_DATA[k]; r.set('pair', `[${PY.str(a)}, ${b}]`); r.push('L2', `pair = [${PY.str(a)}, ${b}]（第 ${k} 個）。`, X({ hi: k }));
+        C++; const eq = a === p.name; r.set('pair[0] == name', PY.bool(eq)); r.push('L3', `${PY.str(a)} == ${PY.str(p.name)} → ${PY.bool(eq)}。`, X({ hi: k }));
+        if (eq) { res = b; found = true; r.push('L4', `找到了！傳回 ${b}。共比較 ${C} 次。`, X({ hi: k, found: true })); break; }
+      }
+      if (!found) r.push('L5', `全部 ${SC_DATA.length} 個都比較過，找不到，傳回 -1。`, X());
+      r.del('pair', 'pair[0] == name');
+    } else {
+      C++; const hit = SC_DATA.some(([a]) => a === p.name); r.set('name in scores', PY.bool(hit));
+      r.push('K2', `${PY.str(p.name)} in scores → ${PY.bool(hit)}。字典按鍵直接查找，不用逐個比較。`, X({ hi: hit ? SC_DATA.findIndex(([a]) => a === p.name) : null }));
+      if (hit) { res = SC_DATA.find(([a]) => a === p.name)[1]; r.push('K3', `scores[${PY.str(p.name)}] → ${res}，直接取出。`, X({ hi: SC_DATA.findIndex(([a]) => a === p.name), found: true })); }
+      else r.push('K4', '不是字典的鍵，傳回 -1。', X());
+      r.del('name in scores');
+    }
+    r.del('name'); r.print(String(res)); r.push('M1', `輸出 ${res}。${p.mode === 'list' ? '列表' : '字典'}共${p.mode === 'list' ? '比較' : '查找'} ${C} 次。`, X({ end: true }));
+    return r.steps;
+  },
+  predict(p) {
+    const idx = SC_DATA.findIndex(([a]) => a === p.name), c = p.mode === 'list' ? (idx >= 0 ? idx + 1 : SC_DATA.length) : 1;
+    const raw = [c, 1, SC_DATA.length, idx >= 0 ? idx : 0].map(x => ({ t: `${x} 次`, ok: x === c, why: x === c ? (p.mode === 'list' ? `由第 0 個逐個比較${idx >= 0 ? `，比較到第 ${idx} 個便找到` : '，全部比較完也找不到'}。` : '字典按鍵直接查找，只需一次。') : (p.mode === 'list' ? (x === 1 ? '只有要找的是第一個，列表才只需比較 1 次。' : x === SC_DATA.length ? '只有找不到或要找的在最後，才要比較全部。' : '索引由 0 開始，要數清楚比較了多少個。') : '字典不需要逐個比較。') }));
+    const o = []; raw.forEach(x => { if (!o.some(y => y.t === x.t)) o.push(x); });
+    return { q: `要${p.mode === 'list' ? '比較（pair[0] == name）' : '查找（name in scores）'}多少次？`, options: o };
+  }
+};
+function luHook(s, i, steps, st) {
+  const box = st.root.querySelector('.hook'); if (!box) return;
+  box.innerHTML = `<div class="counters"><span class="c">${s.mode === 'list' ? '比較' : '按鍵查找'} ${s.cnt || 0} 次</span></div><div class="pchips">${SC_DATA.map(([a, b], k) => `<span class="pchip ${s.hi === k ? 'hit' : (s.mode === 'list' && s.hi != null && k < s.hi) ? 'seen' : ''}">${s.mode === 'list' ? `[${k}] ` : ''}"${a}": ${b}</span>`).join('')}</div>`;
+}
+let luStepper, luMode = 'list';
+function initLuStep() {
+  luStepper = new Stepper($('#luStepper'), PROG_LU, () => ({ mode: luMode, name: $('#luName').value }), { onStep: luHook, traceOpen: true, wide: true });
+  $$('[data-lu]').forEach(b => b.addEventListener('click', () => { luMode = b.dataset.lu; $$('[data-lu]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); luStepper.rebuild(); }));
+  $('#luName').addEventListener('change', () => luStepper.rebuild());
+}
+
+/* ================= 8.2 ① 速度與記憶體 ================= */
+function smShow() {
+  const n = +$('#smN').value, cap = +$('#smCap').value; $('#smNv').textContent = 'n = ' + fmt(n);
+  const aS = n * (n - 1) / 2, bS = n, aM = 0, bM = n, maxS = aS, okB = !cap || bM <= cap;
+  const bar = (v, max, lab, cls) => `<div style="display:flex;align-items:center;gap:.5rem;margin:.2rem 0"><span style="min-width:6.5rem;font-weight:700">${lab}</span><div style="flex:1;border:2px solid var(--ink);height:1.5rem;background:#fff;position:relative"><div style="height:100%;width:${Math.max(.5, 100 * v / Math.max(1, max))}%;background:${cls}"></div></div><span class="mono" style="min-width:7rem;text-align:right">${fmt(v)}</span></div>`;
+  $('#smBox').innerHTML = `<div class="grid2"><div><div class="boxtitle">⏱ 速度（步數，最壞情況）</div>${bar(aS, maxS, 'A 雙重循環', 'repeating-linear-gradient(45deg,#d7263d 0 6px,#f1a3ad 6px 12px)')}${bar(bS, maxS, 'B 字典', '#16181d')}</div>
+    <div><div class="boxtitle">⛽ 記憶體（額外儲存的值）</div>${bar(aM, Math.max(1, bM), 'A 雙重循環', '#16181d')}${bar(bM, Math.max(1, bM), 'B 字典', 'repeating-linear-gradient(45deg,#d7263d 0 6px,#f1a3ad 6px 12px)')}</div></div>
+    <div class="callout">${okB ? `B 快約 ${fmt(Math.round(aS / bS))} 倍，代價是要多存 ${fmt(bM)} 個值。${cap ? `記憶體上限 ${cap} 個，足夠用 B。` : '記憶體不限時，B 是較好的選擇。'}` : `<b>✘ 記憶體不足：</b>B 要存最多 ${fmt(bM)} 個值，超出上限 ${cap} 個——只好用較慢但幾乎不用額外記憶體的 A。`}</div>`;
+}
+function initSm() { $('#smN').addEventListener('input', smShow); $('#smCap').addEventListener('change', smShow); smShow(); }
+
+/* ================= 8.2 ② 排序時間與檢索時間 ================= */
+function ssCalc(n, sort) { const sc = sort === 'n2' ? n * (n - 1) / 2 : n * Math.ceil(Math.log2(n)); const b = Math.floor(Math.log2(n)) + 1; const kStar = Math.floor(sc / (n - b)) + 1; return { sc, b, kStar }; }
+function ssShow() {
+  const n = clampInt($('#ssN').value, 10, 100000, 1000), k = clampInt($('#ssK').value, 1, 100000, 100), sort = $('#ssSort').value;
+  const { sc, b, kStar } = ssCalc(n, sort), lin = k * n, bin = sc + k * b, win = bin < lin ? '乙' : bin > lin ? '甲' : '平手';
+  $('#ssBox').innerHTML = `<table class="spec"><thead><tr><th>方案</th><th>計算</th><th>總比較次數</th></tr></thead><tbody>
+    <tr><td class="l">甲：每次線性檢索</td><td class="mono">${fmt(k)} × ${fmt(n)}</td><td class="mono">${fmt(lin)}</td></tr>
+    <tr><td class="l">乙：先排序，再對分檢索</td><td class="mono">${fmt(sc)} + ${fmt(k)} × ${b}</td><td class="mono">${fmt(bin)}</td></tr></tbody></table>
+    <div class="callout"><b>${win === '平手' ? '兩個方案一樣' : `方案${win}較快`}</b>。轉折點：查找 <b class="big">${fmt(kStar)}</b> 次或以上，先排序才較划算（${fmt(sc)} ÷ (${fmt(n)} − ${b}) ≈ ${(sc / (n - b)).toFixed(1)}）。</div>`;
+  const xmax = Math.max(k, kStar) * 1.6, W = 520, H = 300, l = 70, rg = 20, t = 18, bt = 40, ymax = Math.max(xmax * n, sc + xmax * b);
+  const X = x => l + x / xmax * (W - l - rg), Y = v => t + (1 - v / ymax) * (H - t - bt);
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="兩個方案的總比較次數">`;
+  for (let q = 0; q <= 4; q++) { const v = ymax * q / 4; g += `<line x1="${l}" x2="${W - rg}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e6ea"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#16181d">${v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : Math.round(v)}</text>`; }
+  g += `<line x1="${l}" x2="${l}" y1="${t}" y2="${H - bt}" stroke="#16181d" stroke-width="2"/><line x1="${l}" x2="${W - rg}" y1="${H - bt}" y2="${H - bt}" stroke="#16181d" stroke-width="2"/>`;
+  g += `<polyline points="${X(0)},${Y(0)} ${X(xmax)},${Y(xmax * n)}" stroke="#d7263d" stroke-width="3" fill="none"/><polyline points="${X(0)},${Y(sc)} ${X(xmax)},${Y(sc + xmax * b)}" stroke="#16181d" stroke-width="3" stroke-dasharray="8 5" fill="none"/>`;
+  g += `<line x1="${X(kStar)}" x2="${X(kStar)}" y1="${t}" y2="${H - bt}" stroke="#0f7c7e" stroke-width="2" stroke-dasharray="3 3"/><text x="${X(kStar) + 4}" y="${t + 12}" font-size="12" font-weight="700" fill="#0f7c7e">轉折點 k = ${fmt(kStar)}</text>`;
+  g += `<circle cx="${X(k)}" cy="${Y(lin)}" r="5" fill="#d7263d"/><rect x="${X(k) - 5}" y="${Y(bin) - 5}" width="10" height="10" fill="#16181d"/>`;
+  g += `<text x="${(l + W - rg) / 2}" y="${H - 6}" text-anchor="middle" font-size="13" fill="#16181d">查找次數 k</text><text x="${X(0)}" y="${H - bt + 16}" font-size="11" fill="#16181d">0</text><text x="${X(xmax)}" y="${H - bt + 16}" text-anchor="end" font-size="11" fill="#16181d">${fmt(Math.round(xmax))}</text>`;
+  $('#ssChart').innerHTML = g + '</svg><div class="hint">━ 甲：每次線性檢索（● 你的 k）　╍ 乙：先排序再對分檢索（■ 你的 k）</div>';
+}
+function initSs() { ['#ssN', '#ssK'].forEach(s => $(s).addEventListener('input', ssShow)); $('#ssSort').addEventListener('change', ssShow); ssShow(); }
+
+/* ================= 8.2 ③ 簡潔度與效能 ================= */
+function tfmt(sec) { if (sec < 1e-3) return '少於 1 毫秒'; if (sec < 1) return `約 ${(sec * 1000).toFixed(sec < .01 ? 1 : 0)} 毫秒`; return `約 ${sec.toFixed(1)} 秒`; }
+function scShow() {
+  const e = +$('#scN').value, n = 10 ** e; $('#scNv').textContent = 'n = ' + fmt(n);
+  const lin = n, bin = Math.floor(Math.log2(n)) + 1, sort = n * Math.ceil(Math.log2(n));
+  $('#scBox').innerHTML = `<table class="spec"><thead><tr><th></th><th>線性檢索（簡潔）</th><th>對分檢索（較複雜）</th></tr></thead><tbody>
+    <tr><td class="l">程式碼</td><td>5 行，不易出錯</td><td>11 行，low／high／mid 容易寫錯</td></tr>
+    <tr><td class="l">前提</td><td>任何數據</td><td>數據必須已排序（排序約 ${fmt(sort)} 步）</td></tr>
+    <tr><td class="l">每次檢索步數（最壞）</td><td class="mono">${fmt(lin)}</td><td class="mono">${fmt(bin)}</td></tr>
+    <tr><td class="l">大約時間</td><td>${tfmt(lin / 1e7)}</td><td>${tfmt(bin / 1e7)}</td></tr></tbody></table>
+    <div class="callout">${n <= 1000 ? `n = ${fmt(n)}：線性檢索也${tfmt(lin / 1e7)}完成，用戶感覺不到分別——簡潔、易讀的線性檢索已足夠。` : n < 1e7 ? `n = ${fmt(n)}：線性檢索${tfmt(lin / 1e7)}。只查一次仍可接受；若要不斷查找，便值得改用對分檢索。` : `n = ${fmt(n)}：每次線性檢索${tfmt(lin / 1e7)}——效能成為關鍵，值得付出較複雜的程式碼。`}</div>`;
+}
+function initSc() {
+  $('#codeLin').innerHTML = hlPy('def linear_search(nums, target):\n    for i in range(len(nums)):\n        if nums[i] == target:\n            return i\n    return -1');
+  $('#codeBin').innerHTML = hlPy('def binary_search(nums, target):\n    low = 0\n    high = len(nums) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1');
+  $('#scN').addEventListener('input', scShow); scShow();
+}
+
+/* ================= 8.2 ④ 測試站 ================= */
+const TB0 = [[3, 1, 3], [5, 5, 2], [1, 2, 3, 4], [], [7], [2, 9, 4, 9], [8, 8]];
+let TB = TB0.map(x => x.slice());
+function tbShow() {
+  let fails = { A: 0, B: 0, C: 0 };
+  const cell = (r, truth, k) => { const ok = r.res === truth; if (!ok) fails[k]++; return `<span class="${ok ? 'okc' : 'noc'}" style="font-weight:900;color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '✔' : '✘'} ${PY.bool(r.res)}</span>`; };
+  $('#tbBox').innerHTML = `<div class="trow head"><span>測試數據 nums（正確答案）</span><span>A 雙重循環</span><span>B 字典</span><span>C 只比較相鄰</span></div>` +
+    TB.map(a => { const truth = dupLoop(a).res; return `<div class="trow"><span>[${a.join(', ')}] → ${PY.bool(truth)}</span>${cell(dupLoop(a), truth, 'A')}${cell(dupDict(a), truth, 'B')}${cell(dupFast(a), truth, 'C')}</div>`; }).join('');
+  $('#tbNote').innerHTML = `共 ${TB.length} 組測試：A 錯 ${fails.A} 組，B 錯 ${fails.B} 組，C 錯 <b>${fails.C}</b> 組。${fails.C ? 'C 雖然最快，但對某些有效輸入答錯，所以<b>不能採用</b>。' : 'C 這批測試全部過關——再加入一組「重複但不相鄰」的數據試試。'}`;
+}
+function initTb() {
+  $('#tbAdd').addEventListener('click', () => { const a = parseIntList($('#tbIn').value, 12); TB.push(a); tbShow(); });
+  $('#tbReset').addEventListener('click', () => { TB = TB0.map(x => x.slice()); tbShow(); });
+  tbShow();
+}
+<\/script>
+<script>
+/* ================= 練習引擎 ================= */
+const QSTATE = { results: store.get('results', {}), best: store.get('best', {}) };
+const norm = s => String(s == null ? '' : s).replace(/\s+/g, '').replace(/"/g, "'");
+const normB = s => { const n = norm(s); return /^(true|false)$/i.test(n) ? n[0].toUpperCase() + n.slice(1).toLowerCase() : n; };
+function shuffleNot(arr, seed) {
+  const a = arr.slice(); let s = seed;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 20; k++) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.some((x, i) => x !== arr[i])) break; }
+  return a;
+}
+function record(q, ok) {
+  if (!(q.id in QSTATE.results)) { QSTATE.results[q.id] = ok; store.set('results', QSTATE.results); }
+  const sec = q.sec, score = secScore(sec);
+  if (score > (QSTATE.best[sec] || 0)) { QSTATE.best[sec] = score; store.set('best', QSTATE.best); }
+  ok ? Sound.ok() : Sound.bad();
+  updateScores();
+}
+const secQs = sec => QUESTIONS.filter(q => q.sec === sec);
+const secScore = sec => secQs(sec).filter(q => QSTATE.results[q.id] === true).length;
+function updateScores() {
+  SECTIONS.forEach(S => {
+    const n = secQs(S.id).length, done = secQs(S.id).filter(q => q.id in QSTATE.results).length;
+    const box = $(`#drill${S.id} .score`);
+    const bd = document.querySelector(`.badge[data-score="${S.id}"]`); if (bd) bd.textContent = `★ ${secScore(S.id)}/${n}`;
+    if (box) box.innerHTML = `<span>本節得分 ${secScore(S.id)} / ${n}</span><span>已作答 ${done} / ${n}</span><span>最佳紀錄 ${QSTATE.best[S.id] || 0} / ${n}</span>`;
+  });
+  renderReport();
+}
+function fbHTML(ok, html) { return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="vd">${ok ? '正確！' : '未正確。'}</div>${html}</div>`; }
+function codeBlock(c) { return `<div class="codebox" style="margin:.3rem 0 .6rem"><pre class="pre">${hlPy(c)}</pre></div>`; }
+
+function renderQuestion(q, num) {
+  const card = el('div', 'q'); card.id = 'card-' + q.id;
+  const prev = q.id in QSTATE.results ? `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）` : '';
+  card.innerHTML = `<div class="qh"><span class="qn">Q${num}</span><span class="qt">${q.tag}</span><span class="qstat">${prev}</span></div><div class="stem">${esc(q.stem)}</div>${q.code && q.type !== 'fill' ? codeBlock(q.code) : ''}<div class="body"></div><div class="acts"></div><div class="fbx" aria-live="polite"></div>`;
+  const body = card.querySelector('.body'), acts = card.querySelector('.acts'), fbx = card.querySelector('.fbx');
+  const submit = el('button', 'btn', '提交答案'); const retry = el('button', 'btn alt', '⟲ 再試一次'); retry.hidden = true;
+  acts.append(submit, retry);
+  const finish = (ok, html) => { fbx.innerHTML = fbHTML(ok, html); record(q, ok); submit.disabled = true; retry.hidden = false; card.querySelector('.qstat').textContent = `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）`; };
+  retry.addEventListener('click', () => { const fresh = renderQuestion(q, num); card.replaceWith(fresh); });
+
+  if (q.type === 'mc') {
+    let pick = null;
+    body.innerHTML = `<div class="opts">${q.options.map((o, i) => `<button class="opt${o.mono ? ' mono' : ''}" data-i="${i}" aria-pressed="false">${String.fromCharCode(65 + i)}. ${esc(o.t)}</button>`).join('')}</div>`;
+    body.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('.opt', body).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先揀選一個答案。</div></div>'; return; }
+      const o = q.options[pick], ci = q.options.findIndex(x => x.ok);
+      $$('.opt', body).forEach((b, i) => { if (i === ci) b.classList.add('right'); else if (i === pick) b.classList.add('wrong'); });
+      finish(!!o.ok, o.ok ? `<p>${esc(o.why)}</p>` : `<p><b>你選了 ${String.fromCharCode(65 + pick)}：</b>${esc(o.why)}</p><p><b>正確答案 ${String.fromCharCode(65 + ci)}：</b>${esc(q.options[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'trace') {
+    let h = `<div class="tt-wrap"><table class="tt"><thead><tr><th>#</th>${q.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+    q.rows.forEach((r, ri) => {
+      h += `<tr><td>${ri + 1}</td>${r.c.map((c, ci) => c.a ? `<td><input class="${q.wide ? 'wide' : ''}" data-r="${ri}" data-c="${ci}" aria-label="第 ${ri + 1} 行 ${esc(q.cols[ci])}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>` : `<td class="given">${esc(c.g)}</td>`).join('')}</tr>`;
+    });
+    h += `</tbody></table></div><label class="typed" style="margin-top:.4rem"><b>輸出：</b><input data-out="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸出"></label>`;
+    body.innerHTML = h;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.rows.forEach((r, ri) => r.c.forEach((c, ci) => {
+        if (!c.a) return; const inp = body.querySelector(`input[data-r="${ri}"][data-c="${ci}"]`);
+        const ok = c.a.map(normB).includes(normB(inp.value)); inp.parentElement.classList.toggle('cok', ok); inp.parentElement.classList.toggle('cno', !ok);
+        if (!ok) { allOk = false; notes.push(`第 ${ri + 1} 行「${q.cols[ci]}」應為 <code>${esc(c.a[0])}</code>${inp.value.trim() ? `（你寫了 <code>${esc(inp.value.trim())}</code>）` : '（未填）'}：${esc(r.why)}`); }
+      }));
+      const oi = body.querySelector('[data-out]'); const ook = q.output.a.map(norm).includes(norm(oi.value));
+      oi.style.borderStyle = ook ? 'solid' : 'dashed'; oi.style.background = ook ? '#e1f0e3' : '#f8e0d6';
+      if (!ook) { allOk = false; notes.push(`輸出：${esc(q.output.why)}`); }
+      $$('input', body).forEach(i => i.readOnly = true);
+      finish(allOk, allOk ? `<p>追蹤表全部正確。${esc(q.output.why)}</p>` : `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'fill') {
+    const parts = q.code.split(/\[\[(\d+)\]\]/);
+    let h = '';
+    parts.forEach((p, i) => { h += i % 2 ? `<input data-b="${p}" aria-label="空格 ${+p + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(${+p + 1})">` : hlPy(p); });
+    body.innerHTML = `<div class="fillcode">${h}</div>`;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.blanks.forEach((b, i) => {
+        const inp = body.querySelector(`[data-b="${i}"]`); const v = inp.value.trim();
+        let ok, why;
+        if (b.check) ({ ok, why } = b.check(v));
+        else { ok = b.a.includes(v); why = ok ? b.why : ((b.wrong && b.wrong[v]) || (v ? `這不是合適的答案。${b.why}` : '未填寫。')); }
+        inp.classList.toggle('cok', ok); inp.classList.toggle('cno', !ok); inp.readOnly = true;
+        if (!ok) allOk = false;
+        notes.push(`<li>空格 (${i + 1})：${ok ? '✔' : '✘'} ${esc(why)}${ok ? '' : `　參考答案：<code>${esc(b.model)}</code>`}</li>`);
+      });
+      finish(allOk, `<ul>${notes.join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'find') {
+    let pick = null;
+    body.innerHTML = `<ul class="linepick">${q.lines.map((l, i) => `<li><button data-i="${i}" aria-pressed="false"><span class="ln">${i + 1}</span><span class="flag"></span><code>${hlPy(l.c)}</code></button></li>`).join('')}</ul>`;
+    body.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('li', body).forEach((li, i) => li.classList.toggle('sel', i === pick)); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先點選一行。</div></div>'; return; }
+      const ci = q.lines.findIndex(l => l.ok), ok = pick === ci;
+      $$('li', body).forEach((li, i) => { li.classList.remove('sel'); if (i === ci) li.classList.add('r-ok'); else if (i === pick) li.classList.add('r-no'); });
+      finish(ok, ok ? `<p>第 ${ci + 1} 行：${esc(q.lines[ci].why)}</p>` : `<p><b>你選了第 ${pick + 1} 行：</b>${esc(q.lines[pick].why)}</p><p><b>出錯的是第 ${ci + 1} 行：</b>${esc(q.lines[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'parsons') {
+    const order = shuffleNot(q.lines.map((l, i) => i), q.id.length * 97 + num * 31);
+    const ul = el('ol', 'parsons'); ul.setAttribute('aria-label', '可排列的程式碼');
+    order.forEach(i => {
+      const li = el('li', '', `<span class="grip" aria-hidden="true">☰</span><code>${hlPy(q.lines[i].c)}</code><span class="mv"><button type="button" data-m="-1" aria-label="上移">▲</button><button type="button" data-m="1" aria-label="下移">▼</button></span>`);
+      li.dataset.i = i; ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    const clearMarks = () => $$('li', ul).forEach(li => li.classList.remove('pok', 'pno'));
+    ul.addEventListener('click', e => {
+      const b = e.target.closest('button[data-m]'); if (!b || submit.disabled) return;
+      const li = b.closest('li'); clearMarks();
+      if (b.dataset.m === '-1' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (b.dataset.m === '1' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      b.focus();
+    });
+    let drag = null;
+    ul.addEventListener('pointerdown', e => {
+      const g = e.target.closest('.grip'); if (!g || submit.disabled) return;
+      drag = g.closest('li'); drag.classList.add('dragging'); clearMarks(); e.preventDefault();
+      try { ul.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    ul.addEventListener('pointermove', e => {
+      if (!drag) return; e.preventDefault();
+      const items = $$('li', ul).filter(li => li !== drag);
+      let target = null;
+      for (const li of items) { const r = li.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { target = li; break; } }
+      if (target) { if (drag.nextElementSibling !== target) ul.insertBefore(drag, target); } else if (ul.lastElementChild !== drag) ul.appendChild(drag);
+    });
+    const endDrag = e => { if (!drag) return; drag.classList.remove('dragging'); drag = null; try { ul.releasePointerCapture(e.pointerId); } catch (er) {} };
+    ul.addEventListener('pointerup', endDrag); ul.addEventListener('pointercancel', endDrag);
+    submit.addEventListener('click', () => {
+      const cur = $$('li', ul).map(li => +li.dataset.i); let first = -1;
+      $$('li', ul).forEach((li, pos) => { const ok = cur[pos] === pos; li.classList.toggle('pok', ok); li.classList.toggle('pno', !ok); if (!ok && first < 0) first = pos; });
+      const ok = first < 0;
+      finish(ok, ok ? '<p>次序完全正確！</p>' : `<p>第一個放錯的位置是第 ${first + 1} 行：這裏應該是 <code>${esc(q.lines[first].c.trim())}</code>——${esc(q.lines[first].why)}</p><p>你放在這裏的 <code>${esc(q.lines[cur[first]].c.trim())}</code>：${esc(q.lines[cur[first]].why)}</p><div class="boxtitle">正確次序</div>${codeBlock(q.lines.map(l => l.c).join('\n'))}`);
+    });
+  }
+  return card;
+}
+function renderDrill(sec) {
+  const S = SECTIONS.find(s => s.id === sec), box = $('#drill' + sec);
+  box.innerHTML = `<div class="dh"><span class="tag" style="font-family:var(--stencil);background:var(--yellow);color:var(--ink);padding:0 .45em">PRACTICE</span><h3>${S.name} · 練習</h3><div class="score"></div><button class="btn alt" data-reset="${sec}">重做本節</button></div><div class="qs"></div>`;
+  const qs = box.querySelector('.qs');
+  let num = QUESTIONS.findIndex(q => q.sec === sec);
+  secQs(sec).forEach(q => qs.appendChild(renderQuestion(q, ++num)));
+  box.querySelector('[data-reset]').addEventListener('click', () => {
+    secQs(sec).forEach(q => delete QSTATE.results[q.id]); store.set('results', QSTATE.results); renderDrill(sec); updateScores();
+  });
+}
+function renderReport() {
+  const box = $('#reportCards'); if (!box) return;
+  let tot = 0, all = 0, weakest = null;
+  box.innerHTML = SECTIONS.map(S => {
+    const n = secQs(S.id).length, sc = secScore(S.id), done = secQs(S.id).filter(q => q.id in QSTATE.results).length, best = QSTATE.best[S.id] || 0;
+    tot += sc; all += n; const ratio = done ? sc / done : 1;
+    if (done && (!weakest || ratio < weakest.r)) weakest = { r: ratio, S };
+    return `<div class="manifest"><div class="hint">賽段紀錄 · ${S.name}</div><div class="big">${sc}<span style="font-size:1.2rem"> / ${n}</span></div>
+      <div class="bar2" role="img" aria-label="得分比例"><i style="width:${n ? sc / n * 100 : 0}%"></i></div>
+      <div>已作答 ${done} / ${n} ｜ 最佳紀錄 ${best} / ${n}</div><a href="${S.anchor}">重溫本節 →</a></div>`;
+  }).join('');
+  const t = $('#reportTotal');
+  if (t) t.innerHTML = `全章得分：<b>${tot} / ${all}</b>。` + (weakest && weakest.r < .8 ? ` 建議重溫：<a href="${weakest.S.anchor}">${weakest.S.name}</a>。` : (tot === all ? ' 全部答對，衝線奪冠！' : ''));
+}
+
+function renderMapping() {
+  $('#mapTable').innerHTML = `<thead><tr><th>課本重點</th><th>對應的互動</th><th>對應的練習</th></tr></thead><tbody>${MAPPING.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ================= 啟動 ================= */
+function safe(fn, name) { try { fn(); } catch (e) { console.error('初始化失敗：' + name, e); } }
+document.addEventListener('DOMContentLoaded', () => {
+  const il = document.getElementById('indexLink'); if (il) il.href = CONFIG.INDEX_URL;
+  $('#sndBtn').addEventListener('click', e => { Sound.on = !Sound.on; e.currentTarget.setAttribute('aria-pressed', Sound.on); e.currentTarget.textContent = Sound.on ? '🔊 音效：開' : '🔇 音效：關'; if (Sound.on) Sound.ok(); });
+  const big = store.get('big', false); if (big) { document.body.classList.add('big'); $('#bigBtn').setAttribute('aria-pressed', 'true'); }
+  $('#bigBtn').addEventListener('click', e => { const on = document.body.classList.toggle('big'); e.currentTarget.setAttribute('aria-pressed', on); store.set('big', on); });
+  safe(initDup, 'dup'); safe(initLoop, 'loop'); safe(initRace8, 'race'); safe(initGrowth8, 'growth');
+  safe(initLu, 'lu'); safe(initLuStep, 'lustep'); safe(initSm, 'sm'); safe(initSs, 'ss'); safe(initSc, 'sc'); safe(initTb, 'tb'); safe(initWr, 'wr');
+  safe(() => SECTIONS.forEach(S => renderDrill(S.id)), 'drills');
+  safe(updateScores, 'scores'); safe(renderMapping, 'mapping');
+  $('#clearAll').addEventListener('click', () => { store.clear(); QSTATE.results = {}; QSTATE.best = {}; SECTIONS.forEach(S => renderDrill(S.id)); updateScores(); });
+  // 倉區切換（一次只顯示一節）
+  const show = (id, scroll) => {
+    if (!['s81', 's82', 's83', 's84', 's85'].includes(id)) id = 's81';
+    $$('.sec').forEach(x => x.classList.toggle('on', x.id === id));
+    $$('.zone').forEach(z => z.setAttribute('aria-current', z.dataset.go === id ? 'true' : 'false'));
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (scroll) window.scrollTo({ top: $('.zones').offsetTop, behavior: REDUCED ? 'auto' : 'smooth' });
+  };
+  $$('.zone').forEach(z => z.addEventListener('click', () => show(z.dataset.go, true)));
+  $$('.chips [data-jump]').forEach(c => c.addEventListener('click', () => { const t = document.getElementById(c.dataset.jump); if (t) t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#s8"]'); if (a) { e.preventDefault(); show(a.getAttribute('href').slice(1), true); } });
+  show((location.hash || '#s81').slice(1).split('-')[0], false);
+});
+<\/script>
+</body>
+</html>
+
+</script>
 
 <script>
 const CONFIG = {
@@ -12054,7 +13792,7 @@ const CHAPTERS = [
   { id: 'ch5', no: 5, name: '檢索算法', theme: '深海聲納', ready: true },
   { id: 'ch6', no: 6, name: '數據結構', theme: '鐵路調度中心', ready: true },
   { id: 'ch7', no: 7, name: '排序算法與數據合併技巧', theme: '木琴音樂工作坊', ready: true },
-  { id: 'ch8', no: 8, name: '分析及選擇算法', ready: false },
+  { id: 'ch8', no: 8, name: '分析及選擇算法', theme: '算法賽車場', ready: true },
   { id: 'ch9', no: 9, name: '編程在日常生活中的應用', ready: false },
   { id: 'ex', no: 0, name: '綜合練習', ready: false }
 ];
