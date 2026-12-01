@@ -15472,6 +15472,1274 @@ document.addEventListener('DOMContentLoaded', () => {
 </html>
 
 </script>
+<script type="text/x-chapter" id="src-ex">
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修 C 綜合練習 · 密室逃脫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --floor:#ece4d4; --floor-dot:#d8cbb2; --paper:#fbf6ea; --paper2:#f2e9d6;
+  --ink:#201a14; --ink2:#5a4c3c; --steel:#201a14; --steel2:#4a3d30;
+  --yellow:#e8b84a; --yellow-soft:#f8e7bd; --orange:#a4262c; --ok:#1d6b3c; --bad:#a4262c;
+  --card:#efe4cd; --card-dark:#201a14; --code:#1b1712; --codefg:#f3ead8; --codedim:#a8987f;
+  --brass:#b8892b; --wall:#2b241d;
+  --mono:"IBM Plex Mono",Consolas,Menlo,"Courier New",monospace;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+  --type:"Special Elite","Courier New",monospace;
+  --stencil:"Special Elite","Courier New",monospace;
+  --fs-scale:1;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font-size:calc(clamp(16px, .6vw + 10.5px, 23px) * var(--fs-scale)); scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; color:var(--ink); font-family:var(--sans); line-height:1.6; overflow-x:hidden;
+  background-color:var(--floor);
+  background-image:repeating-linear-gradient(180deg, transparent 0 34px, var(--floor-dot) 34px 36px);}
+code,pre,.mono,kbd,samp,textarea.mono,input.mono{font-family:var(--mono); font-variant-ligatures:none; font-feature-settings:"liga" 0,"calt" 0}
+h1,h2,h3,h4{line-height:1.25; margin:.2em 0 .5em}
+a{color:inherit}
+button,input,select,textarea{font:inherit; color:inherit}
+:focus-visible{outline:3px dashed var(--orange); outline-offset:3px}
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.hazard{background:repeating-linear-gradient(-45deg,var(--yellow) 0 14px,var(--ink) 14px 28px)}
+
+/* ===== 系列橫額 ===== */
+.series{background:var(--ink); color:#f3f1ea; font-size:.82rem; display:flex; align-items:center; gap:1rem; padding:.35rem 1rem; flex-wrap:wrap}
+.series a{color:var(--yellow); text-decoration:none; font-weight:700}
+.series a:hover,.series a:focus-visible{text-decoration:underline}
+.series .tools{margin-left:auto; display:flex; gap:.5rem; flex-wrap:wrap}
+.tog{background:transparent; color:#f3f1ea; border:2px solid #77746a; padding:.1rem .6rem; cursor:pointer; font-size:.8rem; min-height:36px}
+.tog[aria-pressed="true"]{border-color:var(--yellow); color:var(--yellow)}
+
+/* ===== 封面 ===== */
+.hero{max-width:1100px; margin:0 auto; padding:1.6rem 1rem .8rem; text-align:center}
+.hero .kicker{font-family:var(--stencil); letter-spacing:.14em; color:var(--ink2); font-size:1rem}
+.hero h1{font-size:clamp(2rem,3.6vw,3.2rem); font-weight:900; margin:.1em 0 .2em; letter-spacing:.06em}
+.hero h1 .plate{display:inline-block; background:var(--yellow); border:3px solid var(--ink); padding:0 .3em; margin-right:.25em}
+.hero p{margin:.2rem auto; max-width:44em; color:var(--ink2)}
+
+/* ===== 分區按鈕 ===== */
+.zones{display:flex; justify-content:center; gap:.8rem; flex-wrap:wrap; padding:.8rem 1rem; position:sticky; top:0; z-index:40; background:var(--floor); border-bottom:3px solid var(--ink)}
+.zone{position:relative; background:var(--paper); border:3px solid var(--ink); padding:.35rem 1rem; cursor:pointer; text-align:left; min-height:52px}
+.zone b{display:block; font-size:1.02rem}
+.zone small{font-family:var(--stencil); letter-spacing:.12em; color:var(--ink2)}
+.zone[aria-current="true"]{background:var(--yellow); box-shadow:4px 4px 0 var(--ink)}
+.zone[aria-current="true"] b::before{content:"▶ "}
+.zone .badge{position:absolute; top:-.75rem; right:-.5rem; background:var(--ink); color:var(--yellow); font-size:.72rem; padding:0 .4rem; font-weight:700; font-family:var(--mono)}
+
+main{max-width:1180px; margin:0 auto; padding:0 1rem 3rem}
+.sec{display:none; scroll-margin-top:6rem}
+.sec.on{display:block}
+.sec-banner{text-align:center; margin:1.4rem 0 .6rem}
+.sec-banner h2{display:inline-block; font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:900; margin:0; border-bottom:6px solid var(--yellow); padding:0 .2em}
+.sec-banner p{margin:.4rem 0 0; color:var(--ink2)}
+.chips{display:flex; justify-content:center; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 1.2rem}
+.chips button{background:transparent; border:2px dashed var(--ink2); padding:.25rem .8rem; cursor:pointer; min-height:42px}
+.chips button:hover{border-style:solid; background:var(--paper)}
+
+/* ===== 每個重點一張卡 ===== */
+.card{background:var(--paper); border:3px solid var(--ink); margin:2rem 0 1.6rem; position:relative; padding:1.5rem 1.2rem 1.1rem; scroll-margin-top:6.5rem; min-width:0}
+.card-tag{position:absolute; top:-1rem; left:1rem; background:var(--yellow); border:3px solid var(--ink); padding:0 .7rem; font-weight:900; font-size:1.02rem}
+.book{border-left:8px solid var(--ink); background:var(--paper2); padding:.45rem .9rem; margin:0 0 1rem}
+.book::before{content:"課本"; display:inline-block; font-size:.75rem; font-weight:900; background:var(--ink); color:#fff; padding:0 .35rem; margin-bottom:.2rem}
+.book ul{margin:.1rem 0 0; padding-left:1.2em}
+.book li{margin:.15rem 0}
+.book table{border-collapse:collapse; margin:.5rem 0 .2rem; font-size:.95rem}
+.book th,.book td{border:2px solid var(--ink); padding:.2rem .6rem; text-align:left; vertical-align:top}
+.book th{background:var(--ink); color:#fff}
+.try{font-weight:900; margin:.2rem 0 .5rem}
+.try::before{content:"試一試 ▸ "; color:var(--ink2)}
+.takeaway{border:2px solid var(--ink); background:#fffdf5; padding:.45rem .8rem; margin-top:1rem; font-weight:700}
+.takeaway::before{content:"重點："; background:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.hint{font-size:.9rem; color:var(--ink2)}
+.ctl{display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem}
+.grid2{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.callout{border:2px solid var(--ink); background:var(--yellow-soft); padding:.5rem .8rem; margin:.6rem 0}
+
+/* 按鈕 */
+.btn{background:var(--yellow); color:var(--ink); border:3px solid var(--ink); padding:.3rem .8rem; min-height:44px; cursor:pointer; font-weight:700; display:inline-flex; align-items:center; gap:.35em; touch-action:manipulation}
+.btn:active{transform:translate(1px,1px)}
+.btn.alt{background:var(--paper)}
+.btn.dark{background:var(--steel); color:#fff}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.chk{display:inline-flex; align-items:center; gap:.4em; border:2px solid var(--ink); padding:.2rem .6rem; background:var(--paper); cursor:pointer; min-height:44px}
+.chk input{width:1.2em; height:1.2em; accent-color:var(--ink)}
+.chk.bug{border-style:dashed; background:#f5d2c3}
+.field{display:inline-flex; align-items:center; gap:.4em; flex-wrap:wrap}
+.field input,.field select{border:2px solid var(--ink); background:#fff; padding:.25rem .45rem; min-height:40px; max-width:100%}
+
+/* ===== 程式碼 ===== */
+.codebox{background:var(--code); color:var(--codefg); border:3px solid var(--ink); overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; font-size:.92rem}
+.codetab{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none}
+.codetab td{padding:.08rem .5rem; vertical-align:top; white-space:pre; border-bottom:1px solid #2a2d30}
+.codetab .gut{width:1.6em; text-align:center; color:var(--yellow); font-family:var(--sans); font-weight:900}
+.codetab .ln{width:2.2em; text-align:right; color:var(--codedim); user-select:none}
+.codetab .pc{border-left:2px dashed #555; color:#d9d6c8}
+.codetab tr.cur td{background:var(--yellow); color:var(--ink)}
+.codetab tr.cur td *{color:var(--ink)!important}
+.codetab tr.cur .ln{color:var(--ink); font-weight:700}
+.codetab tr.err td{background:#f3c7b4; color:var(--ink); text-decoration:underline wavy var(--bad)}
+.codetab tr.err td *{color:var(--ink)!important}
+.codetab tr.err .gut{text-decoration:none}
+.codetab th{font-family:var(--sans); font-size:.8rem; text-align:left; color:var(--yellow); padding:.2rem .5rem; border-bottom:2px solid #555; font-weight:700}
+.k{color:#ffcc66; font-weight:600}.b{color:#8fd3ff}.s{color:#b6e39a}.c{color:#a5a39a; font-style:italic}.n{color:#ffa98a}.cn{color:#ffd8f0; text-decoration:underline dotted}
+.pk{color:#ffcc66; font-weight:600}.arr{color:#fff; font-weight:700; font-family:var(--sans); font-size:1.1em}
+.pre{margin:0; padding:.6rem .8rem; white-space:pre; overflow-x:auto}
+
+/* ===== 逐步執行器 ===== */
+.stepper{min-width:0}
+.st-grid{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:1rem; align-items:start}
+.st-codehead{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.3rem; flex-wrap:wrap}
+.st-codehead b{font-size:.95rem}
+.viewsw{display:none}
+.stepper.novars .st-grid{grid-template-columns:minmax(0,1fr)}
+.stepper.novars .console{min-height:2.4rem}
+.st-side{display:flex; flex-direction:column; gap:.8rem; min-width:0}
+.vars{display:flex; flex-wrap:wrap; gap:.55rem; min-height:4.2rem; align-content:flex-start}
+.vars .empty{color:var(--ink2); font-size:.9rem}
+.crate{border:3px solid var(--card-dark); background:var(--card); min-width:5.5rem; max-width:100%; position:relative; padding:0 .55rem .35rem; box-shadow:2px 2px 0 rgba(0,0,0,.3)}
+.crate .lbl{margin:-2px -.55rem .2rem; background:#fffdf5; border:2px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; font-size:.78rem; padding:0 .35rem; white-space:nowrap; font-weight:600; overflow-wrap:normal}
+.crate .val{font-family:var(--mono); font-variant-ligatures:none; font-size:1.05rem; font-weight:600; word-break:break-all; color:var(--ink)}
+.crate.chg{outline:3px solid var(--ink); outline-offset:2px}
+.crate.chg::after{content:"★ 剛更新"; position:absolute; right:-.3rem; bottom:-1.05rem; font-size:.7rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; font-weight:700}
+.crate.anim{animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-10px)} to{transform:none}}
+.console{background:#0f1011; color:#e8e6df; border:3px solid var(--ink); font-family:var(--mono); font-variant-ligatures:none; padding:.4rem .6rem; min-height:3.2rem; font-size:.95rem; white-space:pre-wrap; word-break:break-all}
+.console .pr{color:var(--yellow)}
+.console .er{color:#ffb4a0; font-weight:600}
+.console .new{text-decoration:underline; text-decoration-color:var(--yellow); text-underline-offset:3px}
+.boxtitle{font-weight:900; font-size:.92rem; display:flex; align-items:center; gap:.4rem; margin-bottom:.25rem}
+.note{border:3px solid var(--ink); background:#fffdf5; padding:.5rem .8rem; margin:.8rem 0 .6rem; min-height:2.8rem; display:flex; gap:.6rem}
+.note::before{content:"解說"; font-weight:900; background:var(--ink); color:var(--yellow); padding:0 .4rem; height:fit-content; white-space:nowrap}
+.note.err{background:#f6d7ca; border-style:dashed}
+.note.err::before{content:"✘ 錯誤"}
+.ctrl{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.ctrl .cnt{font-family:var(--mono); font-variant-ligatures:none; font-weight:600; padding:0 .4rem; border:2px solid var(--ink); background:#fff; min-height:44px; display:flex; align-items:center}
+.ctrl label{display:inline-flex; align-items:center; gap:.3rem; font-size:.9rem}
+.ctrl input[type=range]{width:7rem; accent-color:var(--ink)}
+.trace-wrap{overflow-x:auto; margin-top:.5rem; border:2px solid var(--ink); background:#fff; max-height:20rem; overflow-y:auto}
+details.trace-box{margin-top:.8rem}
+details.trace-box > summary{cursor:pointer; font-weight:900; padding:.3rem 0; list-style:none}
+details.trace-box > summary::before{content:"▶ "} details.trace-box[open] > summary::before{content:"▼ "}
+.trace{border-collapse:collapse; width:100%; font-family:var(--mono); font-variant-ligatures:none; font-size:.9rem}
+.trace th{position:sticky; top:0; background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.3rem .5rem; text-align:center; font-size:.82rem; white-space:nowrap}
+.trace td{border:1px solid #9a968a; padding:.2rem .5rem; text-align:center; white-space:nowrap}
+.trace tr.cur td{background:var(--yellow-soft); font-weight:700; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink)}
+.trace tr.cur td:first-child::before{content:"▶ "}
+.trace tr.fut{display:none}
+.trace td.er{color:var(--bad); font-weight:700}
+.predict{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem .8rem; margin-bottom:.8rem}
+.predict .q{font-weight:900; margin-bottom:.4rem}
+.predict .q::before{content:"① 先預測 "; background:var(--ink); color:var(--yellow); padding:0 .35rem; margin-right:.3rem}
+.predict .opts{display:flex; flex-wrap:wrap; gap:.5rem}
+.opt{border:2px solid var(--ink); background:#fff; padding:.3rem .7rem; cursor:pointer; min-height:44px; text-align:left; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap}
+.opt[aria-pressed="true"]{background:var(--ink); color:var(--yellow)}
+.opt[aria-pressed="true"]::before{content:"☛ "}
+.verdict{margin-top:.5rem; font-weight:700}
+.verdict.ok::before{content:"✔ "; } .verdict.no::before{content:"✘ "}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.stamp{display:inline-block; border:3px solid currentColor; padding:.05rem .5rem; font-weight:900; transform:rotate(-2deg); letter-spacing:.05em}
+.stamp.ok{color:var(--ok)} .stamp.no{color:var(--bad); border-style:dashed}
+
+/* ===== 重構工作台 ===== */
+.refopts{display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 .7rem}
+.shipcheck{display:grid; grid-template-columns:repeat(3,minmax(0,auto)); gap:.6rem; align-items:center; border:3px solid var(--ink); background:#fff; padding:.5rem .8rem; margin:.6rem 0}
+.shipcheck .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.25rem; font-weight:700; border:2px solid var(--ink); padding:.1rem .6rem; background:var(--paper)}
+.meter{display:flex; gap:3px; align-items:center}
+.meter i{width:1.1rem; height:1.1rem; border:2px solid var(--ink); display:inline-block}
+.meter i.on{background:var(--ink)}
+
+/* ===== 整理前後 ===== */
+.ba{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ba h4{margin:0 0 .3rem; font-size:1rem}
+.steps-list{list-style:none; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.4rem}
+.steps-list li{border:2px solid var(--ink2); padding:.1rem .6rem; font-size:.92rem; background:#fff}
+.steps-list li.done{border-color:var(--ink); background:var(--ink); color:var(--yellow)}
+.steps-list li.done::before{content:"✔ "}
+.steps-list li.now{outline:3px solid var(--yellow); outline-offset:1px}
+.result{display:flex; flex-wrap:wrap; gap:1rem; align-items:center; border:2px solid var(--ink); background:#fff; padding:.5rem .8rem; margin-top:.8rem}
+.result .out{font-family:var(--mono); font-variant-ligatures:none; font-size:1.2rem; font-weight:700; border:2px solid var(--ink); padding:0 .6rem; background:var(--paper)}
+.chg-line{background:rgba(242,194,20,.28); box-shadow:-6px 0 0 var(--yellow)}
+.cmt{border:2px solid var(--ink); background:#fff; padding:.6rem .8rem; margin:.6rem 0}
+.cmt .copts{display:grid; gap:.4rem; margin-top:.4rem}
+.cmt .why{margin-top:.4rem; font-weight:700}
+.cmt .why.ok{color:var(--ok)} .cmt .why.no{color:var(--bad)}
+.cmt .why.ok::before{content:"✔ "} .cmt .why.no::before{content:"✘ "}
+/* ===== 標籤機 ===== */
+.labeler{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.ship-label{background:#fffdf5; border:3px solid var(--ink); padding:.6rem .8rem; clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.ship-label .bar{height:26px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px); margin:.3rem 0}
+.ship-label input{width:100%; font-size:1.3rem; padding:.3rem .5rem; border:3px solid var(--ink)}
+.checks{list-style:none; padding:0; margin:.5rem 0}
+.checks li{padding:.25rem .3rem .25rem 2.1rem; position:relative; border-bottom:1px dashed #a8a395}
+.checks li::before{position:absolute; left:.2rem; top:.2rem; font-weight:900; width:1.5rem; text-align:center; border:2px solid var(--ink); line-height:1.25}
+.checks li.ok::before{content:"✔"; background:var(--ink); color:#fff}
+.checks li.no::before{content:"✘"; background:#fff; color:var(--bad); border-style:dashed}
+.checks li.na::before{content:"–"}
+.pyreact{border:2px solid var(--ink); background:var(--code); color:var(--codefg); padding:.4rem .6rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre-wrap; word-break:break-all}
+
+/* ===== 風格巡倉 / 找錯 ===== */
+.linepick{list-style:none; margin:0; padding:0; background:var(--code); border:3px solid var(--ink)}
+.linepick li{display:flex; align-items:stretch; border-bottom:1px solid #2e3134}
+.linepick button{flex:1; text-align:left; background:transparent; color:var(--codefg); border:0; padding:.25rem .5rem; cursor:pointer; white-space:pre; overflow-x:auto; font-family:var(--mono); font-variant-ligatures:none; min-height:40px; display:flex; gap:.6rem; align-items:center}
+.linepick .ln{color:var(--codedim); width:1.8em; text-align:right; flex:0 0 auto}
+.linepick .flag{flex:0 0 auto; width:4.6rem; font-family:var(--sans); font-size:.78rem; font-weight:900; text-align:center}
+.linepick li.sel button{background:#3a3016; box-shadow:inset 6px 0 0 var(--yellow)}
+.linepick li.sel .flag::before{content:"⚑ 已標記"; color:var(--yellow)}
+.linepick li.r-ok .flag::before{content:"✔ 正確"!important; color:#9fe0a8}
+.linepick li.r-no .flag::before{content:"✘ 判斷錯"!important; color:#ffb4a0}
+.linepick li.r-ok button,.linepick li.r-no button{box-shadow:none}
+.explist{list-style:none; padding:0; margin:.6rem 0 0}
+.explist li{border:2px solid var(--ink); background:#fff; padding:.35rem .6rem; margin:.35rem 0}
+.explist li b.badtag{background:var(--ink); color:var(--yellow); padding:0 .3rem; margin-right:.3rem}
+.explist li b.goodtag{border:2px solid var(--ink); padding:0 .3rem; margin-right:.3rem}
+
+/* ===== 貨格 ===== */
+.yard{border:3px dashed var(--ink); background:var(--paper2); padding:.6rem; display:flex; flex-wrap:wrap; gap:.6rem; min-height:4.5rem}
+.parcel{border:3px solid var(--card-dark); background:var(--card); padding:.35rem .6rem .4rem; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; max-width:20rem; position:relative; box-shadow:2px 2px 0 rgba(0,0,0,.3); font-weight:700; font-size:.95rem}
+.parcel small{display:block; font-weight:400; font-family:var(--mono); font-variant-ligatures:none; font-size:.8rem}
+.parcel.sel{outline:4px solid var(--ink); outline-offset:2px}
+.parcel.sel::after{content:"已選取"; position:absolute; top:-.9rem; right:.3rem; background:var(--ink); color:var(--yellow); font-size:.7rem; padding:0 .3rem}
+.parcel.done{cursor:default; background:#d9c49d; border-style:solid}
+.parcel.done::before{content:"✔ "; font-weight:900}
+.parcel.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ghost{position:fixed; pointer-events:none; z-index:999; opacity:.92; transform:rotate(-3deg)}
+.racks{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,1.3fr); gap:.8rem; margin-top:.8rem}
+.rack{border:4px solid var(--steel); border-top-width:10px; background:linear-gradient(#bdb8aa,#bdb8aa) bottom/100% 6px no-repeat, var(--paper2); padding:.4rem .4rem .8rem}
+.rack h4{margin:0 0 .4rem; font-size:.95rem; background:var(--steel); color:#fff; padding:.1rem .4rem; display:inline-block}
+.slots{display:grid; grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr)); gap:.45rem}
+.slot{border:3px dashed var(--ink2); min-height:5.2rem; background:#ece8dc; padding:.3rem; display:flex; flex-direction:column; gap:.3rem; cursor:pointer; position:relative}
+.slot .sname{font-weight:900; font-size:.95rem}
+.slot .sname i{font-style:normal; font-family:var(--mono); font-variant-ligatures:none; font-size:.75rem; font-weight:400; display:block}
+.slot.hov{border-style:solid; background:var(--yellow-soft)}
+.slot.ready{border-color:var(--ink)}
+.slot .parcel{font-size:.78rem; padding:.2rem .4rem; max-width:none}
+
+/* ===== 堆疊 / 隊列 ===== */
+.sq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem}
+.stackviz{display:flex; flex-direction:column-reverse; align-items:center; gap:4px; min-height:13rem; border:3px solid var(--ink); border-top:0; background:var(--paper2); padding:.4rem; justify-content:flex-start}
+.pallet{width:70%; text-align:center; background:var(--card); border:3px solid var(--card-dark); font-weight:900; padding:.15rem; position:relative}
+.pallet.top::after{content:"◀ 頂 (top)"; position:absolute; left:100%; margin-left:.4rem; white-space:nowrap; font-size:.8rem; background:var(--ink); color:var(--yellow); padding:0 .3rem}
+.queueviz{display:flex; gap:6px; align-items:center; min-height:5.5rem; border:3px solid var(--ink); background:var(--paper2); padding:.4rem; overflow-x:auto}
+.truck{flex:0 0 auto; border:3px solid var(--ink); background:#fff; padding:.2rem .5rem; font-weight:700; position:relative; margin-top:1.2rem}
+.truck .pos{position:absolute; top:-1.3rem; left:0; font-size:.72rem; background:var(--ink); color:var(--yellow); padding:0 .3rem; white-space:nowrap}
+.oplog{max-height:9rem; overflow-y:auto; margin-top:.5rem}
+
+/* ===== 作用範圍倉 ===== */
+.scope{border:3px solid var(--ink); background:#fff; padding:.6rem; margin-top:.8rem}
+.board{border:4px double var(--ink); background:#f6eecf; padding:.4rem .6rem .6rem}
+.board h4,.bayx h4,.mainx h4{margin:0 0 .4rem; font-size:.98rem; display:flex; gap:.4rem; flex-wrap:wrap; align-items:center}
+.pin{font-size:.75rem; border:2px solid var(--ink); padding:0 .3rem; font-weight:700; background:#fff}
+.scope-row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:.7rem; margin-top:.7rem}
+.mainx{border:3px solid var(--ink); padding:.5rem; background:var(--paper2); position:relative}
+.bayx{border:4px solid var(--ink); background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.04) 30px 31px), var(--paper2); padding:.5rem; position:relative; min-height:9rem}
+.bayx.closed{background:repeating-linear-gradient(90deg,#9ea3a8 0 6px,#b8bcc0 6px 12px)}
+.bayx.closed .shelf{visibility:hidden}
+.door{font-weight:900; font-size:.8rem; padding:0 .4rem; border:2px solid var(--ink); background:#fff}
+.here{background:var(--ink); color:var(--yellow); font-size:.78rem; padding:0 .4rem; font-weight:900}
+.shelf{display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-start; padding:.3rem 0 .5rem; border-bottom:6px solid var(--steel2); margin-bottom:.4rem; min-height:3.6rem}
+.shelf > .sl{flex:0 0 100%; font-size:.78rem; font-weight:700}
+.crate.g{border-style:double; border-width:5px}
+.crate.p{border-style:dashed}
+.crate.in{animation:boxin .7s ease-out}
+@keyframes boxin{from{transform:translateX(-160%) rotate(-6deg); opacity:.2} to{transform:none; opacity:1}}
+.waybill{border:2px dashed var(--ink); background:#fffdf5; padding:.2rem .5rem; font-family:var(--mono); font-variant-ligatures:none; font-size:.85rem; display:inline-block; margin:.2rem 0}
+.lookup{margin-top:.6rem; border:3px dashed var(--bad); background:#f8e0d6; padding:.4rem .6rem; font-weight:700}
+.legend{display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85rem; margin-top:.5rem}
+.legend span{display:inline-flex; align-items:center; gap:.3rem}
+.legend i{display:inline-block; width:1.6rem; height:1rem; background:var(--card)}
+
+/* ===== 練習 ===== */
+.drill{border:4px solid var(--ink); background:var(--paper); margin:1.6rem 0}
+.drill > .dh{display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; padding:.5rem .9rem; background:var(--steel); color:#fff}
+.drill > .dh h3{margin:0; font-size:1.2rem}
+.score{margin-left:auto; display:flex; gap:.6rem; flex-wrap:wrap; font-weight:700}
+.score span{background:var(--ink); padding:.05rem .5rem; border:2px solid var(--yellow)}
+.qs{padding:.8rem; display:grid; gap:1rem}
+.q{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; min-width:0}
+.q .qh{display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-bottom:.4rem}
+.q .qn{font-family:var(--stencil); font-weight:900; font-size:1.3rem; background:var(--yellow); border:2px solid var(--ink); padding:0 .4rem; line-height:1.3}
+.q .qt{font-size:.8rem; font-weight:700; border:2px solid var(--ink); padding:0 .4rem}
+.q .qstat{margin-left:auto; font-size:.85rem; font-weight:700}
+.q .stem{margin:.2rem 0 .5rem; font-weight:700}
+.q .opts{display:grid; gap:.4rem}
+.q .opt{font-family:var(--sans); width:100%}
+.q .opt.mono{font-family:var(--mono)}
+.q .opt.right{border-width:4px; background:#e1f0e3}
+.q .opt.right::after{content:"  ✔ 正確答案"; font-weight:900; color:var(--ok); font-family:var(--sans)}
+.q .opt.wrong{border-style:dashed; background:#f8e0d6}
+.q .opt.wrong::after{content:"  ✘ 你的選擇"; font-weight:900; color:var(--bad); font-family:var(--sans)}
+.q .acts{display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.6rem}
+.fb{margin-top:.6rem; border-left:8px solid var(--ink); padding:.4rem .7rem; background:var(--paper2)}
+.fb.ok{border-left-style:solid} .fb.no{border-left-style:dashed; background:#f8e6de}
+.fb .vd{font-weight:900}
+.fb.ok .vd{color:var(--ok)} .fb.no .vd{color:var(--bad)}
+.fb.ok .vd::before{content:"✔ "} .fb.no .vd::before{content:"✘ "}
+.tt{border-collapse:collapse; font-family:var(--mono); font-variant-ligatures:none; margin:.4rem 0; max-width:100%}
+.tt-wrap{overflow-x:auto}
+.tt th{background:var(--ink); color:var(--yellow); font-family:var(--sans); padding:.25rem .5rem; font-size:.85rem; white-space:nowrap}
+.tt td{border:2px solid var(--ink); padding:.15rem .3rem; text-align:center}
+.tt td.given{background:var(--paper2)}
+.tt input{width:6.2rem; font-family:var(--mono); font-variant-ligatures:none; text-align:center; border:2px solid var(--ink2); padding:.2rem; min-height:38px; font-size:.95rem}
+.tt input.wide{width:9rem}
+.tt td.cok{background:#e1f0e3} .tt td.cok::after{content:" ✔"; color:var(--ok); font-weight:900}
+.tt td.cno{background:#f8e0d6} .tt td.cno::after{content:" ✘"; color:var(--bad); font-weight:900}
+.fillcode{background:var(--code); color:var(--codefg); border:3px solid var(--ink); padding:.5rem .7rem; font-family:var(--mono); font-variant-ligatures:none; white-space:pre; overflow-x:auto; line-height:2}
+.fillcode input{font-family:var(--mono); font-variant-ligatures:none; background:#fff; color:var(--ink); border:3px solid var(--yellow); width:7.5rem; padding:0 .3rem; font-size:.95rem; min-height:34px}
+.fillcode input.cok{border-color:#7fd08a; border-style:solid; background:#e1f0e3}
+.fillcode input.cno{border-color:#ff9b80; border-style:dashed; background:#f8e0d6}
+.parsons{list-style:none; margin:0; padding:0; border:3px solid var(--ink); background:var(--code)}
+.parsons li{display:flex; align-items:center; gap:.3rem; border-bottom:1px solid #2e3134; color:var(--codefg); background:var(--code); touch-action:none}
+.parsons li.dragging{opacity:.35}
+.parsons li.dropmark{box-shadow:inset 0 4px 0 var(--yellow)}
+.parsons .grip{cursor:grab; padding:.3rem .5rem; color:var(--yellow); font-weight:900; user-select:none; -webkit-user-select:none; min-height:44px; display:flex; align-items:center}
+.parsons code{flex:1; white-space:pre; overflow-x:auto; padding:.2rem 0}
+.parsons .mv{display:flex; gap:2px}
+.parsons .mv button{background:#33373b; color:#fff; border:2px solid #5a6066; width:40px; height:40px; cursor:pointer; font-size:.9rem}
+.parsons li.pok{box-shadow:inset 6px 0 0 #7fd08a} .parsons li.pok code::after{content:"   ✔"; color:#9fe0a8; font-family:var(--sans)}
+.parsons li.pno{box-shadow:inset 6px 0 0 #ff9b80} .parsons li.pno code::after{content:"   ✘ 位置不對"; color:#ffb4a0; font-family:var(--sans)}
+.typed{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center}
+.typed input{font-family:var(--mono); font-variant-ligatures:none; border:3px solid var(--ink); padding:.3rem .5rem; min-height:44px; width:14rem; max-width:100%}
+
+.report{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1rem}
+.manifest{border:3px solid var(--ink); background:#fff; padding:.7rem .9rem; position:relative}
+.manifest .big{font-family:var(--stencil); font-weight:900; font-size:2.6rem; line-height:1}
+.bar2{height:14px; border:2px solid var(--ink); background:#fff; margin:.4rem 0}
+.bar2 i{display:block; height:100%; background:repeating-linear-gradient(-45deg,var(--ink) 0 5px,var(--steel2) 5px 10px)}
+.map{width:100%; border-collapse:collapse; font-size:.92rem}
+.map th,.map td{border:2px solid var(--ink); padding:.3rem .5rem; vertical-align:top; text-align:left}
+.map th{background:var(--ink); color:#fff}
+.map-wrap{overflow-x:auto}
+details.teacher > summary{cursor:pointer; font-weight:900; padding:.5rem .8rem; background:var(--ink); color:var(--yellow); list-style:none}
+details.teacher > summary::before{content:"▶ "} details.teacher[open] > summary::before{content:"▼ "}
+footer{max-width:1180px; margin:0 auto; padding:1rem; font-size:.85rem; color:var(--ink2)}
+
+/* ===== 響應式 ===== */
+@media (max-width: 1100px){
+  .st-grid{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:1 / -1; grid-row:1}
+}
+@media (max-width: 820px){
+  .report,.ba{grid-template-columns:minmax(0,1fr)}
+  .grid2,.labeler,.sq,.scope-row{grid-template-columns:minmax(0,1fr)}
+  .racks{grid-template-columns:minmax(0,1fr)}
+  .racks .rack:nth-child(2){grid-column:auto; grid-row:auto}
+  .viewsw{display:inline-flex}
+  .codetab.only-py .pc,.codetab.only-py th.pch{display:none}
+  .codetab.only-pc .py,.codetab.only-pc th.pyh{display:none}
+  
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+body.big{--fs-scale:1.15}
+
+/* ===== 綜合練習：密室逃脫 ===== */
+.hero{background:var(--wall); color:#f3ead8; border:4px solid #000; border-radius:4px; padding:1.2rem 1.4rem; margin-top:1rem; box-shadow:inset 0 0 0 3px var(--brass)}
+.hero p{color:#f3ead8} .hero b{color:var(--yellow)}
+.hero .kicker{font-family:var(--type); letter-spacing:.18em; color:var(--yellow)}
+.hero h1 .plate{background:transparent; color:#fff; border:3px solid var(--brass); padding:.05em .6em; font-family:var(--type)}
+.hero h1 .plate::before{content:"🗝 "}
+.zones{background:var(--wall); border-bottom:6px solid var(--brass); padding:.8rem .5rem; position:static}
+.zones{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.5rem}
+.zone{border-radius:40% 40% 4px 4px / 22% 22% 4px 4px; border:3px solid #000; background:#6b4a2b; color:#fff; min-height:5.4rem; text-align:center; padding:.7rem .3rem .4rem; position:relative; box-shadow:inset 0 0 0 3px var(--brass)}
+.zone b{font-size:.92rem; display:block} .zone small{font-family:var(--type); color:var(--yellow); display:block; margin-top:.15rem}
+.zone .lock{display:block; font-size:1.2rem; line-height:1.2}
+.zone.open{background:#f3ead8; color:var(--ink)} .zone.open small{color:var(--ink2)}
+.zone[aria-current="true"]{outline:4px dashed var(--yellow); outline-offset:2px}
+.zone .badge{position:absolute; top:-.55rem; right:-.3rem}
+.sec-banner h2{font-family:var(--type); border-bottom:3px double var(--ink)}
+.card{border-radius:4px; border-color:var(--ink); background:var(--paper)}
+.card-tag{background:var(--ink); color:var(--yellow); border-color:var(--ink); font-family:var(--type)}
+.book{border-left-color:var(--brass)} .book::before{background:var(--brass)}
+.btn{border-radius:3px} .btn.dark{background:var(--ink)}
+.drill{border-radius:4px; overflow:hidden; border-color:#000} .drill > .dh{background:var(--wall)}
+.q .stem{white-space:pre-line}
+.roomhead{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:1rem; align-items:center}
+.roomhead .door{font-size:3rem; line-height:1}
+.roomhead .status{font-weight:900; border:3px solid var(--ink); padding:.3rem .6rem; background:#fff; text-align:center; min-width:9rem}
+.roomhead .status.open{background:var(--yellow)}
+.keyrow{display:flex; flex-wrap:wrap; gap:.35rem; margin:.4rem 0}
+.keyrow span{width:2.4rem; height:2.8rem; display:grid; place-items:center; border:3px solid var(--ink); background:#fff; font-family:var(--type); font-size:1.4rem; font-weight:900}
+.keyrow span.got{background:var(--yellow)}
+.keyrow span small{display:block; font-size:.6rem; font-family:var(--sans); line-height:1}
+.ana{border-collapse:collapse; width:100%}
+.ana th,.ana td{border:2px solid var(--ink); padding:.3rem .5rem; text-align:center; vertical-align:middle}
+.ana th{background:var(--ink); color:#fff}
+.ana td.l{text-align:left}
+.ana .lv{font-weight:900; white-space:nowrap}
+.ana .bar2{min-width:6rem}
+.recs{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.6rem}
+.exitdoor{font-size:4rem; text-align:center; line-height:1}
+@media (max-width: 900px){ .zones{grid-template-columns:repeat(3,minmax(0,1fr))} .roomhead{grid-template-columns:minmax(0,1fr)} .roomhead .door{display:none} }
+@media (max-width: 520px){ .zones{grid-template-columns:repeat(2,minmax(0,1fr))} }
+</style>
+</head><body>
+<div class="series" role="banner">
+  <span>綜合練習 · 密室逃脫</span>
+  <span class="tools">
+    <button class="tog" id="sndBtn" aria-pressed="false">🔇 音效：關</button>
+    <button class="tog" id="bigBtn" aria-pressed="false">A+ 放大字體</button>
+  </span>
+</div>
+
+<header class="hero">
+  <div class="kicker">ESCAPE ROOM · 選修 C 第 1 至 9 章</div>
+  <h1><span class="plate">算法大樓密室逃脫</span></h1>
+  <p>你被困在算法大樓。九個房間各有一道鎖，每個房間對應一章。<b>解開房間內全部謎題</b>（答錯可以再試），門便會打開，並給你一個密碼數字。集齊九個數字，便能打開<b>出口</b>，看到各章的強弱分析。</p>
+  <p>題型模仿 DSE 卷二選修 C：追蹤表、找錯、程式碼填空、排列程式碼、預測輸出及情境題。<b>得分只計第一次作答</b>，所以先想清楚才提交。</p>
+  <div class="keyrow" id="heroKeys" aria-label="已取得的密碼"></div>
+</header>
+
+<nav class="zones" id="doors" aria-label="房間"></nav>
+
+<main id="rooms">
+  <section class="sec" id="exit">
+    <div class="sec-banner"><h2>🚪 出口</h2><p>集齊九個密碼數字，便能離開算法大樓</p></div>
+    <article class="card">
+      <div class="card-tag">密碼鎖</div>
+      <div class="exitdoor" id="exitDoor">🔒</div>
+      <div class="keyrow" id="exitKeys" style="justify-content:center"></div>
+      <div class="callout" id="exitNote"></div>
+    </article>
+    <article class="card" id="anaCard">
+      <div class="card-tag">各章強弱分析（按第一次作答計算）</div>
+      <div style="overflow-x:auto"><table class="ana" id="anaTable"></table></div>
+      <div class="callout" id="anaNote"></div>
+      <div class="recs" id="anaRecs"></div>
+    </article>
+    <section class="card" id="report">
+      <div class="card-tag">✔ 逃脫紀錄</div>
+      <div class="report" id="reportCards"></div>
+      <div class="ctl" style="margin-top:.8rem"><span class="hint" id="reportTotal"></span><button class="btn alt" id="clearAll" style="margin-left:auto">清除本裝置上的紀錄</button></div>
+      <details class="teacher" style="margin-top:1rem">
+        <summary>教師用：各房間對應的章節重點</summary>
+        <div class="map-wrap" style="padding-top:.5rem"><table class="map" id="mapTable"></table></div>
+      </details>
+    </section>
+  </section>
+</main>
+<footer>算法大樓密室逃脫 · DSE ICT 選修單元 C 綜合練習 · 呂Sir 的 ICT 互動課件</footer>
+<script>
+const CONFIG = { INDEX_URL: "./", STORAGE_KEY: "electiveC-ex-progress-v1" };
+const ROOMS = [
+  { no: 1, ch: '專業程式設計基礎', theme: '智能物流倉', icon: '📦', key: 3, story: '貨架上的箱子貼着變量名稱。找出哪些變量在哪裏看得見，才能取出鑰匙。' },
+  { no: 2, ch: '控制結構與算法基本組成部分', theme: '程式夜市', icon: '🏮', key: 6, story: '夜市攤檔排成二維陣列。數清楚、加清楚、換清楚。' },
+  { no: 3, ch: '結構化編程與程式質素——測試及偵錯', theme: '程式鑑證科', icon: '🔍', key: 2, story: '案發現場留下一段有問題的程式。用測試數據和追蹤找出疑兇。' },
+  { no: 4, ch: '檔案操作與數據處理', theme: '圖書館檔案室', icon: '🗄', key: 9, story: '卡片抽屜裏的文字檔記錄着線索。逐行讀、拆欄位、小心開檔模式。' },
+  { no: 5, ch: '檢索算法', theme: '深海聲納', icon: '🛰', key: 1, story: '聲納每次把海域減半。追蹤 left、mid、right，找出目標在不在。' },
+  { no: 6, ch: '數據結構', theme: '鐵路調度中心', icon: '🚃', key: 5, story: '堆疊、環形隊列和鏈表的指針都要對得上，列車才能開出。' },
+  { no: 7, ch: '排序算法與數據合併技巧', theme: '木琴音樂工作坊', icon: '🎵', key: 8, story: '木琴的音條亂了次序。排好它們，合併兩隊音條。' },
+  { no: 8, ch: '分析及選擇算法', theme: '算法賽車場', icon: '🏁', key: 4, story: '數清步數、揀對算法——但記住，正確性永遠優先。' },
+  { no: 9, ch: '編程在日常生活中的應用', theme: '智能溫室', icon: '🌱', key: 7, story: '溫室的事件處理程序控制着出口的燈。讓它在正確的時候亮起。' }
+];
+const SECTIONS = ROOMS.map(R => ({ id: String(R.no), name: `房間 ${R.no} · 第 ${R.no} 章`, anchor: '#r' + R.no }));
+const QUESTIONS = [
+  /* ---------- 房間 1 ---------- */
+  { id: 'x1a', sec: '1', type: 'mc', tag: '預測輸出', stem: '以下程式的輸出是甚麼？',
+    code: 'TAX_RATE = 0.1\ndef price_after_tax(price):\n    tax = price * TAX_RATE\n    return price + tax\nprint(price_after_tax(200))\nprint(tax)',
+    options: [
+      { t: '220.0\n接着出現 NameError', ok: 1, why: '第一行輸出 220.0；tax 是函數內的局部變量，在函數外不存在，所以 print(tax) 出現 NameError。' },
+      { t: '220.0\n20.0', why: 'tax 只在函數內有效；函數結束後便不能在外面使用。' },
+      { t: '220\n20', why: '200 * 0.1 得到浮點數，結果是 220.0；而且 print(tax) 會出錯。' },
+      { t: '一開始便出現 NameError', why: 'TAX_RATE 是全程常數，函數內可以讀取，第一行能正常輸出。' }] },
+  { id: 'x1b', sec: '1', type: 'mc', tag: '情境選擇', stem: '程式要記錄「每位學生是否已交功課」。最合適的數據類型是：',
+    options: [
+      { t: '布爾值', ok: 1, why: '只有「已交／未交」兩種情況，用 True／False 最貼切。' },
+      { t: '浮點數', why: '浮點數用於有小數的數值，例如身高。' },
+      { t: '字串 "yes" 或 "no"', why: '可以運作，但容易出現 "Yes"、"YES" 等不一致；布爾值更合適。' },
+      { t: '整數', why: '用 0 和 1 可以，但意思不及布爾值清楚。' }] },
+  { id: 'x1c', sec: '1', type: 'fill', tag: '程式碼填空', stem: '這段程式想把 total 加 5 再輸出 65。完成填空，令函數把結果傳回並更新 total。',
+    code: 'def add_bonus(score):\n    score = score + 5\n    [[0]] score\n\ntotal = 60\ntotal = [[1]]\nprint(total)',
+    blanks: [
+      { a: ['return'], wrong: { 'print': 'print 只會顯示，不會把值傳回給呼叫者。', 'global': '用參數傳入、return 傳回，函數才保持獨立。' }, model: 'return', why: '用 return 把計算結果傳回。' },
+      { a: ['add_bonus(total)'], wrong: { 'add_bonus(score)': '函數外沒有 score；要把 total 傳入。', 'add_bonus': '要加括號和參數才會呼叫函數。', 'score': 'score 是函數的參數，在函數外不存在。' }, model: 'add_bonus(total)', why: '呼叫函數並把傳回值存回 total。' }] },
+
+  /* ---------- 房間 2 ---------- */
+  { id: 'x2a', sec: '2', type: 'trace', tag: '填寫追蹤表', stem: '完成追蹤表（每次處理一個 m 之後 total 和 count 的值），並寫出輸出。',
+    code: 'marks = [[3, 5], [2, 7], [6, 1]]\ntotal = 0\ncount = 0\nfor row in marks:\n    for m in row:\n        if m >= 3:\n            total = total + m\n            count = count + 1\nprint(total, count)',
+    cols: ['m', 'total', 'count'],
+    rows: [
+      { c: [{ g: '3' }, { a: ['3'] }, { a: ['1'] }], why: '3 >= 3，累加及計數。' },
+      { c: [{ g: '5' }, { a: ['8'] }, { a: ['2'] }], why: '5 >= 3。' },
+      { c: [{ g: '2' }, { a: ['8'] }, { a: ['2'] }], why: '2 < 3，不變。' },
+      { c: [{ g: '7' }, { a: ['15'] }, { a: ['3'] }], why: '7 >= 3。' },
+      { c: [{ g: '6' }, { a: ['21'] }, { a: ['4'] }], why: '6 >= 3。' },
+      { c: [{ g: '1' }, { a: ['21'] }, { a: ['4'] }], why: '1 < 3，不變。' }],
+    output: { a: ['21 4'], why: 'print(total, count) 以空格分隔：21 4。' } },
+  { id: 'x2b', sec: '2', type: 'fill', tag: '程式碼填空', stem: '用暫存變量交換 a 和 b 的值。',
+    code: 'temp = [[0]]\na = b\nb = [[1]]',
+    blanks: [
+      { a: ['a'], wrong: { 'b': '先要保存 a 的原值，否則下一行會把它覆蓋。' }, model: 'a', why: '先把 a 的原值存進 temp。' },
+      { a: ['temp'], wrong: { 'a': 'a 已經被改成 b 的值；原值在 temp。', 'b': 'b = b 甚麼也沒有改變。' }, model: 'temp', why: '把保存了的原值放進 b。' }] },
+  { id: 'x2c', sec: '2', type: 'mc', tag: '預測輸出', stem: '以下程式的輸出是甚麼？',
+    code: 'for i in range(2, 11, 3):\n    print(i, end=" ")',
+    options: [
+      { t: '2 5 8 ', ok: 1, why: '由 2 開始，每次加 3；11 不包括在內，下一個是 11，所以停止。' },
+      { t: '2 5 8 11 ', why: 'range 的終止值 11 不包括在內。' },
+      { t: '2 3 4 5 6 7 8 9 10 ', why: '第三個參數 3 是步長。' },
+      { t: '3 6 9 ', why: '起始值是 2，不是 3。' }] },
+
+  /* ---------- 房間 3 ---------- */
+  { id: 'x3a', sec: '3', type: 'mc', tag: '測試數據', stem: '有效分數是 0 至 100 的整數。測試數據 100 屬於：',
+    options: [
+      { t: '邊界數據', ok: 1, why: '100 剛好在有效範圍的邊界上，最容易揭露 < 和 <= 的錯誤。' },
+      { t: '正常數據', why: '正常數據是範圍內一般的值，例如 65。' },
+      { t: '特殊數據', why: '特殊數據是無效或意料之外的輸入，例如 -5、"abc"。' },
+      { t: '不需要測試', why: '邊界值是最重要的測試數據之一。' }] },
+  { id: 'x3b', sec: '3', type: 'find', tag: '找錯', stem: 'average([4, 6, 8]) 應傳回 6.0，卻傳回 4.666…。點選出錯的一行。',
+    lines: [
+      { c: 'def average(nums):', why: '函數定義正確。' },
+      { c: '    total = 0', why: '累加器由 0 開始，正確。' },
+      { c: '    for i in range(1, len(nums)):', ok: 1, why: '由索引 1 開始，漏掉了 nums[0]（差一錯誤）。應為 range(len(nums))。' },
+      { c: '        total = total + nums[i]', why: '累加的寫法正確。' },
+      { c: '    return total / len(nums)', why: '除以項目數目是正確的；問題在於 total 少加了一個。' }] },
+  { id: 'x3c', sec: '3', type: 'mc', tag: '錯誤種類', stem: 'print(0.1 + 0.2 == 0.3) 輸出 False。原因是：',
+    options: [
+      { t: '數值誤差（捨入誤差）：0.1 和 0.2 不能以二進制準確表示', ok: 1, why: '0.1 + 0.2 實際約為 0.30000000000000004。' },
+      { t: '語法錯誤', why: '程式能執行，沒有語法錯誤。' },
+      { t: '運行錯誤', why: '程式沒有停止，正常輸出了 False。' },
+      { t: '溢出', why: '溢出是數值大得超出可儲存的範圍。' }] },
+
+  /* ---------- 房間 4 ---------- */
+  { id: 'x4a', sec: '4', type: 'trace', tag: '填寫追蹤表', stem: 'marks.txt 的內容如下（共三行）：\nAmy,78\nBen,92\nCat,65\n完成追蹤表，並寫出輸出。',
+    code: 'count = 0\nwith open("marks.txt", "r") as f:\n    for line in f:\n        name, mark = line.strip().split(",")\n        if int(mark) >= 70:\n            count = count + 1\nprint(count)',
+    cols: ['name', 'mark', 'count'],
+    rows: [
+      { c: [{ a: ['Amy', "'Amy'"] }, { a: ['78', "'78'"] }, { a: ['1'] }], why: '"Amy,78" 拆成 "Amy" 和 "78"；78 >= 70。' },
+      { c: [{ a: ['Ben', "'Ben'"] }, { a: ['92', "'92'"] }, { a: ['2'] }], why: '92 >= 70。' },
+      { c: [{ a: ['Cat', "'Cat'"] }, { a: ['65', "'65'"] }, { a: ['2'] }], why: '65 < 70，count 不變。' }],
+    output: { a: ['2'], why: '兩位同學 70 分或以上。' } },
+  { id: 'x4b', sec: '4', type: 'mc', tag: '概念', stem: 'marks.txt 已有三行記錄。執行 open("marks.txt", "w") 並寫入一行新記錄後，檔案會有：',
+    options: [
+      { t: '只有那一行新記錄', ok: 1, why: '"w" 寫入模式會先清空檔案。要在末端加入，應用 "a" 添加模式。' },
+      { t: '原有三行加上新的一行', why: '這是 "a" 添加模式的效果。' },
+      { t: '新記錄插在第一行，原有三行在後面', why: '"w" 不會保留原有內容。' },
+      { t: '出現錯誤，因為檔案已存在', why: '"w" 可以開啟已存在的檔案，但會清空它。' }] },
+  { id: 'x4c', sec: '4', type: 'parsons', tag: '排列程式碼', stem: '用暫存檔策略刪除 Ben 的記錄。排列程式碼（已縮排好）。',
+    lines: [
+      { c: 'import os', why: '要用 os.replace，先匯入模組。' },
+      { c: 'with open("marks.txt", "r") as fin:', why: '開啟原檔讀取。' },
+      { c: '    with open("temp.txt", "w") as fout:', why: '開啟暫存檔寫入。' },
+      { c: '        for line in fin:', why: '逐行讀取。' },
+      { c: '            if not line.startswith("Ben,"):', why: '不是要刪除的記錄才保留。' },
+      { c: '                fout.write(line)', why: '寫入暫存檔。' },
+      { c: 'os.replace("temp.txt", "marks.txt")', why: '兩個檔案都關閉後，用暫存檔取代原檔。' }] },
+
+  /* ---------- 房間 5 ---------- */
+  { id: 'x5a', sec: '5', type: 'trace', tag: '填寫追蹤表', stem: '用對分檢索在 [3, 8, 12, 17, 25, 31, 40] 中找 10。完成每一輪的追蹤表，並寫出輸出。',
+    code: 'def binary_search(nums, target):\n    left = 0\n    right = len(nums) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if nums[mid] == target:\n            return mid\n        elif nums[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nprint(binary_search([3, 8, 12, 17, 25, 31, 40], 10))',
+    cols: ['left', 'right', 'mid', 'nums[mid]'],
+    rows: [
+      { c: [{ g: '0' }, { g: '6' }, { a: ['3'] }, { a: ['17'] }], why: '(0 + 6) // 2 = 3；17 > 10，right = 2。' },
+      { c: [{ g: '0' }, { a: ['2'] }, { a: ['1'] }, { a: ['8'] }], why: '(0 + 2) // 2 = 1；8 < 10，left = 2。' },
+      { c: [{ a: ['2'] }, { g: '2' }, { a: ['2'] }, { a: ['12'] }], why: 'mid = 2；12 > 10，right = 1，left > right，循環結束。' }],
+    output: { a: ['-1'], why: '找不到 10，傳回 -1。' } },
+  { id: 'x5b', sec: '5', type: 'mc', tag: '概念', stem: '使用對分檢索的前提是：',
+    options: [
+      { t: '數據已排序', ok: 1, why: '每次比較 mid 後要丟棄一半，只有已排序的數據才能保證目標不在被丟棄的一半。' },
+      { t: '數據少於 100 個', why: '數據量越大，對分檢索的優勢越明顯。' },
+      { t: '數據中沒有重複值', why: '重複值不影響對分檢索能否使用。' },
+      { t: '目標一定在列表中', why: '找不到時對分檢索會傳回 -1。' }] },
+  { id: 'x5c', sec: '5', type: 'mc', tag: '概念', stem: '在 1000 個已排序的數據中進行對分檢索，最多大約要比較多少次？',
+    options: [
+      { t: '約 10 次', ok: 1, why: '每次減半：2¹⁰ = 1024，所以約 10 次，即 O(log n)。' },
+      { t: '1000 次', why: '這是線性檢索的最壞情況。' },
+      { t: '500 次', why: '對分檢索每次丟棄一半，不是只做一半的比較。' },
+      { t: '1 次', why: '只有剛好在 mid 才一次找到；題目問的是最多。' }] },
+
+  /* ---------- 房間 6 ---------- */
+  { id: 'x6a', sec: '6', type: 'trace', tag: '填寫追蹤表', stem: '完成追蹤表（每行執行後 stack 的內容），並寫出全部輸出（用逗號分隔）。',
+    code: 'stack = []\nstack.append(4)\nstack.append(7)\nprint(stack.pop())\nstack.append(2)\nstack.append(9)\nprint(stack.pop())\nprint(stack[-1])',
+    cols: ['操作', 'stack'], wide: 1,
+    rows: [
+      { c: [{ g: 'append(4)' }, { a: ['[4]'] }], why: '推入 4。' },
+      { c: [{ g: 'append(7)' }, { a: ['[4,7]'] }], why: '推入 7，7 在頂部。' },
+      { c: [{ g: 'pop()' }, { a: ['[4]'] }], why: '彈出頂部的 7 並輸出。' },
+      { c: [{ g: 'append(2)' }, { a: ['[4,2]'] }], why: '推入 2。' },
+      { c: [{ g: 'append(9)' }, { a: ['[4,2,9]'] }], why: '推入 9。' },
+      { c: [{ g: 'pop()' }, { a: ['[4,2]'] }], why: '彈出 9 並輸出。' }],
+    output: { a: ['7,9,2', '7，9，2'], why: '後進先出：先輸出 7、再輸出 9；stack[-1] 只查看頂部的 2，不會移除。' } },
+  { id: 'x6b', sec: '6', type: 'mc', tag: '預測', stem: '一個大小為 5 的環形隊列，rear 目前是 4。加入一個新項目後，rear 會是：',
+    options: [
+      { t: '0', ok: 1, why: '(4 + 1) % 5 = 0：繞回陣列開端，重用前面的空位。' },
+      { t: '5', why: '索引只有 0 至 4，5 超出範圍；環形隊列用模算術繞回。' },
+      { t: '4', why: 'rear 要前進一格。' },
+      { t: '1', why: '(4 + 1) % 5 = 0，不是 1。' }] },
+  { id: 'x6c', sec: '6', type: 'fill', tag: '程式碼填空', stem: '以陣列實現的鏈表：data 和 nxt 兩個陣列。要把新節點 new 插在節點 prev 之後，完成兩行指針更新（次序重要）。',
+    code: 'nxt[new] = nxt[[[0]]]\nnxt[prev] = [[1]]',
+    blanks: [
+      { a: ['prev'], wrong: { 'new': 'nxt[new] = nxt[new] 甚麼也沒做；新節點要接上 prev 原本的下一個。' }, model: 'prev', why: '先令新節點指向 prev 原本的下一個節點。' },
+      { a: ['new'], wrong: { 'prev': 'prev 指向自己會形成環。', '-1': '-1 是空指針，會令後面的節點斷開遺失。' }, model: 'new', why: '再令 prev 指向新節點。若次序調轉，後面的節點會斷開遺失。' }] },
+
+  /* ---------- 房間 7 ---------- */
+  { id: 'x7a', sec: '7', type: 'trace', tag: '填寫追蹤表', stem: '冒泡排序對 [6, 2, 9, 1, 5] 做第一次遍歷。完成每次比較後的追蹤表，並寫出這次遍歷的互換次數。',
+    code: 'nums = [6, 2, 9, 1, 5]\nswaps = 0\nfor j in range(len(nums) - 1):\n    if nums[j] > nums[j + 1]:\n        nums[j], nums[j + 1] = nums[j + 1], nums[j]\n        swaps = swaps + 1\nprint(swaps)',
+    cols: ['j', '比較', '比較後的列表'], wide: 1,
+    rows: [
+      { c: [{ g: '0' }, { g: '6 > 2' }, { a: ['[2,6,9,1,5]'] }], why: '6 > 2，互換。' },
+      { c: [{ g: '1' }, { g: '6 > 9' }, { a: ['[2,6,9,1,5]'] }], why: '6 < 9，不換。' },
+      { c: [{ g: '2' }, { g: '9 > 1' }, { a: ['[2,6,1,9,5]'] }], why: '9 > 1，互換。' },
+      { c: [{ g: '3' }, { g: '9 > 5' }, { a: ['[2,6,1,5,9]'] }], why: '9 > 5，互換；最大的 9 已到末端。' }],
+    output: { a: ['3'], why: '共互換 3 次。' } },
+  { id: 'x7b', sec: '7', type: 'mc', tag: '情境選擇', stem: '一份成績表大致已排好，只有一兩個項目位置錯了。應選用：',
+    options: [
+      { t: '插入排序法', ok: 1, why: '接近完成排序時，每個鍵值只需比較一兩次，接近 O(n)。' },
+      { t: '選擇排序法', why: '選擇排序在所有情況下都是 O(n²) 次比較。' },
+      { t: '對分檢索', why: '對分檢索是檢索算法，不能排序。' },
+      { t: '先把列表反序再排序', why: '反序會變成最壞情況。' }] },
+  { id: 'x7c', sec: '7', type: 'mc', tag: '預測', stem: '用兩個指標合併 a = [1, 4, 9] 和 b = [2, 3, 10]。一共要比較 a[i] 和 b[j] 多少次？',
+    options: [
+      { t: '5 次', ok: 1, why: '1v2、4v2、4v3、4v10、9v10，之後 a 用完，10 直接抄過去。' },
+      { t: '6 次', why: '最後的 10 不用比較，直接抄過去。' },
+      { t: '9 次', why: '合併不用比較每一對，只比較兩隊最前的項目。' },
+      { t: '3 次', why: '每放入一個項目（最後的除外）都要比較一次。' }] },
+
+  /* ---------- 房間 8 ---------- */
+  { id: 'x8a', sec: '8', type: 'mc', tag: '預測輸出', stem: '以下程式的輸出是甚麼？它的時間複雜度屬於哪一級？',
+    code: 'n = 4\ncount = 0\nfor i in range(n):\n    for j in range(i, n):\n        count = count + 1\nprint(count)',
+    options: [
+      { t: '10；O(n²)', ok: 1, why: '4 + 3 + 2 + 1 = 10 = n(n + 1) ÷ 2，屬於 O(n²)。' },
+      { t: '16；O(n²)', why: '內循環由 i 開始，不是每次都跑 4 次。' },
+      { t: '10；O(n)', why: '雙重循環的步數約為 n² ÷ 2，屬於 O(n²)。' },
+      { t: '4；O(n)', why: '內循環也會重複。' }] },
+  { id: 'x8b', sec: '8', type: 'mc', tag: '情境選擇', stem: '會員系統每天要按會員編號查找資料數萬次。為了速度，最合適的做法是：',
+    options: [
+      { t: '用字典，以會員編號作鍵', ok: 1, why: '字典按鍵檢索通常是 O(1)；代價是多用一些記憶體。' },
+      { t: '用未排序的列表，每次線性檢索', why: '每次 O(n)，查找數萬次會很慢。' },
+      { t: '每次查找前都重新排序一次', why: '每次排序都要花大量時間，不划算。' },
+      { t: '用堆疊', why: '堆疊只能存取頂部。' }] },
+  { id: 'x8c', sec: '8', type: 'mc', tag: '情境選擇', stem: '算法甲比算法乙快很多，但測試時發現算法甲對某些有效輸入答錯。應該：',
+    options: [
+      { t: '選用算法乙，因為評估算法時正確性優先', ok: 1, why: '算法必須對所有有效輸入都產生正確輸出，然後才比較效率。' },
+      { t: '選用算法甲，因為速度最重要', why: '又快又錯的算法不可接受。' },
+      { t: '兩個都不用', why: '算法乙正確，可以使用。' },
+      { t: '只在輸入少時用算法甲', why: '答錯與輸入多少無關，問題在正確性。' }] },
+
+  /* ---------- 房間 9 ---------- */
+  { id: 'x9a', sec: '9', type: 'trace', tag: '填寫追蹤表', stem: '光線讀數依次為 120、60、40、90、30。完成追蹤表（每個讀數處理完之後 lamp_on 的值），並寫出全部輸出（用逗號分隔）。',
+    code: 'lamp_on = False\nfor light in [120, 60, 40, 90, 30]:\n    if light < 50 and not lamp_on:\n        lamp_on = True\n        print("開燈")\n    elif light >= 50 and lamp_on:\n        lamp_on = False\n        print("關燈")',
+    cols: ['light', 'lamp_on'],
+    rows: [
+      { c: [{ g: '120' }, { a: ['False'] }], why: '光亮而且燈本來已關，沒有事件。' },
+      { c: [{ g: '60' }, { a: ['False'] }], why: '同上。' },
+      { c: [{ g: '40' }, { a: ['True'] }], why: '越過閾值變暗：開燈。' },
+      { c: [{ g: '90' }, { a: ['False'] }], why: '回升到 50 或以上而燈開着：關燈。' },
+      { c: [{ g: '30' }, { a: ['True'] }], why: '再次變暗：開燈。' }],
+    output: { a: ['開燈,關燈,開燈', '開燈，關燈，開燈', '開燈、關燈、開燈'], why: '只在越過閾值時輸出，共三次。' } },
+  { id: 'x9b', sec: '9', type: 'mc', tag: '概念', stem: '與「每 500 毫秒檢查一次按鈕」的連續循環相比，事件處理程序的優點是：',
+    options: [
+      { t: '只在事件發生時運行，反應較快，也不會漏掉短促的按鍵', ok: 1, why: '輪詢在兩次檢查之間可能錯過按鍵，而且大部分檢查都是白做。' },
+      { t: '程式會由第一行順序執行到最後一行', why: '這是順序執行，不是事件驅動的特點。' },
+      { t: '不需要任何函式庫', why: '登記事件處理程序本身就要用函式庫提供的函數。' },
+      { t: '可以不用定義任何子程式', why: '事件處理程序本身就是子程式。' }] },
+  { id: 'x9c', sec: '9', type: 'mc', tag: '概念', stem: 'micro:bit 的開發流程中，在「經 USB 下載到實體設備」之前，應先：',
+    options: [
+      { t: '在模擬器上測試，然後編譯成 .hex 檔案', ok: 1, why: '先驗證邏輯，再編譯；下載的是編譯後的 .hex 檔案。' },
+      { t: '把原始碼印出來', why: '下載的是編譯後的檔案，不是印出來的程式碼。' },
+      { t: '拔掉 USB 線', why: '下載正是要經 USB 連接。' },
+      { t: '不用做任何事', why: '應先測試和編譯。' }] }
+];
+const MAPPING = ROOMS.map(R => [`房間 ${R.no}（${R.icon} ${R.theme}）`, `第 ${R.no} 章 ${R.ch}`, QUESTIONS.filter(q => q.sec === String(R.no)).map(q => q.tag).join('、')]);
+<\/script>
+<script>
+
+/* ================= 共用工具 ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function parseIntList(s, max = 12) {
+  const out = [];
+  String(s).split(/[,，\s]+/).forEach(t => { if (t === '') return; const n = Number(t); if (Number.isInteger(n) && Math.abs(n) <= 9999) out.push(n); });
+  return out.slice(0, max);
+}
+function clampInt(v, lo, hi, d) { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; }
+
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || '{}') || {}; } catch (e) { return {}; } },
+  get(k, d) { const o = this.read(); return (o && k in o) ? o[k] : d; },
+  set(k, v) { try { const o = this.read(); o[k] = v; localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(o)); } catch (e) { /* 寫入失敗也照常運作 */ } },
+  clear() { try { localStorage.removeItem(CONFIG.STORAGE_KEY); } catch (e) {} }
+};
+
+const Sound = {
+  on: false, ctx: null,
+  beep(f = 600, d = .06, type = 'square', vol = .06) {
+    if (!this.on) return;
+    try {
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = this.ctx.currentTime, o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + d + .02);
+    } catch (e) {}
+  },
+  step() { this.beep(520, .04); }, ok() { this.beep(880, .14, 'triangle', .09); }, bad() { this.beep(170, .2, 'sawtooth', .05); }
+};
+
+/* ================= Python 值的表示（與 Python 3 repr 一致） ================= */
+const PY = {
+  int: n => String(n),
+  float(x) {
+    if (Number.isNaN(x)) return 'nan';
+    if (!Number.isFinite(x)) return x > 0 ? 'inf' : '-inf';
+    if (x === 0) return Object.is(x, -0) ? '-0.0' : '0.0';
+    const a = Math.abs(x);
+    if (a >= 1e16 || a < 1e-4) {
+      let [m, e] = x.toExponential().split('e');
+      const sign = e[0] === '-' ? '-' : '+'; let d = e.replace(/^[+-]/, ''); if (d.length < 2) d = '0' + d;
+      return m + 'e' + sign + d;
+    }
+    if (Number.isInteger(x)) return x.toFixed(0) + '.0';
+    return String(x);
+  },
+  str(s) {
+    s = String(s);
+    const q = (s.includes("'") && !s.includes('"')) ? '"' : "'";
+    let b = s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t').replace(/\r/g, '\\r');
+    if (q === "'") b = b.replace(/'/g, "\\'");
+    return q + b + q;
+  },
+  bool: b => b ? 'True' : 'False',
+  list: arr => '[' + arr.join(', ') + ']'
+};
+function noisyFloat(s) { const m = /\.(\d+)/.exec(s); return !!(m && m[1].length >= 10); }
+
+/* ================= 語法顯示 ================= */
+const PY_KW = new Set(['def', 'return', 'for', 'in', 'if', 'elif', 'else', 'while', 'class', 'True', 'False', 'None', 'and', 'or', 'not', 'import', 'with', 'as', 'pass', 'global']);
+const PY_BI = new Set(['print', 'len', 'int', 'float', 'str', 'range', 'input', 'self', 'append', 'pop', 'sum']);
+function hlPy(src) {
+  const re = /("""[\s\S]*?"""|"[^"]*"|'[^']*'|#[^\n]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(src))) {
+    out += esc(src.slice(last, m.index)); const t = m[0];
+    if (t[0] === '#') out += `<span class="c">${esc(t)}</span>`;
+    else if (t[0] === '"' || t[0] === "'") out += `<span class="s">${esc(t)}</span>`;
+    else if (/^\d/.test(t)) out += `<span class="n">${esc(t)}</span>`;
+    else if (PY_KW.has(t)) out += `<span class="k">${t}</span>`;
+    else if (PY_BI.has(t)) out += `<span class="b">${t}</span>`;
+    else if (/^[A-Z][A-Z0-9_]+$/.test(t)) out += `<span class="cn">${t}</span>`;
+    else out += esc(t);
+    last = m.index + t.length;
+  }
+  return out + esc(src.slice(last));
+}
+const PC_KW = /\b(FUNCTION|END|RETURN|FOR|EACH|IN|NEXT|IF|THEN|ELSE|OUTPUT|WHILE|DO|TYPE|ENDTYPE|NEW|AND|OR|NOT|TRUE|FALSE|OPEN|READ|WRITE|APPEND|AS|CLOSE|REPLACE|WITH|SPLIT|TRIM|INT|LENGTH|DOWNTO|TO|SWAP|EXIT|APPEND|WHEN|GLOBAL|ELSEIF)\b/g;
+function hlPc(src) {
+  const ci = src.indexOf('//');
+  const code = ci >= 0 ? src.slice(0, ci) : src, com = ci >= 0 ? src.slice(ci) : '';
+  let h = esc(code).replace(PC_KW, '<span class="pk">$1</span>').replace(/←/g, '<span class="arr">←</span>');
+  return h + (com ? `<span class="c">${esc(com)}</span>` : '');
+}
+
+/* ================= 執行記錄器 ================= */
+class Rec {
+  constructor(startNote) { this.steps = []; this.v = {}; this.out = []; this.touched = new Set(); this.push(null, startNote || '按「▶ 下一步」開始逐行執行。'); }
+  set(k, val) { this.v[k] = val; this.touched.add(k); }
+  del(...ks) { ks.forEach(k => delete this.v[k]); }
+  print(s) { this.out.push(String(s)); }
+  push(line, note, extra = {}) {
+    const prev = this.steps[this.steps.length - 1];
+    const vars = Object.assign({}, this.v), changed = [];
+    for (const k in vars) if (this.touched.has(k) || !prev || prev.vars[k] !== vars[k]) changed.push(k);
+    const newOut = prev ? this.out.slice(prev.out.length) : [];
+    this.steps.push(Object.assign({ line, vars, out: this.out.slice(), newOut, note, changed: prev ? changed : [] }, extra));
+    this.touched = new Set();
+  }
+}
+
+/* ================= 逐步執行器 ================= */
+class Stepper {
+  /* prog: { rows(p), cols(p), run(p), predict?(p), explain?(p), varLabel?(k) }  getP: () => params  hooks: { onStep(step, i, steps) } */
+  constructor(root, prog, getP, hooks = {}) {
+    this.root = root; this.prog = prog; this.getP = getP; this.hooks = hooks; this.timer = null; this.view = 'py';
+    root.classList.add('stepper'); if (hooks.breakpoints) root.classList.add('bp-on'); if (hooks.wide) root.classList.add('wide'); if (hooks.noVars) root.classList.add('novars');
+    root.innerHTML = `
+      <div class="st-pred"></div>
+      <div class="st-grid">
+        <div>
+          <div class="st-codehead"><b>程式碼（Python ｜ 偽代碼）</b>
+            <span class="viewsw" role="group" aria-label="切換顯示"><button class="btn alt" data-v="py" aria-pressed="true">Python</button><button class="btn alt" data-v="pc" aria-pressed="false">偽代碼</button></span></div>
+          <div class="codebox"><table class="codetab only-py"><thead><tr><th></th><th></th><th class="pyh">Python</th><th class="pch">偽代碼</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="st-side">
+          <div${hooks.noVars ? ' hidden' : ''}><div class="boxtitle">📦 變量（貨箱）</div><div class="vars"></div></div>
+          <div><div class="boxtitle">🖨 輸出</div><div class="console" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <div class="note" aria-live="polite"></div>
+      <div class="ctrl">
+        <button class="btn alt" data-a="reset" title="重設">⟲ 重設</button>
+        <button class="btn alt" data-a="prev" title="上一步">◀ 上一步</button>
+        <button class="btn" data-a="next" title="下一步">▶ 下一步</button>
+        <button class="btn dark" data-a="play" aria-pressed="false">⏵ 自動播放</button>
+        ${hooks.breakpoints ? '<button class="btn alt" data-a="bp">⏩ 執行到斷點</button>' : ''}
+        <label>速度 <input type="range" min="1" max="5" value="3" data-a="speed" aria-label="自動播放速度"></label>
+        <span class="cnt" aria-live="off"></span>
+      </div>
+      <div class="hook"></div>
+      <details class="trace-box"${hooks.traceOpen ? ' open' : ''}><summary>📋 追蹤表 <span class="hint">（只記下該步改變了的值；▶ 為目前一步）</span></summary>
+      <div class="trace-wrap"><table class="trace"></table></div></details>`;
+    this.$ = s => root.querySelector(s);
+    root.querySelector('.ctrl').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const a = b.dataset.a;
+      if (a === 'next') { this.stop(); this.step(1); } else if (a === 'prev') { this.stop(); this.step(-1); }
+      else if (a === 'reset') { this.stop(); this.go(0); } else if (a === 'bp') { this.stop(); this.runToBp(); } else if (a === 'play') { this.timer ? this.stop() : this.play(); }
+    });
+    root.querySelector('.viewsw').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; this.view = b.dataset.v;
+      $$('.viewsw button', root).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const t = this.$('.codetab'); t.classList.toggle('only-py', this.view === 'py'); t.classList.toggle('only-pc', this.view === 'pc');
+    });
+    this.bps = new Set();
+    if (hooks.breakpoints) root.querySelector('.codetab tbody').addEventListener('click', e => {
+      const td = e.target.closest('td.ln'); if (!td || !td.textContent) return;
+      const id = td.parentElement.dataset.id; this.bps.has(id) ? this.bps.delete(id) : this.bps.add(id); this.paintBps();
+    });
+    this.rebuild();
+  }
+  paintBps() {
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = this.bps.has(tr.dataset.id); tr.classList.toggle('bp', on); tr.querySelector('.ln').setAttribute('aria-pressed', on); });
+    if (this.hooks.onBp) this.hooks.onBp(this);
+  }
+  runToBp() {
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    // 斷點：在該行「執行之前」暫停 → 顯示上一步的狀態，並標示即將執行的行
+    let k = this.i + 1;
+    if (this.pauseLine != null) k = this.i + 2;
+    while (k < this.steps.length && !this.bps.has(this.steps[k].line)) k++;
+    if (this.bps.size === 0 || k >= this.steps.length) {
+      this.go(this.steps.length - 1);
+      this.$('.note').textContent = (this.bps.size === 0 ? '未設定斷點：先點選左邊的行號（出現 ●）。' : '之後再沒有經過斷點的步驟，') + '程式已執行到最後。';
+      return;
+    }
+    this.go(k - 1);
+    this.pauseLine = this.steps[k].line;
+    $$('.codetab tbody tr', this.root).forEach(tr => { const on = tr.dataset.id === this.pauseLine; tr.classList.toggle('pause', on); if (on) tr.querySelector('.gut').textContent = '⏸'; });
+    this.$('.note').textContent = `⏸ 在斷點暫停：第 ${this.lineNo[this.pauseLine]} 行「即將執行」，還未執行。右邊是此刻的變量，檢查後再按「⏩ 執行到斷點」繼續。`;
+  }
+  rebuild() {
+    this.stop();
+    this.p = this.getP();
+    this.rows = this.prog.rows(this.p).filter(Boolean);
+    this.cols = this.prog.cols(this.p);
+    this.steps = this.prog.run(this.p);
+    this.pred = this.prog.predict ? this.prog.predict(this.p) : null;
+    this.choice = null; this.skipPred = false;
+    // Python 行號
+    let n = 0; this.lineNo = {};
+    this.rows.forEach(r => { if (r.py !== '' || r.blank) { n++; this.lineNo[r.id] = n; } });
+    const tb = this.$('.codetab tbody');
+    tb.innerHTML = this.rows.map(r => `<tr data-id="${r.id}"><td class="gut"></td><td class="ln">${this.lineNo[r.id] || ''}</td><td class="py">${hlPy(r.py)}</td><td class="pc">${hlPc(r.pc || '')}</td></tr>`).join('');
+    // 追蹤表
+    const th = `<thead><tr><th>步</th><th>行</th>${this.cols.map(c => `<th>${esc(c)}</th>`).join('')}<th>輸出</th></tr></thead>`;
+    const body = this.steps.slice(1).map((s, i) => `<tr class="fut"><td>${i + 1}</td><td>${this.lineNo[s.line] || '–'}</td>${this.cols.map(c => {
+      const v = s.changed.includes(c) && c in s.vars ? s.vars[c] : ''; return `<td>${esc(v)}</td>`; }).join('')}<td class="${s.err ? 'er' : ''}">${esc(s.newOut.join(' ⏎ '))}</td></tr>`).join('');
+    this.$('.trace').innerHTML = th + '<tbody>' + body + '</tbody>';
+    this.renderPred();
+    if (this.hooks.breakpoints) { const valid = new Set(this.rows.map(r => r.id)); this.bps.forEach(b => { if (!valid.has(b)) this.bps.delete(b); }); this.paintBps(); }
+    this.go(0);
+  }
+  renderPred() {
+    const box = this.$('.st-pred');
+    if (!this.pred) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="predict"><div class="q">${this.pred.q}</div><div class="opts">${this.pred.options.map((o, i) => `<button class="opt" data-i="${i}" aria-pressed="false">${esc(o.t)}</button>`).join('')}</div><div class="verdict" aria-live="polite"></div></div>`;
+    box.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      this.choice = +b.dataset.i;
+      $$('.opt', box).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const v = box.querySelector('.verdict'); v.className = 'verdict'; v.textContent = '已記下你的預測。現在逐行執行，看看結果。';
+      if (this.i === this.steps.length - 1) this.revealPred();
+    });
+  }
+  revealPred() {
+    if (!this.pred) return;
+    const v = this.$('.st-pred .verdict'); if (!v) return;
+    if (this.choice == null) { v.className = 'verdict'; v.textContent = '（你沒有作預測）' + (this.pred.options.find(o => o.ok) ? ` 正確答案：${this.pred.options.find(o => o.ok).t}` : ''); return; }
+    const o = this.pred.options[this.choice];
+    v.className = 'verdict ' + (o.ok ? 'ok' : 'no');
+    v.textContent = (o.ok ? '預測正確！' : '預測不正確。') + ' ' + (o.why || '');
+    o.ok ? Sound.ok() : Sound.bad();
+  }
+  step(d) {
+    if (d > 0 && this.i === 0 && this.pred && this.choice == null && !this.skipPred) {
+      this.skipPred = true;
+      const v = this.$('.st-pred .verdict'); if (v) { v.className = 'verdict'; v.textContent = '先作預測，再執行！（再按一次「下一步」可略過預測）'; }
+      return;
+    }
+    this.go(this.i + d);
+  }
+  go(i) {
+    i = Math.max(0, Math.min(this.steps.length - 1, i)); this.pauseLine = null; $$('.codetab tr.pause', this.root).forEach(tr => tr.classList.remove('pause'));
+    const moved = i !== this.i; this.i = i;
+    const s = this.steps[i];
+    // 程式碼高亮
+    $$('.codetab tbody tr', this.root).forEach(tr => {
+      const on = tr.dataset.id === s.line; tr.classList.toggle('cur', on && !s.err); tr.classList.toggle('err', on && !!s.err);
+      tr.querySelector('.gut').textContent = on ? (s.err ? '✘' : '▶') : '';
+    });
+    const cur = this.root.querySelector('.codetab tr.cur, .codetab tr.err');
+    if (cur && moved) { const box = this.root.querySelector('.codebox'); const top = cur.offsetTop - box.clientHeight / 2; if (box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, top); }
+    // 變量
+    const vb = this.$('.vars'); const keys = Object.keys(s.vars);
+    const order = this.cols.filter(c => keys.includes(c)).concat(keys.filter(k => !this.cols.includes(k)));
+    vb.innerHTML = order.length ? order.map(k => {
+      const lab = this.prog.varLabel ? this.prog.varLabel(k) : ''; const chg = s.changed.includes(k);
+      return `<div class="crate${chg ? ' chg' : ''}${chg && !REDUCED ? ' anim' : ''}"><div class="lbl">${esc(k)}${lab ? ' · ' + lab : ''}</div><div class="val">${esc(s.vars[k])}</div></div>`;
+    }).join('') : '<span class="empty">（未有任何變量）</span>';
+    // 輸出
+    const con = this.$('.console'); const old = s.out.length - s.newOut.length;
+    con.innerHTML = s.out.length ? s.out.map((o, k) => {
+      const er = /^(Traceback|\s+File|\w*Error)/.test(o) || (s.err && k >= old);
+      return `<div class="${er ? 'er' : ''} ${k >= old ? 'new' : ''}"><span class="pr">${er ? '✘' : '&gt;'}</span> ${esc(o)}</div>`;
+    }).join('') : '<span class="hint" style="color:#999">（未有輸出）</span>';
+    // 解說
+    const nt = this.$('.note'); nt.classList.toggle('err', !!s.err); nt.textContent = s.note || '';
+    // 追蹤表
+    $$('.trace tbody tr', this.root).forEach((tr, k) => { tr.classList.toggle('fut', k + 1 > i); tr.classList.toggle('cur', k + 1 === i); });
+    const ct = this.root.querySelector('.trace tr.cur'); const tw = this.$('.trace-wrap');
+    if (ct && moved) tw.scrollTop = Math.max(0, ct.offsetTop - tw.clientHeight + ct.offsetHeight + 8);
+    // 計數
+    this.$('.cnt').textContent = `第 ${i} / ${this.steps.length - 1} 步`;
+    this.root.querySelector('[data-a=prev]').disabled = i === 0;
+    this.root.querySelector('[data-a=next]').disabled = i === this.steps.length - 1;
+    if (moved && i > 0) Sound.step();
+    if (i === this.steps.length - 1 && moved) { this.revealPred(); if (s.err) Sound.bad(); }
+    if (this.hooks.onStep) this.hooks.onStep(s, i, this.steps, this);
+  }
+  play() {
+    if (this.i === this.steps.length - 1) this.go(0);
+    if (this.i === 0 && this.pred && this.choice == null) this.skipPred = true;
+    const b = this.root.querySelector('[data-a=play]'); b.setAttribute('aria-pressed', 'true'); b.textContent = '⏸ 暫停';
+    const tick = () => {
+      if (this.i >= this.steps.length - 1) { this.stop(); return; }
+      this.go(this.i + 1);
+      const sp = +this.root.querySelector('[data-a=speed]').value;
+      this.timer = setTimeout(tick, [0, 2000, 1400, 900, 550, 300][sp]);
+    };
+    this.timer = setTimeout(tick, 150);
+  }
+  stop() {
+    if (this.timer) clearTimeout(this.timer); this.timer = null;
+    const b = this.root && this.root.querySelector('[data-a=play]'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '⏵ 自動播放'; }
+  }
+}
+
+/* 拖放工具（滑鼠與觸控通用） */
+function makeDraggable(node, { onDrop, onTap, ghostClass = '' }) {
+  let sx, sy, ghost = null, active = false, pid = null;
+  node.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (node.dataset.locked === '1') return;
+    sx = e.clientX; sy = e.clientY; active = true; pid = e.pointerId;
+    try { node.setPointerCapture(pid); } catch (er) {}
+  });
+  node.addEventListener('pointermove', e => {
+    if (!active) return;
+    if (!ghost && Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+      ghost = node.cloneNode(true); ghost.classList.add('ghost'); if (ghostClass) ghost.classList.add(ghostClass);
+      ghost.style.width = node.offsetWidth + 'px'; document.body.appendChild(ghost);
+    }
+    if (ghost) {
+      e.preventDefault();
+      ghost.style.left = (e.clientX - 20) + 'px'; ghost.style.top = (e.clientY - 20) + 'px';
+      const t = document.elementFromPoint(e.clientX, e.clientY); $$('.hov').forEach(x => x.classList.remove('hov'));
+      const slot = t && t.closest('[data-drop]'); if (slot) slot.classList.add('hov');
+    }
+  });
+  const end = e => {
+    if (!active) return; active = false;
+    try { node.releasePointerCapture(pid); } catch (er) {}
+    $$('.hov').forEach(x => x.classList.remove('hov'));
+    if (ghost) {
+      ghost.remove(); ghost = null;
+      const t = document.elementFromPoint(e.clientX, e.clientY); const slot = t && t.closest('[data-drop]');
+      if (slot && e.type === 'pointerup') onDrop(slot);
+    } else if (e.type === 'pointerup') onTap && onTap();
+  };
+  node.addEventListener('pointerup', end); node.addEventListener('pointercancel', end);
+  node.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap && onTap(); } });
+}
+<\/script>
+<script>
+/* ================= 房間與門 ================= */
+(function buildRooms() {
+  const doors = $('#doors'), rooms = $('#rooms'), exit = $('#exit');
+  ROOMS.forEach(R => {
+    doors.insertAdjacentHTML('beforeend', `<button class="zone" data-go="r${R.no}" id="door${R.no}"><span class="lock" aria-hidden="true">🔒</span><b>房間 ${R.no}</b><small>${R.icon} ${R.theme}</small><span class="badge" data-score="${R.no}"></span></button>`);
+    exit.insertAdjacentHTML('beforebegin', `<section class="sec" id="r${R.no}">
+      <div class="sec-banner"><h2>房間 ${R.no} · ${R.icon} ${R.theme}</h2><p>第 ${R.no} 章 · ${R.ch}</p></div>
+      <article class="card"><div class="roomhead"><div class="door" id="doorIcon${R.no}" aria-hidden="true">🔒</div>
+        <div><p>${R.story}</p><p class="hint">這個房間的謎題全部來自第 ${R.no} 章。卡住了？<button class="btn alt" data-goch="${R.no}">回第 ${R.no} 章重溫 →</button></p></div>
+        <div class="status" id="status${R.no}" aria-live="polite"></div></div></article>
+      <div class="drill" id="drill${R.no}"></div></section>`);
+  });
+  doors.insertAdjacentHTML('beforeend', `<button class="zone" data-go="exit" id="doorExit"><span class="lock" aria-hidden="true">🚪</span><b>出口</b><small>EXIT</small></button>`);
+})();
+const SOLVED = store.get('solved', {});
+const roomState = R => { const qs = QUESTIONS.filter(q => q.sec === String(R.no)); const s = qs.filter(q => SOLVED[q.id]).length; return { n: qs.length, s, open: s === qs.length }; };
+let lastOpen = null;
+function keyRow(el) { el.innerHTML = ROOMS.map(R => { const o = roomState(R).open; return `<span class="${o ? 'got' : ''}" title="房間 ${R.no}">${o ? R.key : '？'}<small>房 ${R.no}</small></span>`; }).join(''); }
+function goChapter(n) {
+  try { if (window.parent && window.parent !== window) { window.parent.location.hash = '#ch' + n; return; } } catch (e) {}
+  window.open(CONFIG.INDEX_URL + '#ch' + n, '_blank');
+}
+function updateDoors() {
+  const openNow = [];
+  ROOMS.forEach(R => {
+    const st = roomState(R); if (st.open) openNow.push(R.no);
+    const d = $('#door' + R.no); d.classList.toggle('open', st.open); d.querySelector('.lock').textContent = st.open ? '🔓' : '🔒';
+    d.setAttribute('aria-label', `房間 ${R.no}，${R.theme}，${st.open ? '已打開' : '上鎖'}`);
+    $('#doorIcon' + R.no).textContent = st.open ? '🔓' : '🔒';
+    const sb = $('#status' + R.no); sb.classList.toggle('open', st.open);
+    sb.innerHTML = st.open ? `🔓 門已打開<br>密碼數字：<span style="font-family:var(--type);font-size:1.6rem">${R.key}</span>` : `🔒 上鎖<br>已解開 ${st.s} / ${st.n} 道謎題`;
+  });
+  if (lastOpen) openNow.filter(x => !lastOpen.includes(x)).forEach(() => { Sound.beep(523, .12, 'triangle', .08); setTimeout(() => Sound.beep(784, .18, 'triangle', .08), 140); });
+  lastOpen = openNow;
+  keyRow($('#heroKeys')); keyRow($('#exitKeys'));
+  const all = openNow.length === ROOMS.length;
+  $('#doorExit').classList.toggle('open', all);
+  $('#exitDoor').textContent = all ? '🚪✨' : '🔒';
+  $('#exitNote').innerHTML = all ? `<b>密碼 ${ROOMS.map(R => R.key).join('')} 正確——出口打開了！</b>你已解開全部 ${QUESTIONS.length} 道謎題，成功逃出算法大樓。下面是按第一次作答計算的各章強弱分析。`
+    : `還未集齊密碼。尚未打開的房間：${ROOMS.filter(R => !roomState(R).open).map(R => `<a href="#r${R.no}">房間 ${R.no}</a>`).join('、')}。`;
+  renderAnalysis();
+}
+function renderAnalysis() {
+  const rows = ROOMS.map(R => {
+    const qs = QUESTIONS.filter(q => q.sec === String(R.no)), done = qs.filter(q => q.id in QSTATE.results).length, ok = qs.filter(q => QSTATE.results[q.id] === true).length;
+    const r = done ? ok / done : null;
+    const lv = r == null ? '— 未作答' : r >= .8 ? '✔ 強項' : r >= .5 ? '～ 尚可' : '✘ 需加強';
+    return { R, done, ok, n: qs.length, r, lv };
+  });
+  $('#anaTable').innerHTML = `<thead><tr><th>房間</th><th>章節</th><th>第一次答對</th><th>比例</th><th>評估</th><th>重溫</th></tr></thead><tbody>${rows.map(x => `<tr><td>${x.R.icon} ${x.R.no}</td><td class="l">第 ${x.R.no} 章 ${x.R.ch}</td><td class="mono">${x.ok} / ${x.done}${x.done < x.n ? `<br><small>（共 ${x.n} 題）</small>` : ''}</td><td><div class="bar2" role="img" aria-label="答對比例 ${x.r == null ? 0 : Math.round(x.r * 100)}%"><i style="width:${x.r == null ? 0 : x.r * 100}%"></i></div>${x.r == null ? '' : Math.round(x.r * 100) + '%'}</td><td class="lv">${x.lv}</td><td><button class="btn alt" data-goch="${x.R.no}">第 ${x.R.no} 章 →</button></td></tr>`).join('')}</tbody>`;
+  const answered = rows.filter(x => x.done), weak = answered.filter(x => x.r < .8).sort((a, b) => a.r - b.r);
+  const tot = rows.reduce((s, x) => s + x.ok, 0), dn = rows.reduce((s, x) => s + x.done, 0);
+  $('#anaNote').innerHTML = !dn ? '未有作答紀錄。先進入任何一個房間開始吧。' :
+    `第一次作答共答對 <b>${tot} / ${dn}</b> 題（${Math.round(tot / dn * 100)}%）。` + (weak.length ? `建議優先重溫：${weak.slice(0, 3).map(x => `第 ${x.R.no} 章（${Math.round(x.r * 100)}%）`).join('、')}。` : '已作答的各章都是強項，做得好！') +
+    (answered.filter(x => x.r >= .8).length ? ` 強項：${answered.filter(x => x.r >= .8).map(x => '第 ' + x.R.no + ' 章').join('、')}。` : '');
+  $('#anaRecs').innerHTML = weak.slice(0, 3).map(x => `<button class="btn" data-goch="${x.R.no}">📖 重溫第 ${x.R.no} 章 ${x.R.theme}</button>`).join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-goch]'); if (b) goChapter(+b.dataset.goch); });
+<\/script>
+<script>
+/* ================= 練習引擎 ================= */
+const QSTATE = { results: store.get('results', {}), best: store.get('best', {}) };
+const norm = s => String(s == null ? '' : s).replace(/\s+/g, '').replace(/"/g, "'");
+const normB = s => { const n = norm(s); return /^(true|false)$/i.test(n) ? n[0].toUpperCase() + n.slice(1).toLowerCase() : n; };
+function shuffleNot(arr, seed) {
+  const a = arr.slice(); let s = seed;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 20; k++) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.some((x, i) => x !== arr[i])) break; }
+  return a;
+}
+function record(q, ok) {
+  if (!(q.id in QSTATE.results)) { QSTATE.results[q.id] = ok; store.set('results', QSTATE.results); }
+  if (ok) { SOLVED[q.id] = true; store.set('solved', SOLVED); }
+  const sec = q.sec, score = secScore(sec);
+  if (score > (QSTATE.best[sec] || 0)) { QSTATE.best[sec] = score; store.set('best', QSTATE.best); }
+  ok ? Sound.ok() : Sound.bad();
+  updateScores();
+}
+const secQs = sec => QUESTIONS.filter(q => q.sec === sec);
+const secScore = sec => secQs(sec).filter(q => QSTATE.results[q.id] === true).length;
+function updateScores() {
+  SECTIONS.forEach(S => {
+    const n = secQs(S.id).length, done = secQs(S.id).filter(q => q.id in QSTATE.results).length;
+    const box = $(`#drill${S.id} .score`);
+    const bd = document.querySelector(`.badge[data-score="${S.id}"]`); if (bd) bd.textContent = `★ ${secScore(S.id)}/${n}`;
+    if (box) box.innerHTML = `<span>本節得分 ${secScore(S.id)} / ${n}</span><span>已作答 ${done} / ${n}</span><span>最佳紀錄 ${QSTATE.best[S.id] || 0} / ${n}</span>`;
+  });
+  renderReport();
+  if (typeof updateDoors === 'function') updateDoors();
+}
+function fbHTML(ok, html) { return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="vd">${ok ? '正確！' : '未正確。'}</div>${html}</div>`; }
+function codeBlock(c) { return `<div class="codebox" style="margin:.3rem 0 .6rem"><pre class="pre">${hlPy(c)}</pre></div>`; }
+
+function renderQuestion(q, num) {
+  const card = el('div', 'q'); card.id = 'card-' + q.id;
+  const prev = q.id in QSTATE.results ? `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）` : '';
+  card.innerHTML = `<div class="qh"><span class="qn">Q${num}</span><span class="qt">${q.tag}</span><span class="qstat">${prev}</span></div><div class="stem">${esc(q.stem)}</div>${q.code && q.type !== 'fill' ? codeBlock(q.code) : ''}<div class="body"></div><div class="acts"></div><div class="fbx" aria-live="polite"></div>`;
+  const body = card.querySelector('.body'), acts = card.querySelector('.acts'), fbx = card.querySelector('.fbx');
+  const submit = el('button', 'btn', '提交答案'); const retry = el('button', 'btn alt', '⟲ 再試一次'); retry.hidden = true;
+  acts.append(submit, retry);
+  const finish = (ok, html) => { fbx.innerHTML = fbHTML(ok, html); record(q, ok); submit.disabled = true; retry.hidden = false; card.querySelector('.qstat').textContent = `（首次作答：${QSTATE.results[q.id] ? '✔ 答對' : '✘ 答錯'}）`; };
+  retry.addEventListener('click', () => { const fresh = renderQuestion(q, num); card.replaceWith(fresh); });
+
+  if (q.type === 'mc') {
+    let pick = null;
+    body.innerHTML = `<div class="opts">${q.options.map((o, i) => `<button class="opt${o.mono ? ' mono' : ''}" data-i="${i}" aria-pressed="false">${String.fromCharCode(65 + i)}. ${esc(o.t)}</button>`).join('')}</div>`;
+    body.addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('.opt', body).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先揀選一個答案。</div></div>'; return; }
+      const o = q.options[pick], ci = q.options.findIndex(x => x.ok);
+      $$('.opt', body).forEach((b, i) => { if (i === ci) b.classList.add('right'); else if (i === pick) b.classList.add('wrong'); });
+      finish(!!o.ok, o.ok ? `<p>${esc(o.why)}</p>` : `<p><b>你選了 ${String.fromCharCode(65 + pick)}：</b>${esc(o.why)}</p><p><b>正確答案 ${String.fromCharCode(65 + ci)}：</b>${esc(q.options[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'trace') {
+    let h = `<div class="tt-wrap"><table class="tt"><thead><tr><th>#</th>${q.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+    q.rows.forEach((r, ri) => {
+      h += `<tr><td>${ri + 1}</td>${r.c.map((c, ci) => c.a ? `<td><input class="${q.wide ? 'wide' : ''}" data-r="${ri}" data-c="${ci}" aria-label="第 ${ri + 1} 行 ${esc(q.cols[ci])}" autocomplete="off" autocapitalize="off" spellcheck="false"></td>` : `<td class="given">${esc(c.g)}</td>`).join('')}</tr>`;
+    });
+    h += `</tbody></table></div><label class="typed" style="margin-top:.4rem"><b>輸出：</b><input data-out="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="輸出"></label>`;
+    body.innerHTML = h;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.rows.forEach((r, ri) => r.c.forEach((c, ci) => {
+        if (!c.a) return; const inp = body.querySelector(`input[data-r="${ri}"][data-c="${ci}"]`);
+        const ok = c.a.map(normB).includes(normB(inp.value)); inp.parentElement.classList.toggle('cok', ok); inp.parentElement.classList.toggle('cno', !ok);
+        if (!ok) { allOk = false; notes.push(`第 ${ri + 1} 行「${q.cols[ci]}」應為 <code>${esc(c.a[0])}</code>${inp.value.trim() ? `（你寫了 <code>${esc(inp.value.trim())}</code>）` : '（未填）'}：${esc(r.why)}`); }
+      }));
+      const oi = body.querySelector('[data-out]'); const ook = q.output.a.map(norm).includes(norm(oi.value));
+      oi.style.borderStyle = ook ? 'solid' : 'dashed'; oi.style.background = ook ? '#e1f0e3' : '#f8e0d6';
+      if (!ook) { allOk = false; notes.push(`輸出：${esc(q.output.why)}`); }
+      $$('input', body).forEach(i => i.readOnly = true);
+      finish(allOk, allOk ? `<p>追蹤表全部正確。${esc(q.output.why)}</p>` : `<ul>${notes.map(n => `<li>${n}</li>`).join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'fill') {
+    const parts = q.code.split(/\[\[(\d+)\]\]/);
+    let h = '';
+    parts.forEach((p, i) => { h += i % 2 ? `<input data-b="${p}" aria-label="空格 ${+p + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(${+p + 1})">` : hlPy(p); });
+    body.innerHTML = `<div class="fillcode">${h}</div>`;
+    submit.addEventListener('click', () => {
+      let allOk = true; const notes = [];
+      q.blanks.forEach((b, i) => {
+        const inp = body.querySelector(`[data-b="${i}"]`); const v = inp.value.trim();
+        let ok, why;
+        if (b.check) ({ ok, why } = b.check(v));
+        else { ok = b.a.includes(v); why = ok ? b.why : ((b.wrong && b.wrong[v]) || (v ? `這不是合適的答案。${b.why}` : '未填寫。')); }
+        inp.classList.toggle('cok', ok); inp.classList.toggle('cno', !ok); inp.readOnly = true;
+        if (!ok) allOk = false;
+        notes.push(`<li>空格 (${i + 1})：${ok ? '✔' : '✘'} ${esc(why)}${ok ? '' : `　參考答案：<code>${esc(b.model)}</code>`}</li>`);
+      });
+      finish(allOk, `<ul>${notes.join('')}</ul>`);
+    });
+  }
+
+  if (q.type === 'find') {
+    let pick = null;
+    body.innerHTML = `<ul class="linepick">${q.lines.map((l, i) => `<li><button data-i="${i}" aria-pressed="false"><span class="ln">${i + 1}</span><span class="flag"></span><code>${hlPy(l.c)}</code></button></li>`).join('')}</ul>`;
+    body.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || submit.disabled) return; pick = +b.dataset.i; $$('li', body).forEach((li, i) => li.classList.toggle('sel', i === pick)); });
+    submit.addEventListener('click', () => {
+      if (pick == null) { fbx.innerHTML = '<div class="fb no"><div class="vd">請先點選一行。</div></div>'; return; }
+      const ci = q.lines.findIndex(l => l.ok), ok = pick === ci;
+      $$('li', body).forEach((li, i) => { li.classList.remove('sel'); if (i === ci) li.classList.add('r-ok'); else if (i === pick) li.classList.add('r-no'); });
+      finish(ok, ok ? `<p>第 ${ci + 1} 行：${esc(q.lines[ci].why)}</p>` : `<p><b>你選了第 ${pick + 1} 行：</b>${esc(q.lines[pick].why)}</p><p><b>出錯的是第 ${ci + 1} 行：</b>${esc(q.lines[ci].why)}</p>`);
+    });
+  }
+
+  if (q.type === 'parsons') {
+    const order = shuffleNot(q.lines.map((l, i) => i), q.id.length * 97 + num * 31);
+    const ul = el('ol', 'parsons'); ul.setAttribute('aria-label', '可排列的程式碼');
+    order.forEach(i => {
+      const li = el('li', '', `<span class="grip" aria-hidden="true">☰</span><code>${hlPy(q.lines[i].c)}</code><span class="mv"><button type="button" data-m="-1" aria-label="上移">▲</button><button type="button" data-m="1" aria-label="下移">▼</button></span>`);
+      li.dataset.i = i; ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    const clearMarks = () => $$('li', ul).forEach(li => li.classList.remove('pok', 'pno'));
+    ul.addEventListener('click', e => {
+      const b = e.target.closest('button[data-m]'); if (!b || submit.disabled) return;
+      const li = b.closest('li'); clearMarks();
+      if (b.dataset.m === '-1' && li.previousElementSibling) ul.insertBefore(li, li.previousElementSibling);
+      if (b.dataset.m === '1' && li.nextElementSibling) ul.insertBefore(li.nextElementSibling, li);
+      b.focus();
+    });
+    let drag = null;
+    ul.addEventListener('pointerdown', e => {
+      const g = e.target.closest('.grip'); if (!g || submit.disabled) return;
+      drag = g.closest('li'); drag.classList.add('dragging'); clearMarks(); e.preventDefault();
+      try { ul.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    ul.addEventListener('pointermove', e => {
+      if (!drag) return; e.preventDefault();
+      const items = $$('li', ul).filter(li => li !== drag);
+      let target = null;
+      for (const li of items) { const r = li.getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { target = li; break; } }
+      if (target) { if (drag.nextElementSibling !== target) ul.insertBefore(drag, target); } else if (ul.lastElementChild !== drag) ul.appendChild(drag);
+    });
+    const endDrag = e => { if (!drag) return; drag.classList.remove('dragging'); drag = null; try { ul.releasePointerCapture(e.pointerId); } catch (er) {} };
+    ul.addEventListener('pointerup', endDrag); ul.addEventListener('pointercancel', endDrag);
+    submit.addEventListener('click', () => {
+      const cur = $$('li', ul).map(li => +li.dataset.i); let first = -1;
+      $$('li', ul).forEach((li, pos) => { const ok = cur[pos] === pos; li.classList.toggle('pok', ok); li.classList.toggle('pno', !ok); if (!ok && first < 0) first = pos; });
+      const ok = first < 0;
+      finish(ok, ok ? '<p>次序完全正確！</p>' : `<p>第一個放錯的位置是第 ${first + 1} 行：這裏應該是 <code>${esc(q.lines[first].c.trim())}</code>——${esc(q.lines[first].why)}</p><p>你放在這裏的 <code>${esc(q.lines[cur[first]].c.trim())}</code>：${esc(q.lines[cur[first]].why)}</p><div class="boxtitle">正確次序</div>${codeBlock(q.lines.map(l => l.c).join('\n'))}`);
+    });
+  }
+  return card;
+}
+function renderDrill(sec) {
+  const S = SECTIONS.find(s => s.id === sec), box = $('#drill' + sec);
+  box.innerHTML = `<div class="dh"><span class="tag" style="font-family:var(--stencil);background:var(--yellow);color:var(--ink);padding:0 .45em">PRACTICE</span><h3>${S.name} · 謎題</h3><div class="score"></div><button class="btn alt" data-reset="${sec}">重做本節</button></div><div class="qs"></div>`;
+  const qs = box.querySelector('.qs');
+  let num = QUESTIONS.findIndex(q => q.sec === sec);
+  secQs(sec).forEach(q => qs.appendChild(renderQuestion(q, ++num)));
+  box.querySelector('[data-reset]').addEventListener('click', () => {
+    secQs(sec).forEach(q => { delete QSTATE.results[q.id]; delete SOLVED[q.id]; }); store.set('results', QSTATE.results); store.set('solved', SOLVED); renderDrill(sec); updateScores();
+  });
+}
+function renderReport() {
+  const box = $('#reportCards'); if (!box) return;
+  let tot = 0, all = 0, weakest = null;
+  box.innerHTML = SECTIONS.map(S => {
+    const n = secQs(S.id).length, sc = secScore(S.id), done = secQs(S.id).filter(q => q.id in QSTATE.results).length, best = QSTATE.best[S.id] || 0;
+    tot += sc; all += n; const ratio = done ? sc / done : 1;
+    if (done && (!weakest || ratio < weakest.r)) weakest = { r: ratio, S };
+    return `<div class="manifest"><div class="hint">逃脫紀錄 · ${S.name}</div><div class="big">${sc}<span style="font-size:1.2rem"> / ${n}</span></div>
+      <div class="bar2" role="img" aria-label="得分比例"><i style="width:${n ? sc / n * 100 : 0}%"></i></div>
+      <div>已作答 ${done} / ${n} ｜ 最佳紀錄 ${best} / ${n}</div><a href="${S.anchor}">回到房間 →</a></div>`;
+  }).join('');
+  const t = $('#reportTotal');
+  if (t) t.innerHTML = `總得分：<b>${tot} / ${all}</b>。` + (weakest && weakest.r < .8 ? ` 建議重溫：<a href="${weakest.S.anchor}">${weakest.S.name}</a>。` : (tot === all ? ' 第一次作答全部答對，完美逃脫！' : ''));
+}
+
+function renderMapping() {
+  $('#mapTable').innerHTML = `<thead><tr><th>房間</th><th>章節</th><th>題型</th></tr></thead><tbody>${MAPPING.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ================= 啟動 ================= */
+function safe(fn, name) { try { fn(); } catch (e) { console.error('初始化失敗：' + name, e); } }
+document.addEventListener('DOMContentLoaded', () => {
+  const il = document.getElementById('indexLink'); if (il) il.href = CONFIG.INDEX_URL;
+  $('#sndBtn').addEventListener('click', e => { Sound.on = !Sound.on; e.currentTarget.setAttribute('aria-pressed', Sound.on); e.currentTarget.textContent = Sound.on ? '🔊 音效：開' : '🔇 音效：關'; if (Sound.on) Sound.ok(); });
+  const big = store.get('big', false); if (big) { document.body.classList.add('big'); $('#bigBtn').setAttribute('aria-pressed', 'true'); }
+  $('#bigBtn').addEventListener('click', e => { const on = document.body.classList.toggle('big'); e.currentTarget.setAttribute('aria-pressed', on); store.set('big', on); });
+  safe(() => SECTIONS.forEach(S => renderDrill(S.id)), 'drills');
+  safe(updateScores, 'scores'); safe(renderMapping, 'mapping');
+  $('#clearAll').addEventListener('click', () => { store.clear(); QSTATE.results = {}; QSTATE.best = {}; Object.keys(SOLVED).forEach(k => delete SOLVED[k]); SECTIONS.forEach(S => renderDrill(S.id)); updateScores(); });
+  // 倉區切換（一次只顯示一節）
+  const show = (id, scroll) => {
+    if (!['r1','r2','r3','r4','r5','r6','r7','r8','r9','exit'].includes(id)) id = 'r1';
+    $$('.sec').forEach(x => x.classList.toggle('on', x.id === id));
+    $$('.zone').forEach(z => z.setAttribute('aria-current', z.dataset.go === id ? 'true' : 'false'));
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    if (scroll) window.scrollTo({ top: $('.zones').offsetTop, behavior: REDUCED ? 'auto' : 'smooth' });
+  };
+  $$('.zone').forEach(z => z.addEventListener('click', () => show(z.dataset.go, true)));
+  $$('.chips [data-jump]').forEach(c => c.addEventListener('click', () => { const t = document.getElementById(c.dataset.jump); if (t) t.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); }));
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#r"], a[href="#exit"]'); if (a) { e.preventDefault(); show(a.getAttribute('href').slice(1), true); } });
+  show((location.hash || '#r1').slice(1).split('-')[0], false);
+});
+<\/script>
+</body>
+</html>
+
+</script>
 
 <script>
 const CONFIG = {
@@ -15488,7 +16756,7 @@ const CHAPTERS = [
   { id: 'ch7', no: 7, name: '排序算法與數據合併技巧', theme: '木琴音樂工作坊', ready: true },
   { id: 'ch8', no: 8, name: '分析及選擇算法', theme: '算法賽車場', ready: true },
   { id: 'ch9', no: 9, name: '編程在日常生活中的應用', theme: '智能溫室', ready: true },
-  { id: 'ex', no: 0, name: '綜合練習', ready: false }
+  { id: 'ex', no: 0, name: '綜合練習', theme: '密室逃脫', ready: true }
 ];
 (function () {
   document.getElementById('indexLink').href = CONFIG.INDEX_URL;
@@ -15496,7 +16764,7 @@ const CHAPTERS = [
   const tabs = document.getElementById('tabs'), stage = document.getElementById('stage'), frames = {};
   ready.forEach(c => {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.id = c.id;
-    b.textContent = `第 ${c.no} 章 · ${c.theme}`; b.title = c.name;
+    b.textContent = c.no ? `第 ${c.no} 章 · ${c.theme}` : `${c.name} · ${c.theme}`; b.title = c.name;
     b.addEventListener('click', () => show(c.id, true)); tabs.appendChild(b);
   });
   const left = CHAPTERS.filter(c => !c.ready).length;
@@ -15504,15 +16772,15 @@ const CHAPTERS = [
   function show(id, push) {
     const c = ready.find(x => x.id === id) || ready[0]; if (!c) return;
     if (!frames[c.id]) {
-      const f = document.createElement('iframe'); f.title = `第 ${c.no} 章 ${c.name}`;
+      const f = document.createElement('iframe'); f.title = c.no ? `第 ${c.no} 章 ${c.name}` : c.name;
       // 還原內嵌時轉義過的標記
       f.srcdoc = document.getElementById('src-' + c.id).textContent.replace(/<\\\/script/gi, '</script').replace(/<\\!--/g, '<!--');
       stage.appendChild(f); frames[c.id] = f;
     }
     Object.entries(frames).forEach(([k, f]) => f.classList.toggle('on', k === c.id));
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === c.id ? 'true' : 'false'));
-    document.getElementById('crumb').textContent = `選修 C · 第 ${c.no} 章 · ${c.name}`;
-    document.title = `選修 C 第 ${c.no} 章 · ${c.name}`;
+    document.getElementById('crumb').textContent = c.no ? `選修 C · 第 ${c.no} 章 · ${c.name}` : `選修 C · ${c.name} · ${c.theme}`;
+    document.title = c.no ? `選修 C 第 ${c.no} 章 · ${c.name}` : `選修 C ${c.name} · ${c.theme}`;
     if (push) { try { history.replaceState(null, '', '#' + c.id); } catch (e) {} }
     frames[c.id].focus();
   }
