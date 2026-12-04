@@ -334,11 +334,18 @@ flash: [
   {u:1,f:'物件屬性面板六項',b:'位置、旋轉、大小、材質、可見性、碰撞'},
   {u:1,f:'四個變形工具圖示',b:'彎箭頭＝旋轉；上下箭頭＝調高；四角箭嘴＝調大小；十字箭頭＝調位置'},
   {u:1,f:'介面四區',b:'左：工具列；中：場景編輯區；右：素材庫及屬性面板；上：播放與分享'},
+  {u:1,f:'介面操作習慣',b:'物件被選取時出現外框；拖曳空白處轉動視角；滾輪縮放；雙擊物件進入編輯'},
+  {u:1,f:'用手機可以體驗 VR 嗎？',b:'可以：手機加 VR 眼鏡盒可作簡單體驗'},
 
   // 單元二：場景環境、物件操作、相機與操控
   {u:2,f:'Skybox 天空盒的作用',b:'生成 360° 全景天空背景（藍天、日落、星空），決定場景氣氛'},
   {u:2,f:'環境的其他項目',b:'光照與時間、地形、霧、背景音樂'},
   {u:2,f:'Scene 場景',b:'一個完整的 3D 空間；一個專案可以有多個場景'},
+  {u:2,f:'多個場景點樣互相跳轉？',b:'用「切換場景」積木或場景連結'},
+  {u:2,f:'庫分類：Building 建築',b:'牆、地板、柱、欄杆、樓梯'},
+  {u:2,f:'庫分類：Characters 人物',b:'男生、女生、動物角色'},
+  {u:2,f:'庫分類：Items 物件',b:'桌椅、交通工具、工具'},
+  {u:2,f:'庫分類：Nature 自然',b:'樹木、花草、石頭、水'},
   {u:2,f:'插入物件 5 步',b:'① 點擊庫 Library → ② 選分類（如 Building）→ ③ 選物件 → ④ 拖曳到場景 → ⑤ 編輯大小和顏色'},
   {u:2,f:'Duplicate 複製',b:'複製出相同的物件（例：一排椅子、多棵樹）'},
   {u:2,f:'Group 組合',b:'把多個物件併成一個整體，一齊移動'},
@@ -352,18 +359,22 @@ flash: [
   {u:2,f:'走路（Walk）',b:'在地面行走，受地心吸力影響'},
   {u:2,f:'飛翔（Fly）',b:'自由移動及搖頭，不受重力，用 Q／E 升降'},
   {u:2,f:'W／A／S／D',b:'前、左、後、右'},
+  {u:2,f:'第一身漫遊點樣轉頭？',b:'用滑鼠或方向鍵'},
   {u:2,f:'相機想像空氣般穿過物件？',b:'剔除（移除）碰撞 Collision 屬性'},
   {u:2,f:'重力（gravity）',b:'令角色及物件向下墜；開啟碰撞的角色不會穿過地板及牆'},
   {u:2,f:'背景音的檔案格式',b:'.mp3'},
   {u:2,f:'3D 模型的檔案格式',b:'.obj、.stl'},
   {u:2,f:'圖片／影片的檔案格式',b:'圖片：.jpg、.png；影片：.mp4'},
-  {u:2,f:'完成後如何分享？',b:'按「播放」預覽；發佈後取得分享連結或 QR 碼'},
+  {u:2,f:'完成後如何分享？',b:'按「播放」預覽；發佈後取得分享連結或 QR 碼，可嵌入網頁或派給同學；教師可用班級管理分派及評分'},
   {u:2,f:'協作編輯要注意',b:'多人可同時修改，但要注意版本衝突，改動前先溝通分工'},
-  {u:2,f:'物件不顯示／程式不執行，先檢查',b:'是否被隱藏、事件是否設錯、積木次序是否顛倒'},
+  {u:2,f:'物件不顯示／程式不執行，先檢查',b:'是否被隱藏、事件是否設錯（當播放被點擊 vs 當鍵按下）、積木次序是否顛倒'},
 
   // 單元三：CoBlocks、360 影片、AI 素養、閱讀理解
   {u:3,f:'積木五大類',b:'事件、動作、外觀、控制、變數'},
   {u:3,f:'事件積木的作用',b:'啟動程式的「開關」'},
+  {u:3,f:'事件積木有哪些？',b:'當播放被點擊、當按下鍵、當物件被碰撞、當鼠標位於'},
+  {u:3,f:'動作／變形積木有哪些？',b:'在＿秒內移動＿米（方向）、旋轉＿度、轉向、設定位置'},
+  {u:3,f:'控制積木有哪些？',b:'等待＿秒、重複＿次、永遠、如果…否則、平行運行'},
   {u:3,f:'激活 [物件]',b:'點擊該物件時執行入面的積木'},
   {u:3,f:'當鼠標位於 [物件]：是／否',b:'是：游標停在物件上時執行；否：游標離開物件時執行'},
   {u:3,f:'say vs think',b:'say＝說出口（對話泡）；think＝心想（雲朵泡）'},
@@ -375,6 +386,7 @@ flash: [
   {u:3,f:'「==」',b:'邏輯比較：檢查是否相等；「=」才是設定'},
   {u:3,f:'讀程式三步',b:'① 秒數相加＝總時間；② 前後左右各自加減＝淨位移；③ 重複 n 次就乘 n'},
   {u:3,f:'前後＋左右混合，點計距離？',b:'畢氏定理：√(a²＋b²)'},
+  {u:3,f:'讀程式三種常錯',b:'只加時間不看方向；忽略「永遠」不會自動停止；把「重複 2 次」只算一次'},
   {u:3,f:'自轉積木',b:'在＿秒內用 順時針 360° 轉動 [物件]（原地轉）'},
   {u:3,f:'繞圈積木',b:'旋轉 [物件] 順時針 by 360° 使用半徑＿公尺在＿秒（繞一個圓圈）'},
   {u:3,f:'旋轉 by 720°',b:'2 個圈（720° ÷ 360°）'},
@@ -383,6 +395,8 @@ flash: [
   {u:3,f:'除錯三步',b:'① 檢查起點事件有否觸發；② 逐段播放；③ 核對數值與積木次序'},
   {u:3,f:'360 影片拍攝原理',b:'用魚眼鏡頭（超廣角）或多部相機拍攝四周，再拼接（stitching）成全景'},
   {u:3,f:'拼接（Stitching）做得不好',b:'出現接縫、物件變形、畫面跳接'},
+  {u:3,f:'拍 360 影片要注意',b:'重疊足夠畫面、保持相機水平'},
+  {u:3,f:'點樣觀看 360 影片？',b:'拖動畫面或轉動手機改變視角；觀眾只能「看」，不能自由走動'},
   {u:3,f:'拍 360 時攝影師會入鏡，點算？',b:'躲在物件後，或後期用軟件移除'},
   {u:3,f:'完美提示詞公式',b:'Role 角色設定 ＋ Task 具體任務 ＋ Format 格式要求'},
   {u:3,f:'AI 幻覺（Hallucination）',b:'AI 以自信語氣給出不正確或捏造的內容（假數據、假來源）'},
@@ -398,6 +412,9 @@ flash: [
   {u:3,f:'閱讀理解：幾分寫幾點？',b:'每 1 分寫 1 個要點，用完整句子，註明段落'},
   {u:3,f:'閱讀理解「原因題」答法',b:'先寫舊方法的不足，再寫新方法的優點'},
   {u:3,f:'閱讀理解「轉變題」答法',b:'按段落逐點列出前後的改變，每點 1 分'},
+  {u:3,f:'閱讀理解「比較／評價題」答法',b:'一方面寫優點，一方面寫限制，最後下結論'},
+  {u:3,f:'比較題、原因題的寫法',b:'比較題：「甲…；乙…」並指出差異；原因題：「因為…所以…」'},
+  {u:3,f:'閱讀理解：先做甚麼？',b:'先讀題目與分數，再回文章按段落定位（留意「第＿段」）'},
 ],
 
 /* ---------- 2. 記憶翻牌：英中詞彙 ---------- */
@@ -441,7 +458,8 @@ sorts: [
   {title:'SIFT 事實查證四步',steps:['S：Stop 停下來，不要立即相信或轉發','I：Investigate the source 查來源','F：Find better coverage 找其他可靠來源','T：Trace claims 追溯原始出處']},
   {title:'除錯（Debug）三步',steps:['檢查起點事件有否被觸發','逐段播放，看哪一步沒有反應','核對數值（秒、米、角度、次數）與積木次序']},
   {title:'完成作品後的流程',steps:['在場景中完成製作','按「播放」預覽','發佈作品','取得分享連結或 QR 碼派給同學']},
-  {title:'製作 360 影片',steps:['用魚眼鏡頭或多部相機拍攝四周','拍攝時攝影師躲在物件後','用軟件把畫面拼接（stitching）成全景','播放時拖動畫面或轉動手機觀看']},
+  {title:'閱讀理解「比較／評價題」作答次序',steps:['先讀題目與分數，再回文章按段落定位','一方面寫優點','一方面寫限制','最後下結論']},
+  {title:'製作 360 影片',steps:['用魚眼鏡頭或多部相機拍攝四周（重疊足夠畫面、保持相機水平）','拍攝時攝影師躲在物件後','用軟件把畫面拼接（stitching）成全景','播放時拖動畫面或轉動手機觀看']},
 ],
 
 /* ---------- 6. 砌積木（Parsons）----------
@@ -500,18 +518,19 @@ parsons: [
    sol:[[0,0],[1,0],[2,1],[3,1],[4,2],[5,2]],
    why:['程式由「當播放被點擊」開始。','「不斷重複」→ 永遠。','先說「嗨！」，放在永遠裏面。','上下跳 2 次 → 重複 2 times（也在永遠裏面）。','向上移動放在「重複」裏面（縮排兩格）。','向下移動也在「重複」裏面。'],
   },
-  {title:'尋寶計分關卡',
-   task:'按播放後，把變數「分數」設為 0。每次點擊「寶箱」，分數加 1；如果分數 == 3，「Explorer」說「過關！」2 秒。',
+  {title:'尋寶計分關卡（碰撞計分）',
+   task:'按播放後，把變數「分數」設為 0。每次寶箱被碰撞（Explorer 碰到寶箱），分數加 1；如果分數 == 3，「Explorer」說「過關」2 秒。（可能有多餘積木）',
    blocks:[
      {t:'▶ 當播放被點擊',c:'ev'},
      {t:'設定變數 [分數] 為 [0]',c:'da'},
-     {t:'激活 [寶箱]',c:'ev',box:true},
+     {t:'當物件被碰撞 [寶箱]',c:'ev',box:true},
      {t:'改變變數 [分數] 增加 [1]',c:'da'},
      {t:'如果 [分數] == [3]',c:'co',box:true},
-     {t:'[Explorer] 說 ["過關！"] [2] 秒',c:'lo'},
+     {t:'[Explorer] 說 ["過關"] [2] 秒',c:'lo'},
+     {t:'激活 [寶箱]',c:'ev',box:true},
    ],
-   sol:[[0,0],[1,0],[2,0],[3,1],[4,1],[5,2]],
-   why:['程式由「當播放被點擊」開始。','一開始先把分數設為 0。','「點擊寶箱」→ 激活 寶箱。','每次點擊分數加 1：放在激活裏面。','加分後檢查是否等於 3：如果也在激活裏面。','過關句子放在「如果」裏面（縮排兩格）。'],
+   sol:[[0,0],[1,0],[2,0],[3,1],[4,1],[5,2]],extra:[6],
+   why:['程式由「當播放被點擊」開始。','一開始先把分數設為 0（設定變數）。','題目講「被碰撞」→ 當物件被碰撞，不是「激活」（激活＝點擊）。','每次碰撞分數加 1：放在碰撞事件裏面（改變變數）。','加分後檢查是否等於 3：「如果」也在碰撞事件裏面。','「過關」放在「如果」裏面（縮排兩格）。'],
   },
 ],
 
@@ -531,6 +550,14 @@ quiz: [
   {u:1,q:'「Collision」的中文是？',o:['碰撞','複製','組合','連結'],a:0,e:'Collision＝碰撞。'},
   {u:1,q:'下列哪項「不是」常見的 VR 設備？',o:['打印機','頭戴裝置','手柄','定位感應器'],a:0,e:'常見設備：頭戴裝置、手柄、電腦或一體機、定位感應器。'},
   {u:1,q:'彎箭頭圖示的變形工具是用來？',o:['旋轉物件','調較高度','調較大小','調較位置'],a:0,e:'彎箭頭＝旋轉；上下箭頭＝調高；四角箭嘴＝調大小；十字箭頭＝調位置。'},
+  {u:1,q:'是非題：手機加 VR 眼鏡盒亦可作簡單的 VR 體驗。',o:['正確','錯誤'],a:0,e:'筆記 1.1：手機加 VR 眼鏡盒亦可作簡單體驗。',tf:true},
+  {u:1,q:'在場景編輯區想轉動視角，應怎樣做？',o:['拖曳空白處','雙擊物件','按 Delete 鍵','按播放'],a:0,e:'拖曳空白處轉視角；滾輪縮放；雙擊物件進入編輯。'},
+  {u:1,q:'想進入某物件的編輯，應怎樣做？',o:['雙擊物件','拖曳空白處','轉動滾輪','按 Q 鍵'],a:0,e:'雙擊物件可進入編輯；物件被選取時會出現外框。'},
+  {u:2,q:'樹木、花草、石頭屬於庫中哪個分類？',o:['Nature 自然','Building 建築','Characters 人物','Items 物件'],a:0,e:'Nature：樹木、花草、石頭、水。'},
+  {u:2,q:'桌椅、交通工具屬於庫中哪個分類？',o:['Items 物件','Nature 自然','Building 建築','Characters 人物'],a:0,e:'Items：桌椅、交通工具、工具。'},
+  {u:2,q:'牆、地板、樓梯屬於庫中哪個分類？',o:['Building 建築','Items 物件','Nature 自然','Characters 人物'],a:0,e:'Building：牆、地板、柱、欄杆、樓梯。'},
+  {u:2,q:'一個專案有多個場景，怎樣互相跳轉？',o:['用「切換場景」積木或場景連結','重新開一個新專案','用 Duplicate 複製','用 Hide 隱藏'],a:0,e:'筆記 2.1：用「切換場景」積木或場景連結。'},
+  {u:2,q:'程式不執行，原來用了「當按下鍵」而不是「當播放被點擊」。這屬於哪類問題？',o:['事件設錯','物件被隱藏','積木次序顛倒','未開碰撞'],a:0,e:'解難：先檢查是否被隱藏、事件是否設錯、積木次序是否顛倒。'},
   {u:2,q:'Skybox（天空盒）的作用是？',o:['生成 360° 全景天空背景','計算分數','複製物件','連結物件'],a:0,e:'天空盒決定場景氣氛，例如藍天、日落、星空。'},
   {u:2,q:'插入物件的第一步是？',o:['點擊庫（Library）','拖曳到場景','編輯大小和顏色','從列表選物件'],a:0,e:'庫 → 分類 → 物件 → 拖曳 → 編輯。'},
   {u:2,q:'三個物件要一起移動，用哪個功能？',o:['Group 組合','Attach 連結','Hide 隱藏','Offset 軸心偏移'],a:0,e:'把多個物件併成一個整體 → Group。'},
@@ -555,6 +582,12 @@ quiz: [
   {u:3,q:'「永遠」積木的作用是？',o:['不斷循環，不會自己停','只做一次','暫停程式','結束程式'],a:0,e:'永遠＝不斷循環。'},
   {u:3,q:'旋轉 by 720° 是轉多少個圈？',o:['2 個圈','1 個圈','7 個圈','半個圈'],a:0,e:'720° ÷ 360° = 2。'},
   {u:3,q:'變數（Variable）像甚麼？',o:['貼上標籤的盒子','一條直線','一張地圖','一個喇叭'],a:0,e:'用來存放及更新數據，例如分數。'},
+  {u:3,q:'「當物件被碰撞」屬於哪一類積木？',o:['事件','動作','外觀','變數'],a:0,e:'事件：當播放被點擊、當按下鍵、當物件被碰撞、當鼠標位於。'},
+  {u:3,q:'「等待＿秒」屬於哪一類積木？',o:['控制','事件','外觀','變數'],a:0,e:'控制：等待、重複、永遠、如果…否則、平行運行。'},
+  {u:3,q:'下列哪項是讀程式的常見錯誤？',o:['把「重複 2 次」只算一次','把秒數相加','方向相反要抵消','重複 n 次每項乘以 n'],a:0,e:'常錯：只加時間不看方向、忽略「永遠」不會停、把「重複 2 次」只算一次。'},
+  {u:3,q:'拍攝 360 影片時，應該怎樣做？',o:['重疊足夠畫面，並保持相機水平','只拍一個方向','相機越近物件越好','把相機打斜拍'],a:0,e:'筆記 4.1：重疊足夠畫面、保持相機水平。'},
+  {u:3,q:'觀看 360 影片時，觀眾可以怎樣？',o:['拖動畫面或轉動手機改變視角','自由走動到另一個房間','拾起畫面中的物件','改變劇情'],a:0,e:'觀眾只能「看」，不能自由走動。'},
+  {u:3,q:'閱讀理解「比較／評價題」應怎樣作答？',o:['一方面寫優點，一方面寫限制，最後下結論','只寫優點','整段照抄','只寫結論'],a:0,e:'筆記 4.6：優點 → 限制 → 結論。'},
   {u:3,q:'許多小型 360° 相機用哪種鏡頭拍攝？',o:['魚眼鏡頭（超廣角）','長焦鏡頭','微距鏡頭','望遠鏡'],a:0,e:'魚眼鏡頭可拍攝極寬闊範圍。'},
   {u:3,q:'360 影片拼接（stitching）做得不好，會出現？',o:['接縫、物件變形','聲音變大','檔案變細','畫面變黑白'],a:0,e:'接縫、物件變形或畫面跳接。'},
   {u:3,q:'完美提示詞公式包含？',o:['Role＋Task＋Format','Read＋Type＋Find','Run＋Test＋Fix','Rate＋Tag＋File'],a:0,e:'角色設定＋具體任務＋格式要求。'},
@@ -626,6 +659,19 @@ reading: [
       {t:'小隊逢星期三午膳時間在電腦室聚會。',p:null,why:'這是活動安排，與原因無關。'}],
    ],
    model:['AI 會出現幻覺，功課出現虛構數據及不存在的書名 —— 第 1 段','學生直接複製 AI 答案，沒有檢查 —— 第 2 段','學生用錯查核方法（叫 AI 再答一次／相信肯定語氣）—— 第 2 段','希望學生成為負責任的 AI 使用者 —— 第 4 段'],
+  },
+  {title:'用 VR 代替部分實地考察（自擬示範文章）',type:'比較／評價題',
+   q:'試評價學校以 VR 代替部分實地考察的做法：根據文章寫出兩個優點及兩個限制。',need:4,
+   paras:[
+     [{t:'今年中二級的地理考察部分改用 VR 進行，學生在課室戴上頭戴裝置，便可「走到」海岸觀察地貌。',p:null,why:'這是背景介紹，不是優點或限制。'}],
+     [{t:'老師表示，VR 考察不受天氣影響，即使下雨或酷熱也可以如期進行。',p:'a'},
+      {t:'此外，學生不用乘車往返，節省了大量交通時間及車費。',p:'b'},
+      {t:'頭戴裝置由一間科技公司借出。',p:null,why:'這是設備來源，與優點或限制無關。'}],
+     [{t:'不過，有學生表示 VR 畫面雖然清楚，但摸不到岩石、聞不到海水的氣味，感受不及親身到場。',p:'c'},
+      {t:'亦有同學戴上頭戴裝置一段時間後感到頭暈，需要休息。',p:'d'}],
+     [{t:'學校表示，明年會把 VR 考察作為實地考察前的預習，而不會完全取代實地考察。',p:null,why:'這是學校之後的安排，可幫助你寫結論，但不是優點或限制。'}],
+   ],
+   model:['優點：不受天氣影響，下雨或酷熱也可如期進行 —— 第 2 段','優點：不用乘車往返，節省交通時間及車費 —— 第 2 段','限制：摸不到、聞不到，感受不及親身到場 —— 第 3 段','限制：戴頭戴裝置一段時間會頭暈 —— 第 3 段','結論（自己寫）：VR 適合作預習，但未能完全取代實地考察。'],
   },
 ],
 
@@ -999,36 +1045,67 @@ function gAxes() {
   const body = gameShell('axes');
   let score = 0;
   const TOTAL = 6 + 4 + DATA.camera.length;
-  stage1();
-  function axesSVG(colored) {
-    const c = colored ? { x: '#d62828', y: '#2a9d3c', z: '#1d5fd1' } : { x: '#777', y: '#777', z: '#777' };
-    return `<svg viewBox="0 0 260 230" style="width:100%;max-width:320px;background:#fff;border:2px solid var(--dune);border-radius:12px">
-      <line x1="130" y1="140" x2="245" y2="140" stroke="${c.x}" stroke-width="5"/><line x1="130" y1="140" x2="20" y2="140" stroke="${c.x}" stroke-width="3" stroke-dasharray="6 5"/>
-      <line x1="130" y1="140" x2="205" y2="70" stroke="${c.y}" stroke-width="5"/><line x1="130" y1="140" x2="70" y2="196" stroke="${c.y}" stroke-width="3" stroke-dasharray="6 5"/>
-      <line x1="130" y1="140" x2="130" y2="18" stroke="${c.z}" stroke-width="5"/>
-      <circle cx="130" cy="140" r="6" fill="#333"/>
-      <text x="236" y="165" font-size="24" font-weight="bold" fill="#333">X</text><text x="210" y="66" font-size="24" font-weight="bold" fill="#333">Y</text><text x="140" y="26" font-size="24" font-weight="bold" fill="#333">Z</text>
-      <text x="80" y="222" font-size="14" fill="#666">（示意圖：線形不同，不靠顏色）</text></svg>`;
+  /* 第 1 關：看彩色座標軸作判斷（同試卷：顏色＋字母）；一半題目看方塊移動動畫判斷軸 */
+  const AX = {
+    X: { name: '紅色軸（X 軸）', col: '#d62828', dash: '', v: [80, 0], dir: '左右移動' },
+    Y: { name: '綠色軸（Y 軸）', col: '#2a9d3c', dash: '10 6', v: [58, -54], dir: '前後移動（進深）' },
+    Z: { name: '藍色軸（Z 軸）', col: '#1d5fd1', dash: '3 5', v: [0, -80], dir: '上升／下降（離地高度）' },
+  };
+  const MOVE_WORD = { X: ['向右', '向左'], Y: ['向前（向遠處）', '向後（向近處）'], Z: ['上升', '下降'] };
+  function axesSVG(withCube) {
+    const O = [130, 140];
+    const line = (k, w) => { const a = AX[k]; return `<line x1="${O[0] - a.v[0] * (k === 'Z' ? 0 : .9)}" y1="${O[1] - a.v[1] * (k === 'Z' ? 0 : .9)}" x2="${O[0] + a.v[0] * 1.35}" y2="${O[1] + a.v[1] * 1.35}" stroke="${a.col}" stroke-width="${w}" stroke-dasharray="${a.dash}" stroke-linecap="round"/>`; };
+    const lab = (k, dx, dy) => { const a = AX[k]; return `<text x="${O[0] + a.v[0] * 1.35 + dx}" y="${O[1] + a.v[1] * 1.35 + dy}" font-size="22" font-weight="bold" fill="${a.col}">${k}</text>`; };
+    return `<svg id="axsvg" viewBox="0 0 260 240" style="width:100%;max-width:340px;background:#fff;border:2px solid var(--dune);border-radius:12px;touch-action:manipulation">
+      ${['X', 'Y', 'Z'].map(k => line(k, 5)).join('')}
+      ${['X', 'Y', 'Z'].map(k => `<g class="axhit" data-ax="${k}" style="cursor:pointer">${line(k, 26).replace(/stroke="[^"]*"/, 'stroke="transparent"').replace(/stroke-dasharray="[^"]*"/, '')}</g>`).join('')}
+      ${lab('X', -4, 26)}${lab('Y', 6, 4)}${lab('Z', 10, 12)}
+      <circle cx="${O[0]}" cy="${O[1]}" r="5" fill="#333"/>
+      ${withCube ? `<g id="cube" pointer-events="none"><rect x="${O[0] - 13}" y="${O[1] - 13}" width="26" height="26" fill="#f2b84b" stroke="#6b4a10" stroke-width="2"/><polygon points="${O[0] - 13},${O[1] - 13} ${O[0] - 5},${O[1] - 21} ${O[0] + 21},${O[1] - 21} ${O[0] + 13},${O[1] - 13}" fill="#f8d48a" stroke="#6b4a10" stroke-width="2"/><polygon points="${O[0] + 13},${O[1] - 13} ${O[0] + 21},${O[1] - 21} ${O[0] + 21},${O[1] + 5} ${O[0] + 13},${O[1] + 13}" fill="#d99a2b" stroke="#6b4a10" stroke-width="2"/></g>` : ''}
+      <text x="8" y="232" font-size="12" fill="#666">紅實線 X・綠虛線 Y・藍點線 Z</text></svg>`;
+  }
+  function animateCube(ax, sign) {
+    const tok = {}; gAxes._tok = tok; const v = AX[ax].v; const t0 = performance.now();
+    (function f(now) {
+      const g = $('#cube', body); if (!g || gAxes._tok !== tok) return;
+      const t = ((now - t0) % 2200) / 1400; const p = Math.min(1, t);
+      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      g.setAttribute('transform', `translate(${v[0] * .9 * e * sign},${v[1] * .9 * e * sign})`);
+      requestAnimationFrame(f);
+    })(t0);
   }
   function stage1() {
-    body.innerHTML = `<h3>第 1 關：3D 座標軸（6 分）</h3><p class="muted">把顏色及方向拖到正確的軸（亦可先點晶片，再點格仔）。</p>
-      <div class="axes-wrap"><div id="ax">${axesSVG(false)}</div><div>
-      ${['X', 'Y', 'Z'].map(a => `<div class="axis-row"><b>${a} 軸</b><div class="sl" data-a="${a}" data-t="c"></div><div class="sl" data-a="${a}" data-t="d"></div></div>`).join('')}
-      </div></div><p class="muted">晶片：</p><div class="pool" id="pool"></div>
-      <div class="row" style="margin-top:10px"><button class="btn" id="chk">檢查答案</button></div><div id="fbx"></div>`;
-    const kit = chipKit($('#pool', body));
-    const ANS = { X: { c: '紅色', d: '左右' }, Y: { c: '綠色', d: '前後' }, Z: { c: '藍色', d: '上下（離地高度）' } };
-    $$('.sl', body).forEach(s => kit.slot(s));
-    shuffle(['紅色', '綠色', '藍色', '左右', '前後', '上下（離地高度）']).forEach(t => kit.chip(t, t));
-    $('#chk', body).onclick = () => {
-      if ($$('.sl', body).some(s => !s.querySelector('.chip'))) { say('仲有格仔未放晶片呀！'); return; }
-      let ok = 0;
-      $$('.sl', body).forEach(s => { const v = s.querySelector('.chip').dataset.val; const r = v === ANS[s.dataset.a][s.dataset.t]; s.classList.add(r ? 'right' : 'wrong'); if (r) ok++; });
-      score += ok; ok === 6 ? sfx.ok() : sfx.bad();
-      $('#ax', body).innerHTML = axesSVG(true);
-      $('#fbx', body).innerHTML = `<div class="fb ${ok === 6 ? 'ok' : 'no'}">答對 ${ok}／6。記住：<b>X 紅・左右；Y 綠・前後；Z 藍・上下（離地高度）</b>。2D 只有 X、Y；3D 有 X、Y、Z。</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">下一關 →</button></div>`;
-      $('#chk', body).disabled = true; $('#nx', body).onclick = stage2;
-    };
+    const desc = [['在 Delightex 的空間座標系中，代表「上升／下降（離地高度）」的是哪一條軸？', 'Z'], ['代表「左右移動」的是哪一條軸？', 'X'], ['代表「前後移動（進深）」的是哪一條軸？', 'Y']]
+      .map(([q, ax]) => ({ q, ax }));
+    const moves = shuffle(['X', 'Y', 'Z']).map(ax => { const sign = Math.random() < .5 ? 1 : -1; return { ax, sign, q: `👀 看動畫：方塊沿着哪一條軸移動？` }; });
+    const qs = shuffle(desc).map((d, k) => [d, moves[k]]).flat();
+    let i = 0, got = 0;
+    function show() {
+      if (i >= qs.length) {
+        score += got;
+        body.innerHTML = `<h3>第 1 關完成：${got}／6</h3><div class="fb ${got === 6 ? 'ok' : 'no'}">記住筆記 1.3：<b>X 軸紅色・左右；Y 軸綠色・前後（進深）；Z 軸藍色・上升／下降（離地高度）</b>。2D 繪圖只有 X、Y；3D 建模有 X、Y、Z。</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">下一關 →</button></div>`;
+        $('#nx', body).onclick = stage2; return;
+      }
+      const q = qs[i];
+      body.innerHTML = `<h3>第 1 關：3D 座標軸（6 分）</h3><div class="row muted"><span>第 ${i + 1}／6 題</span><span style="margin-left:auto">答對：${got}</span></div><div class="progress"><i style="width:${i / 6 * 100}%"></i></div>
+        <div class="q">${esc(q.q)}</div>
+        <div class="axes-wrap"><div>${axesSVG(q.sign !== undefined)}</div>
+        <div><p class="muted">點座標軸，或按下面的按鈕作答。</p><div class="opts">${['X', 'Y', 'Z'].map(k => `<button class="opt" data-ax="${k}">${AX[k].name}</button>`).join('')}</div></div></div><div id="fbx"></div>`;
+      if (q.sign !== undefined) animateCube(q.ax, q.sign);
+      let done = false;
+      const answer = k => {
+        if (done) return; done = true;
+        const ok = k === q.ax; if (ok) got++;
+        ok ? sfx.ok() : sfx.bad();
+        $$('.opt', body).forEach(b => { b.disabled = true; if (b.dataset.ax === q.ax) b.classList.add('right'); else if (b.dataset.ax === k) b.classList.add('wrong'); });
+        const why = q.sign !== undefined ? `方塊${MOVE_WORD[q.ax][q.sign > 0 ? 0 : 1]} → ${AX[q.ax].dir} → ${AX[q.ax].name}` : `${AX[q.ax].dir} → ${AX[q.ax].name}`;
+        $('#fbx', body).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✔ 答對！' : '✘ 答錯。'}${esc(why)}</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">${i + 1 >= 6 ? '完成第 1 關 ✓' : '下一題 →'}</button></div>`;
+        $('#nx', body).onclick = () => { i++; show(); };
+      };
+      $$('.opt', body).forEach(b => b.onclick = () => answer(b.dataset.ax));
+      $$('.axhit', body).forEach(g => g.addEventListener('click', () => answer(g.dataset.ax)));
+    }
+    show();
   }
   function stage2() {
     const tools = shuffle([['rotate', '旋轉物件'], ['height', '調較高度'], ['scale', '調較大小'], ['move', '調較位置']]);
@@ -1048,6 +1125,7 @@ function gAxes() {
       $('#chk', body).disabled = true; $('#nx', body).onclick = stage3;
     };
   }
+  stage1();
   function stage3() {
     runMC(body, {
       qs: shuffle(DATA.camera), head: `<h3>第 3 關：相機與操控（${DATA.camera.length} 分）</h3>`,
@@ -1416,12 +1494,12 @@ function gReading() {
   const body = gameShell('reading');
   const list = DATA.reading; let k = 0, got = 0, need = 0;
   function round() {
-    if (k >= list.length) return result('reading', starsBy(got / need), `三篇文章合共得 ${got}／${need} 分`, gReading);
+    if (k >= list.length) return result('reading', starsBy(got / need), `全部文章合共得 ${got}／${need} 分`, gReading);
     const R = list[k]; const sents = [];
     const html = R.paras.map((p, pi) => `<p class="para"><span class="pn">第 ${pi + 1} 段</span>${p.map(s => { sents.push(Object.assign({ para: pi + 1 }, s)); return `<span class="sent" data-i="${sents.length - 1}">${esc(s.t)}</span>`; }).join('')}</p>`).join('');
     body.innerHTML = `<div class="row muted"><span>文章 ${k + 1}／${list.length}・${esc(R.type)}</span></div><div class="progress"><i style="width:${k / list.length * 100}%"></i></div>
       <h3>${esc(R.title)}</h3><div class="article">${html}</div>
-      <div class="fb ok" style="margin-top:10px"><b>題目：</b>${esc(R.q)}（${R.need} 分）<br><span class="muted">點選文章中「可以作答案」的句子，一句一點。<b>一點一意思、註明段落、不要重複同一點！</b>${R.type === '原因題' ? '原因題：先搵舊方法不足，再搵新方法優點。' : '轉變題：要寫「之後」變成點，唔係「之前」。'}</span></div>
+      <div class="fb ok" style="margin-top:10px"><b>題目：</b>${esc(R.q)}（${R.need} 分）<br><span class="muted">點選文章中「可以作答案」的句子，一句一點。<b>一點一意思、註明段落、不要重複同一點！</b>${R.type === '原因題' ? '原因題：先搵舊方法不足，再搵新方法優點。' : R.type === '轉變題' ? '轉變題：要寫「之後」變成點，唔係「之前」。' : '比較／評價題：一方面寫優點，一方面寫限制，最後下結論。'}</span></div>
       <div class="row" style="margin-top:8px"><span id="cnt" class="muted">已選 0 句</span><button class="btn" id="sub">提交答案</button></div><div id="fbx"></div>`;
     $$('.sent', body).forEach(el => el.onclick = () => { if (el.dataset.lock) return; el.classList.toggle('pick'); sfx.flip(); $('#cnt', body).textContent = '已選 ' + $$('.sent.pick', body).length + ' 句'; });
     $('#sub', body).onclick = () => {
