@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中二電腦科｜VR 絲路溫習大冒險</title>
+<style>
+:root{
+  --sand:#f7ecd6; --sand2:#efdcb5; --dune:#e2c08a; --ink:#3a2a1a; --ink2:#6b5440;
+  --terra:#c4622d; --terra2:#a24e20; --teal:#1f7a7a; --teal2:#165f5f; --gold:#e8a91c;
+  --ok:#2e8b57; --bad:#c0392b; --card:#fffaf0;
+  --ev:#f4b400; --mo:#4a90e2; --lo:#8e5cc8; --co:#f08a24; --da:#3aa35b;
+  --r:16px; --shadow:0 4px 14px rgba(90,60,20,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;font-size:18px;color:var(--ink);
+  background:linear-gradient(180deg,#fbe9c7 0%,#f7ecd6 40%,#efd9ad 100%);min-height:100vh;line-height:1.55}
+button{font:inherit;cursor:pointer}
+header.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 14px;
+  background:rgba(255,248,232,.95);border-bottom:3px solid var(--dune);backdrop-filter:blur(4px)}
+header.top h1{font-size:19px;margin:0;flex:1;line-height:1.25}
+header.top h1 small{display:block;font-size:13px;color:var(--ink2);font-weight:normal}
+.icon-btn{border:2px solid var(--dune);background:#fff;border-radius:12px;min-width:44px;height:44px;font-size:18px;padding:0 10px}
+.icon-btn:hover{background:var(--sand2)}
+#starTotal{font-weight:bold;white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:14px 14px 90px}
+
+/* guide */
+#guide{position:fixed;left:10px;bottom:10px;z-index:60;display:flex;align-items:flex-end;gap:8px;pointer-events:none;max-width:min(560px,calc(100vw - 20px))}
+#guideAv{width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--terra);overflow:hidden;flex:none;box-shadow:var(--shadow);pointer-events:auto;cursor:pointer}
+#guideAv img,#guideAv svg{width:100%;height:100%;object-fit:cover;display:block;background:#ffe7c2}
+#guideAv .m,#guideAv .shades{display:none}
+#guideAv[data-mood=explain] .m-explain,#guideAv[data-mood=correct] .m-correct,#guideAv[data-mood=great] .m-great,#guideAv[data-mood=great] .shades,#guideAv[data-mood=wrong] .m-wrong,#guideAv[data-mood=think] .m-think,#guideAv[data-mood=cheer] .m-cheer{display:inline}
+#bubble{background:#fff;border:2px solid var(--terra);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:16px;box-shadow:var(--shadow);
+  transition:opacity .3s,transform .3s;pointer-events:auto}
+#bubble.hide{opacity:0;transform:translateY(8px)}
+#bubble b{color:var(--terra2)}
+
+/* map */
+.hero{background:var(--card);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);margin-bottom:16px;border:2px solid var(--sand2)}
+.hero h2{margin:0 0 4px;font-size:22px}
+.route{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:720px){.route{grid-template-columns:1fr}}
+.station{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;border:2px solid var(--sand2);position:relative}
+.station .tag{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px}
+.station h3{margin:6px 0 2px;font-size:20px}
+.station p.sub{margin:0 0 10px;color:var(--ink2);font-size:15px}
+.station .big{font-size:34px;position:absolute;right:12px;top:8px}
+.gbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:6px 0;padding:10px 12px;border-radius:12px;
+  border:2px solid var(--dune);background:#fff;text-align:left;min-height:52px;transition:transform .1s}
+.gbtn:hover{transform:translateY(-2px);background:#fff7e6}
+.gbtn .stars{color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.gbtn.locked{opacity:.6}
+.station.final{grid-column:1/-1;background:linear-gradient(135deg,#fff3d6,#ffe1b8);border-color:var(--gold)}
+.route-line{grid-column:1/-1;height:0;border-top:4px dashed var(--dune);margin:-4px 0}
+
+/* panels */
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;border:2px solid var(--sand2)}
+.gtitle{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.gtitle h2{margin:0;font-size:22px;flex:1}
+.back{border:2px solid var(--dune);background:#fff;border-radius:12px;padding:6px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:none;border-radius:12px;padding:10px 18px;min-height:46px;background:var(--terra);color:#fff;font-weight:bold;box-shadow:0 3px 0 var(--terra2)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--terra2)}
+.btn.teal{background:var(--teal);box-shadow:0 3px 0 var(--teal2)}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--dune);box-shadow:none}
+.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:2px solid var(--dune);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:none;background:#fff;padding:8px 12px;min-height:42px}
+.seg button.on{background:var(--teal);color:#fff}
+.muted{color:var(--ink2);font-size:15px}
+.progress{height:10px;background:var(--sand2);border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;font-size:16px}
+.fb.ok{background:#e4f4ea;border:2px solid var(--ok)}
+.fb.no{background:#fbe6e3;border:2px solid var(--bad)}
+.hidden{display:none!important}
+
+/* MC */
+.q{font-size:20px;font-weight:bold;margin:6px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--dune);background:#fff;border-radius:12px;padding:12px 14px;min-height:52px;font-size:18px}
+.opt:hover{background:#fff7e6}
+.opt.right{background:#dff3e6;border-color:var(--ok)}
+.opt.wrong{background:#fbe0dc;border-color:var(--bad)}
+.timer{height:8px;border-radius:9px;background:var(--sand2);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--gold);width:100%}
+.combo{font-weight:bold;color:var(--terra)}
+
+/* flash */
+.flash-wrap{perspective:1000px;margin:12px auto;max-width:560px}
+.flash{position:relative;height:280px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;touch-action:pan-y}
+.flash.flip{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:22px;text-align:center;box-shadow:var(--shadow)}
+.flash .front{background:linear-gradient(145deg,#fffaf0,#f6e2bb);border:3px solid var(--dune);font-size:26px;font-weight:bold}
+.flash .back{background:linear-gradient(145deg,#e8f5f3,#c9e8e4);border:3px solid var(--teal);transform:rotateY(180deg);font-size:21px}
+.flash .face small{position:absolute;top:10px;left:14px;font-size:13px;color:var(--ink2);font-weight:normal}
+.boxes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:15px}
+.boxes span{background:#fff;border:2px solid var(--dune);border-radius:10px;padding:3px 10px}
+
+/* memory */
+.mgrid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+@media (min-width:700px){.mgrid.n20{grid-template-columns:repeat(5,1fr)}}
+.mcard{aspect-ratio:1/0.8;border-radius:12px;border:2px solid var(--dune);background:repeating-linear-gradient(45deg,var(--terra) 0 10px,#d77a45 10px 20px);
+  color:transparent;font-weight:bold;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;font-size:clamp(13px,3.6vw,18px);transition:transform .25s}
+.mcard.open{background:#fff;color:var(--ink);transform:rotateY(0)}
+.mcard.done{background:#dff3e6;color:var(--ok);border-color:var(--ok)}
+
+/* drag & slots */
+.chip{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;min-height:44px;border-radius:12px;background:#fff;border:2px solid var(--teal);
+  font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;margin:4px}
+.chip.sel{outline:4px solid var(--gold)}
+.chip.dragging{opacity:.35}
+.drag-ghost{position:fixed;z-index:999;pointer-events:none;opacity:.9;transform:rotate(-3deg);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.pool{min-height:64px;border:2px dashed var(--dune);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;align-items:center;background:#fffdf7}
+.slot{min-height:58px;border:3px dashed var(--teal);border-radius:12px;padding:3px;display:flex;align-items:center;justify-content:center;background:#f2fbfa}
+.drop.over{background:#fff1c9;border-color:var(--gold)}
+.slot.right{border-style:solid;border-color:var(--ok);background:#e4f4ea}
+.slot.wrong{border-style:solid;border-color:var(--bad);background:#fbe6e3}
+.slot .chip{margin:0}
+.axes-wrap{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:14px;align-items:center}
+@media (max-width:640px){.axes-wrap{grid-template-columns:1fr}}
+.axis-row{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;align-items:center;margin:6px 0}
+.axis-row b{font-size:22px;text-align:center}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:640px){.tools-grid{grid-template-columns:repeat(2,1fr)}}
+.tool{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool svg{width:72px;height:72px;background:#fff;border:2px solid #999;border-radius:12px}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.step .slot{justify-content:flex-start}
+.chip.long{font-weight:normal;text-align:left;justify-content:flex-start}
+
+/* blocks */
+.blk{display:inline-block;border-radius:8px;padding:6px 10px;color:#fff;font-weight:bold;font-size:16px;line-height:1.4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.blk.ev{background:var(--ev);color:#3a2a00}
+.blk.mo{background:var(--mo)}
+.blk.lo{background:var(--lo)}
+.blk.co{background:var(--co)}
+.blk.da{background:var(--da)}
+.blk .v{display:inline-block;background:rgba(255,255,255,.28);border-radius:999px;padding:0 8px;margin:0 2px}
+.prog{background:#fbfbfb;border:2px solid #ddd;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;overflow-x:auto}
+.prog .line{display:flex;align-items:stretch}
+.prog .bar{width:14px;flex:none;border-radius:4px 0 0 4px;margin-right:4px}
+.bar.co{background:var(--co)} .bar.ev{background:var(--ev)}
+.trace-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.trace-grid{grid-template-columns:1fr}}
+canvas#tc{width:100%;max-width:420px;aspect-ratio:1;background:#fffdf5;border:2px solid var(--dune);border-radius:12px;display:block;margin:0 auto}
+.ans-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.ans-in input{width:110px;font-size:20px;padding:8px;border:2px solid var(--dune);border-radius:10px;text-align:center}
+
+/* parsons */
+.pz{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+@media (max-width:760px){.pz{grid-template-columns:1fr}}
+.palette{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:120px;border:2px dashed var(--dune);border-radius:12px;padding:8px;background:#fffdf7}
+.palette .blk{touch-action:none;user-select:none;cursor:grab}
+.palette .blk.sel{outline:4px solid var(--gold)}
+.work{min-height:220px;border:3px dashed var(--teal);border-radius:12px;padding:8px;background:#f8fdfc;display:flex;flex-direction:column;gap:4px}
+.wrow{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.wrow .wmain{display:flex;align-items:center;flex:1 1 auto;min-width:0}
+.wrow .guides{display:flex;align-self:stretch;flex:none}
+.wrow .guides i{width:16px;border-left:6px solid;margin-right:4px;border-radius:2px}
+.wrow .blk{flex:0 1 auto}
+.wrow.right .blk{outline:3px solid var(--ok)}
+.wrow.wrong .blk{outline:3px dashed var(--bad)}
+.rb{border:1px solid #bbb;background:#fff;border-radius:8px;min-width:34px;height:34px;font-size:15px;padding:0}
+.rbs{display:flex;gap:2px;margin-left:auto;flex:none}
+.empty-hint{color:#999;font-size:15px;padding:20px;text-align:center}
+
+/* reading */
+.article{background:#fff;border:2px solid var(--dune);border-radius:12px;padding:12px 14px;line-height:1.9}
+.article .para{margin:0 0 10px}
+.article .pn{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;font-size:13px;padding:0 6px;margin-right:6px}
+.sent{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .15s}
+.sent:hover{background:#fff1c9}
+.sent.pick{background:#ffe08a;box-shadow:0 0 0 2px var(--gold)}
+.sent.good{background:#cfeedd}
+.sent.badpick{background:#f8cdc6}
+.sent.miss{text-decoration:underline wavy var(--ok)}
+
+/* result & modal */
+.result{text-align:center;padding:20px}
+.result .bigstars{font-size:54px;color:var(--gold);letter-spacing:6px}
+.modal{position:fixed;inset:0;background:rgba(40,25,10,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal .box{background:var(--card);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.form-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.form-row input{font-size:18px;padding:8px;border:2px solid var(--dune);border-radius:10px;flex:1;min-width:120px}
+
+.opt:disabled{color:var(--ink);opacity:1;cursor:default}
+@media (max-width:520px){
+  header.top h1{font-size:16px} header.top h1 small{display:none}
+  .icon-btn{min-width:40px;height:40px;padding:0 6px}
+  #guideAv{width:50px;height:50px;opacity:.92}
+  #guide,#guideAv{pointer-events:none}
+  .wrow{flex-wrap:wrap}
+  .wrow .rbs{flex-basis:100%;justify-content:flex-end;margin:2px 0 4px}
+  .wrow .blk{font-size:15px}
+}
+#cert{display:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:300}
+
+@media print{
+  body{background:#fff}
+  body *{visibility:hidden}
+  #cert,#cert *{visibility:visible}
+  #cert{display:block!important;position:absolute;left:0;top:0;width:100%}
+}
+.cert-inner{border:10px double #000;padding:36px 30px;text-align:center;color:#000;font-family:"PMingLiU","新細明體","Noto Serif CJK TC",serif;background:#fff}
+.cert-inner h1{font-size:40px;margin:6px 0 10px;letter-spacing:8px}
+.cert-inner .nm{font-size:32px;border-bottom:2px solid #000;display:inline-block;min-width:60%;padding:4px 20px;margin:12px 0}
+.cert-inner .lv{font-size:28px;font-weight:bold;border:3px solid #000;display:inline-block;padding:6px 24px;margin:12px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn" id="homeBtn" title="返回地圖">🗺️</button>
+  <h1>VR 絲路溫習大冒險<small>中二電腦科・第一學期考試溫習</small></h1>
+  <span id="starTotal">⭐ 0</span>
+  <button class="icon-btn" id="certBtn" title="列印證書">📜</button>
+  <button class="icon-btn" id="muteBtn" title="靜音">🔊</button>
+</header>
+<main id="app"></main>
+<div id="guide"><div id="guideAv" title="呂Sir（點我有小貼士）" data-mood="explain"><svg id="lusirSvg" class="lusir" viewBox="0 0 120 120" role="img" aria-label="卡通版呂 Sir">
+      <g class="body">
+        <path d="M14 122c2-20 20-28 46-28s44 8 46 28z" fill="#7d7a5c" stroke="#1B2033" stroke-width="2.4"/>
+        <path d="M60 118 44 94h32z" fill="#d7e6f5" stroke="#1B2033" stroke-width="1.8"/>
+        <path d="M44 94l9 5 7 17-18-12zM76 94l-9 5-7 17 18-12z" fill="#eef5fb" stroke="#1B2033" stroke-width="1.6"/>
+        <rect x="51" y="80" width="18" height="16" rx="6" fill="#efc29b"/>
+      </g>
+      <g class="head">
+        <ellipse cx="31" cy="58" rx="5" ry="8" fill="#f3c9a3" stroke="#1B2033" stroke-width="2"/>
+        <ellipse cx="89" cy="58" rx="5" ry="8" fill="#f3c9a3" stroke="#1B2033" stroke-width="2"/>
+        <rect x="33" y="24" width="54" height="60" rx="25" fill="#f7d6b6" stroke="#1B2033" stroke-width="2.4"/>
+        <path d="M30 52C25 18 46 7 62 9c22 1 34 16 29 43-1-11-6-19-13-22-12 6-31 5-41 0-4 6-6 12-7 22z" fill="#1d1918"/>
+        <path d="M45 13c6-3 14-3 20 0" stroke="#3a3433" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g class="specs" fill="rgba(255,255,255,.35)" stroke="#3b3b3b" stroke-width="2.4"><rect x="36" y="46" width="21" height="16" rx="7"/><rect x="63" y="46" width="21" height="16" rx="7"/><path d="M57 53q3-3 6 0M36 52l-5-2M84 52l5-2" fill="none"/></g>
+      </g>
+      <!-- 1 講解 -->
+      <g class="m m-explain">
+        <circle cx="46.5" cy="54.5" r="2.8" fill="#1B2033"/><circle cx="73.5" cy="54.5" r="2.8" fill="#1B2033"/>
+        <path d="M40 42q6-4 12 0M68 42q6-4 12 0" stroke="#1d1918" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M50 70q10 11 20 0z" fill="#fff" stroke="#7a2b2b" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M100 108v-26" stroke="#efc29b" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="80" r="4.5" fill="#efc29b" stroke="#1B2033" stroke-width="1.6"/>
+      </g>
+      <!-- 2 答對：豎拇指 -->
+      <g class="m m-correct">
+        <path d="M41 56q5.5-6 11 0M68 56q5.5-6 11 0" stroke="#1B2033" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M47 69q13 16 26 0z" fill="#fff" stroke="#7a2b2b" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M40 41q6-5 12-1M68 40q6-4 12 1" stroke="#1d1918" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <rect x="94" y="92" width="18" height="16" rx="6" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/>
+        <rect x="99" y="74" width="8" height="21" rx="4" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/>
+      </g>
+      <!-- 3 大讚：雙手拇指＋星眼 -->
+      <g class="m m-great">
+        <path d="M46 49l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4zM73 49l1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4z" fill="#F2B705" stroke="#1B2033" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M46 68q14 19 28 0z" fill="#fff" stroke="#7a2b2b" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M40 39q6-6 12-2M68 37q6-4 12 2" stroke="#1d1918" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <rect x="94" y="92" width="18" height="16" rx="6" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/><rect x="99" y="74" width="8" height="21" rx="4" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/>
+        <rect x="8" y="92" width="18" height="16" rx="6" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/><rect x="13" y="74" width="8" height="21" rx="4" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/>
+      </g>
+      <!-- 4 答錯：鼓勵（握拳） -->
+      <g class="m m-wrong">
+        <circle cx="46.5" cy="56" r="2.8" fill="#1B2033"/><circle cx="73.5" cy="56" r="2.8" fill="#1B2033"/>
+        <path d="M40 44l12-3M80 44l-12-3" stroke="#1d1918" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M51 73q9 5 18 0" stroke="#7a2b2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <rect x="93" y="84" width="17" height="17" rx="6" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/><path d="M97 89h9M97 94h9" stroke="#1B2033" stroke-width="1.2"/>
+      </g>
+      <!-- 5 思考 -->
+      <g class="m m-think">
+        <circle cx="48" cy="52.5" r="2.8" fill="#1B2033"/><circle cx="75" cy="52.5" r="2.8" fill="#1B2033"/>
+        <path d="M40 42q6-3 12 0M68 36q6-5 12 0" stroke="#1d1918" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="62" cy="74" rx="4" ry="3.2" fill="#7a2b2b"/>
+        <ellipse cx="78" cy="92" rx="9" ry="6.5" fill="#efc29b" stroke="#1B2033" stroke-width="1.8"/>
+        <circle cx="100" cy="22" r="4" fill="#fff" stroke="#1B2033" stroke-width="1.6"/><circle cx="108" cy="11" r="6" fill="#fff" stroke="#1B2033" stroke-width="1.6"/>
+      </g>
+      <!-- 6 慶祝：雙手高舉 -->
+      <g class="m m-cheer">
+        <path d="M41 56q5.5-6 11 0M68 56q5.5-6 11 0" stroke="#1B2033" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M46 67q14 20 28 0z" fill="#fff" stroke="#7a2b2b" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 100L10 70M96 100l14-30" stroke="#efc29b" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="10" cy="68" r="5" fill="#efc29b" stroke="#1B2033" stroke-width="1.6"/><circle cx="110" cy="68" r="5" fill="#efc29b" stroke="#1B2033" stroke-width="1.6"/>
+        <path d="M18 30l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1zM104 34l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#F2B705" stroke="#1B2033" stroke-width="1"/>
+      </g>
+      <!-- 太陽眼鏡（連擊 3+） -->
+      <g class="shades">
+        <path d="M33 46h54v4h-3c0 9-4 13-11 13s-10-5-11-11h-4c-1 6-4 11-11 11s-11-4-11-13h-3z" fill="#1B2033"/>
+        <path d="M40 50l6 0M67 50l6 0" stroke="#7d8bb0" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg></div><div id="bubble" class="hide"></div></div>
+<div id="cert"></div>
+<canvas id="fx"></canvas>
+<script>
+/* =====================================================================
+   DATA：所有題目資料集中在這裏，老師可以自行加題或改字。
+   u = 單元（1／2／3）
+   ===================================================================== */
+const DATA = {
+
+/* ---------- 1. 閃卡：f = 正面（題目／英文）, b = 背面（答案／中文）---------- */
+flash: [
+  // 單元一：VR 概念、英中詞彙、3D 座標
+  {u:1,f:'Virtual reality',b:'虛擬實境（VR）'},
+  {u:1,f:'VR 的定義',b:'以電腦生成的 3D 場景，配合頭戴裝置及手柄，讓使用者以第一身「置身其中」，可觀看、走動及互動'},
+  {u:1,f:'沉浸感（immersive）來自哪三方面？',b:'視覺（立體畫面）、聽覺（立體音效）、互動（手柄／鍵盤）'},
+  {u:1,f:'VR 與 360 影片最大分別',b:'VR 由電腦生成，可走動、可互動；360 影片是實景拍攝，只能原地轉頭觀看'},
+  {u:1,f:'VR 常見設備',b:'頭戴裝置（HMD）、手柄、電腦或一體機、定位感應器'},
+  {u:1,f:'VR 的應用（說三個）',b:'虛擬考察教學、職業訓練（消防、醫護）、復康及社交訓練、虛擬導賞、遊戲與展覽'},
+  {u:1,f:'Library',b:'庫（可插入物件的素材庫）'},
+  {u:1,f:'Gallery',b:'畫廊（範例／作品畫廊）⚠ 不是素材庫！'},
+  {u:1,f:'Building',b:'建築物件'},
+  {u:1,f:'Characters',b:'人物'},
+  {u:1,f:'Images',b:'圖片'},
+  {u:1,f:'Material',b:'材質（改顏色／質感）'},
+  {u:1,f:'Collision',b:'碰撞'},
+  {u:1,f:'Duplicate',b:'複製'},
+  {u:1,f:'Environment',b:'環境'},
+  {u:1,f:'Skybox',b:'天空盒'},
+  {u:1,f:'Attach',b:'連結／黏合'},
+  {u:1,f:'Group',b:'組合'},
+  {u:1,f:'Variable',b:'變數'},
+  {u:1,f:'Animation',b:'動畫'},
+  {u:1,f:'Uploads',b:'上載素材'},
+  {u:1,f:'Viewpoint',b:'視角'},
+  {u:1,f:'Scene',b:'場景'},
+  {u:1,f:'X 軸',b:'紅色・左右移動'},
+  {u:1,f:'Y 軸',b:'綠色・前後移動'},
+  {u:1,f:'Z 軸',b:'藍色・上升／下降（離地高度）'},
+  {u:1,f:'2D 與 3D 的分別',b:'2D 只有 X、Y 兩軸（長、闊）；3D 有 X、Y、Z 三軸（長、闊、高）'},
+  {u:1,f:'要改物件顏色，改哪個屬性？',b:'材質（Material）'},
+  {u:1,f:'要物件消失但不刪除？',b:'可見性（隱藏 Hide）'},
+  {u:1,f:'物件屬性面板六項',b:'位置、旋轉、大小、材質、可見性、碰撞'},
+  {u:1,f:'四個變形工具圖示',b:'彎箭頭＝旋轉；上下箭頭＝調高；四角箭嘴＝調大小；十字箭頭＝調位置'},
+  {u:1,f:'介面四區',b:'左：工具列；中：場景編輯區；右：素材庫及屬性面板；上：播放與分享'},
+
+  // 單元二：場景環境、物件操作、相機與操控
+  {u:2,f:'Skybox 天空盒的作用',b:'生成 360° 全景天空背景（藍天、日落、星空），決定場景氣氛'},
+  {u:2,f:'環境的其他項目',b:'光照與時間、地形、霧、背景音樂'},
+  {u:2,f:'Scene 場景',b:'一個完整的 3D 空間；一個專案可以有多個場景'},
+  {u:2,f:'插入物件 5 步',b:'① 點擊庫 Library → ② 選分類（如 Building）→ ③ 選物件 → ④ 拖曳到場景 → ⑤ 編輯大小和顏色'},
+  {u:2,f:'Duplicate 複製',b:'複製出相同的物件（例：一排椅子、多棵樹）'},
+  {u:2,f:'Group 組合',b:'把多個物件併成一個整體，一齊移動'},
+  {u:2,f:'Attach／Link 連結',b:'把甲物件固定到乙物件上，隨乙移動（路牌文字固定在木牌、武器握在手上）'},
+  {u:2,f:'Hide 隱藏',b:'暫時不顯示物件'},
+  {u:2,f:'Teleport 傳送點',b:'把角色瞬間移到指定位置'},
+  {u:2,f:'Offset 軸心偏移',b:'調整物件旋轉的中心點（令門以門軸旋轉）'},
+  {u:2,f:'角色「浮」在物件上，點算？',b:'先調整到合適位置與角度，再用 Attach 連到該物件'},
+  {u:2,f:'固定視圖（Fixed view）',b:'視角固定，只看指定方向（展品介紹）'},
+  {u:2,f:'位置固定（Fixed position）',b:'位置不變，但可以轉頭觀看（360 全景導賞）'},
+  {u:2,f:'走路（Walk）',b:'在地面行走，受地心吸力影響'},
+  {u:2,f:'飛翔（Fly）',b:'自由移動及搖頭，不受重力，用 Q／E 升降'},
+  {u:2,f:'W／A／S／D',b:'前、左、後、右'},
+  {u:2,f:'相機想像空氣般穿過物件？',b:'剔除（移除）碰撞 Collision 屬性'},
+  {u:2,f:'重力（gravity）',b:'令角色及物件向下墜；開啟碰撞的角色不會穿過地板及牆'},
+  {u:2,f:'背景音的檔案格式',b:'.mp3'},
+  {u:2,f:'3D 模型的檔案格式',b:'.obj、.stl'},
+  {u:2,f:'圖片／影片的檔案格式',b:'圖片：.jpg、.png；影片：.mp4'},
+  {u:2,f:'完成後如何分享？',b:'按「播放」預覽；發佈後取得分享連結或 QR 碼'},
+  {u:2,f:'協作編輯要注意',b:'多人可同時修改，但要注意版本衝突，改動前先溝通分工'},
+  {u:2,f:'物件不顯示／程式不執行，先檢查',b:'是否被隱藏、事件是否設錯、積木次序是否顛倒'},
+
+  // 單元三：CoBlocks、360 影片、AI 素養、閱讀理解
+  {u:3,f:'積木五大類',b:'事件、動作、外觀、控制、變數'},
+  {u:3,f:'事件積木的作用',b:'啟動程式的「開關」'},
+  {u:3,f:'激活 [物件]',b:'點擊該物件時執行入面的積木'},
+  {u:3,f:'當鼠標位於 [物件]：是／否',b:'是：游標停在物件上時執行；否：游標離開物件時執行'},
+  {u:3,f:'say vs think',b:'say＝說出口（對話泡）；think＝心想（雲朵泡）'},
+  {u:3,f:'重複 n 次',b:'做固定次數'},
+  {u:3,f:'永遠',b:'不斷循環，不會自己停'},
+  {u:3,f:'如果…否則',b:'按條件二選一'},
+  {u:3,f:'平行運行（Run parallel）',b:'多段動作同時進行，不互相阻塞（巡邏、背景動畫）'},
+  {u:3,f:'變數（Variable）',b:'像貼上標籤的盒子，存放及更新數據（如分數 score）'},
+  {u:3,f:'「==」',b:'邏輯比較：檢查是否相等；「=」才是設定'},
+  {u:3,f:'讀程式三步',b:'① 秒數相加＝總時間；② 前後左右各自加減＝淨位移；③ 重複 n 次就乘 n'},
+  {u:3,f:'前後＋左右混合，點計距離？',b:'畢氏定理：√(a²＋b²)'},
+  {u:3,f:'自轉積木',b:'在＿秒內用 順時針 360° 轉動 [物件]（原地轉）'},
+  {u:3,f:'繞圈積木',b:'旋轉 [物件] 順時針 by 360° 使用半徑＿公尺在＿秒（繞一個圓圈）'},
+  {u:3,f:'旋轉 by 720°',b:'2 個圈（720° ÷ 360°）'},
+  {u:3,f:'設置一個驅動 [物件] 到 Run 的循環',b:'令角色不停做 Run（奔跑）動畫'},
+  {u:3,f:'顯示帶有名稱的信息面板',b:'彈出面板：要寫標題、文本，有需要加圖片'},
+  {u:3,f:'除錯三步',b:'① 檢查起點事件有否觸發；② 逐段播放；③ 核對數值與積木次序'},
+  {u:3,f:'360 影片拍攝原理',b:'用魚眼鏡頭（超廣角）或多部相機拍攝四周，再拼接（stitching）成全景'},
+  {u:3,f:'拼接（Stitching）做得不好',b:'出現接縫、物件變形、畫面跳接'},
+  {u:3,f:'拍 360 時攝影師會入鏡，點算？',b:'躲在物件後，或後期用軟件移除'},
+  {u:3,f:'完美提示詞公式',b:'Role 角色設定 ＋ Task 具體任務 ＋ Format 格式要求'},
+  {u:3,f:'AI 幻覺（Hallucination）',b:'AI 以自信語氣給出不正確或捏造的內容（假數據、假來源）'},
+  {u:3,f:'面對 AI 幻覺的正確查核方法',b:'用搜尋引擎交叉比對來源、留意知識庫時效性、運用常理判斷'},
+  {u:3,f:'查核 AI 的錯誤做法',b:'信 AI 的自信語氣、數據複雜就當正確、叫 AI 再答一次同一問題'},
+  {u:3,f:'SIFT：S',b:'Stop 停下來（不要立即相信或轉發）'},
+  {u:3,f:'SIFT：I',b:'Investigate the source 查來源'},
+  {u:3,f:'SIFT：F',b:'Find better coverage 找其他可靠來源交叉比對'},
+  {u:3,f:'SIFT：T',b:'Trace claims 追溯原始出處'},
+  {u:3,f:'今日 AI 能做到',b:'撰寫文章、編寫程式、設計測驗、生成圖片影片、翻譯及摘要'},
+  {u:3,f:'今日 AI 做不到',b:'維修硬件、運送實物、烹飪、動手術、駕駛、預測彩票、讀取思想、製造實體機械人'},
+  {u:3,f:'使用 AI 的倫理',b:'尊重版權、保護私隱、標明 AI 生成、不偽造他人影像或聲音'},
+  {u:3,f:'閱讀理解：幾分寫幾點？',b:'每 1 分寫 1 個要點，用完整句子，註明段落'},
+  {u:3,f:'閱讀理解「原因題」答法',b:'先寫舊方法的不足，再寫新方法的優點'},
+  {u:3,f:'閱讀理解「轉變題」答法',b:'按段落逐點列出前後的改變，每點 1 分'},
+],
+
+/* ---------- 2. 記憶翻牌：英中詞彙 ---------- */
+vocab: [
+  ['Virtual reality','虛擬實境'],['Library','庫'],['Gallery','畫廊'],['Building','建築物件'],
+  ['Characters','人物'],['Images','圖片'],['Material','材質'],['Collision','碰撞'],
+  ['Duplicate','複製'],['Environment','環境'],['Skybox','天空盒'],['Attach','連結'],
+  ['Group','組合'],['Variable','變數'],['Animation','動畫'],['Uploads','上載素材'],
+  ['Viewpoint','視角'],['Scene','場景'],
+],
+
+/* ---------- 3. 鏡頭模式情境題 ---------- */
+camera: [
+  {q:'想玩家在空中自由飛行，不受重力影響，應選哪個鏡頭模式？',o:['飛翔','走路','位置固定','固定視圖'],a:0,e:'飛翔：自由移動及搖頭，不受重力，可用 Q／E 升降。'},
+  {q:'做「360 全景導賞」，玩家站在原地但可以轉頭四處看，應選？',o:['位置固定','飛翔','走路','固定視圖'],a:0,e:'位置固定：位置不變，但可以轉頭觀看。'},
+  {q:'做「展品介紹」動畫，視角只看指定方向，應選？',o:['固定視圖','位置固定','走路','飛翔'],a:0,e:'固定視圖：視角固定，看指定方向。'},
+  {q:'做「校園導賞」，玩家像真人一樣在地面行走，應選？',o:['走路','飛翔','固定視圖','位置固定'],a:0,e:'走路：在地面行走，受地心吸力影響。'},
+  {q:'飛翔模式中，用哪兩個鍵上升及下降？',o:['Q／E','W／S','A／D','Z／X'],a:0,e:'Q／E 升降；W／A／S／D 控制前、左、後、右。'},
+  {q:'電腦端第一身漫遊，哪四個鍵控制「前、左、後、右」？',o:['W、A、S、D','Q、W、E、R','I、J、K、L','Z、X、C、V'],a:0,e:'W 前、A 左、S 後、D 右。'},
+  {q:'想攝影機像空氣般穿過牆壁，應怎樣做？',o:['剔除（移除）碰撞屬性','開啟重力','把牆壁組合','改牆壁的材質'],a:0,e:'保留碰撞 → 相機被牆擋住；移除碰撞 → 可穿透物件。'},
+],
+
+/* ---------- 4. 連結？組合？大偵探 ---------- */
+detective: [
+  {q:'路牌上的文字要固定在木路牌上，路牌移動時文字跟住一齊移動。',o:['Attach／Link 連結','Group 組合','Duplicate 複製','Hide 隱藏'],a:0,e:'把甲固定到乙上、隨乙移動 → Attach／Link。'},
+  {q:'一張桌連四張椅，要一次過整套搬去另一邊。',o:['Group 組合','Attach／Link 連結','Offset 軸心偏移','Teleport 傳送點'],a:0,e:'多個物件併成一個整體一齊移動 → Group。'},
+  {q:'想道門以「門軸」為中心打開，而不是以門的中心旋轉。',o:['Offset 軸心偏移','Group 組合','Material 材質','Duplicate 複製'],a:0,e:'調整物件旋轉中心點 → Offset。'},
+  {q:'寶箱要在開門前暫時看不見，開門後才出現。',o:['Hide 隱藏','Duplicate 複製','Collision 碰撞','Group 組合'],a:0,e:'暫時不顯示物件 → Hide（可見性）。'},
+  {q:'玩家行入傳送門，即刻去到另一個位置。',o:['Teleport 傳送點','Attach／Link 連結','Offset 軸心偏移','Hide 隱藏'],a:0,e:'把角色瞬間移到指定位置 → Teleport。'},
+  {q:'想沿路排一行十棵一模一樣的樹。',o:['Duplicate 複製','Group 組合','Hide 隱藏','Offset 軸心偏移'],a:0,e:'複製出相同物件 → Duplicate。'},
+  {q:'武士要把劍握在手上，武士行到邊，劍就跟到邊。',o:['Attach／Link 連結','Group 組合','Duplicate 複製','Teleport 傳送點'],a:0,e:'武器握在手上隨主體移動 → Attach／Link。'},
+  {q:'想將木箱變成紅色。',o:['Material 材質','Collision 碰撞','Offset 軸心偏移','Group 組合'],a:0,e:'改顏色／質感 → 材質 Material。'},
+  {q:'玩家（攝影機）要能夠穿過一道牆。',o:['移除牆的碰撞 Collision','Hide 隱藏牆','Group 組合牆','Duplicate 複製牆'],a:0,e:'移除碰撞，就可以如空氣般穿透物件。'},
+  {q:'🐞 除錯：女孩要騎在巨型白兔上，但播放時女孩浮在半空，不跟白兔移動。點改善？',o:['把女孩調整到白兔背上適當位置，再 Attach 連到白兔','把女孩和白兔都隱藏','把女孩放大一倍','複製多一隻白兔'],a:0,e:'兩步都要做：① 調整位置與角度；② 用 Attach／Link 連到白兔。'},
+  {q:'🐞 除錯：物件「浮空」或「下墜不止」，首先應檢查甚麼？',o:['是否開啟重力及碰撞，或應否 Attach 到其他物件','天空盒的顏色','背景音樂音量','場景名稱'],a:0,e:'筆記 2.5：檢查重力及碰撞，或把物件 Attach 到其他物件。'},
+],
+
+/* ---------- 5. 排序題 ---------- */
+sorts: [
+  {title:'插入建築物件的步驟',steps:['點擊庫（Library）','選擇分類，例如建築物件（Building）','從列表中選物件，例如面板（panel）、球體（ellipsoid）或圓柱體（cylinder）','將物件拖曳到場景中','編輯大小和顏色']},
+  {title:'SIFT 事實查證四步',steps:['S：Stop 停下來，不要立即相信或轉發','I：Investigate the source 查來源','F：Find better coverage 找其他可靠來源','T：Trace claims 追溯原始出處']},
+  {title:'除錯（Debug）三步',steps:['檢查起點事件有否被觸發','逐段播放，看哪一步沒有反應','核對數值（秒、米、角度、次數）與積木次序']},
+  {title:'完成作品後的流程',steps:['在場景中完成製作','按「播放」預覽','發佈作品','取得分享連結或 QR 碼派給同學']},
+  {title:'製作 360 影片',steps:['用魚眼鏡頭或多部相機拍攝四周','拍攝時攝影師躲在物件後','用軟件把畫面拼接（stitching）成全景','播放時拖動畫面或轉動手機觀看']},
+],
+
+/* ---------- 6. 砌積木（Parsons）----------
+   每粒積木：t = 文字（用 [ ] 標示可改數值）, c = 類別 ev/mo/lo/co/da, box = 是否容器（可放積木入去）
+   sol = 正確答案 [積木索引, 縮排層數]；extra = 多餘積木（不應使用）
+   why = 該位置的提示 */
+parsons: [
+  {title:'駱駝商隊：點擊彈出信息面板＋不停自轉再繞圈',
+   task:'① 按播放後，「Camel」設定行走動作（Walk），先原地自轉一圈，再以 3 米半徑繞一圈，並不斷重複。② 點擊 Camel 時，彈出信息面板，標題「絲綢之路」，文字「駱駝是沙漠之舟」。',
+   blocks:[
+     {t:'▶ 當播放被點擊',c:'ev'},
+     {t:'激活 [Camel]',c:'ev',box:true},
+     {t:'顯示帶有名稱的信息面板 ["絲綢之路"] 文本 ["駱駝是沙漠之舟"] 圖片 [無圖像]',c:'lo'},
+     {t:'永遠',c:'co',box:true},
+     {t:'設置一個驅動 [Camel] 到 [Walk] 的循環',c:'lo'},
+     {t:'在 [1] 秒內用 [順時針] [360°] 轉動 [Camel]',c:'mo'},
+     {t:'旋轉 [Camel] [順時針] by [360°] 使用半徑 [3] 公尺在 [2] 秒。',c:'mo'},
+   ],
+   sol:[[0,0],[1,0],[2,1],[3,0],[4,1],[5,1],[6,1]],
+   why:['程式由「當播放被點擊」開始。','「激活」＝點擊 Camel 時執行，接在起點下面。','信息面板要放在「激活」裏面（縮排一格），點擊才會彈出。','「不斷重複」→ 用「永遠」。','動畫循環放在「永遠」裏面。','題目講「先自轉」，所以自轉積木在前。','「再繞圈」→ 繞圈積木放最後。'],
+  },
+  {title:'守衛巡邏',
+   task:'按播放後，「Guard」不停來回巡邏：用 1 秒往前移動 2 米，再用 1 秒往後移動 2 米。（可能有多餘積木）',
+   blocks:[
+     {t:'▶ 當播放被點擊',c:'ev'},
+     {t:'永遠',c:'co',box:true},
+     {t:'在 [1] 秒內移動 [Guard] [2] 米 [往前]',c:'mo'},
+     {t:'在 [1] 秒內移動 [Guard] [2] 米 [往後]',c:'mo'},
+     {t:'重複 [2] times',c:'co',box:true},
+   ],
+   sol:[[0,0],[1,0],[2,1],[3,1]],extra:[4],
+   why:['程式由「當播放被點擊」開始。','「不停」巡邏 → 永遠（不是重複 2 次）。','先往前…','…再往後，兩粒都要在「永遠」裏面。'],
+  },
+  {title:'商人招呼客人（鼠標位於）',
+   task:'游標停在「Merchant」身上時，他說「歡迎光臨！」2 秒；游標離開時，他說「下次再來！」2 秒。（可能有多餘積木）',
+   blocks:[
+     {t:'當鼠標位於 [Merchant] 是：',c:'ev',box:true},
+     {t:'[Merchant] 說 ["歡迎光臨！"] [2] 秒',c:'lo'},
+     {t:'否：',c:'ev',box:true},
+     {t:'[Merchant] 說 ["下次再來！"] [2] 秒',c:'lo'},
+     {t:'激活 [Merchant]',c:'ev',box:true},
+   ],
+   sol:[[0,0],[1,1],[2,0],[3,1]],extra:[4],
+   why:['「游標停在身上」→ 當鼠標位於，不是「激活」（激活＝點擊）。','「是」：游標停在物件上時執行。','「否」：游標離開時執行。','「下次再來」放在「否」裏面。'],
+  },
+  {title:'沙漠打招呼（永遠＋重複）',
+   task:'按播放後，「Boy」不斷重複以下動作：先說「嗨！」2 秒，然後用 0.5 秒向上移動 1 米、0.5 秒向下移動 1 米，上下跳動共 2 次。',
+   blocks:[
+     {t:'▶ 當播放被點擊',c:'ev'},
+     {t:'永遠',c:'co',box:true},
+     {t:'[Boy] 說 ["嗨！"] [2] 秒',c:'lo'},
+     {t:'重複 [2] times',c:'co',box:true},
+     {t:'在 [0.5] 秒內移動 [Boy] [1] 米 [向上]',c:'mo'},
+     {t:'在 [0.5] 秒內移動 [Boy] [1] 米 [向下]',c:'mo'},
+   ],
+   sol:[[0,0],[1,0],[2,1],[3,1],[4,2],[5,2]],
+   why:['程式由「當播放被點擊」開始。','「不斷重複」→ 永遠。','先說「嗨！」，放在永遠裏面。','上下跳 2 次 → 重複 2 times（也在永遠裏面）。','向上移動放在「重複」裏面（縮排兩格）。','向下移動也在「重複」裏面。'],
+  },
+  {title:'尋寶計分關卡',
+   task:'按播放後，把變數「分數」設為 0。每次點擊「寶箱」，分數加 1；如果分數 == 3，「Explorer」說「過關！」2 秒。',
+   blocks:[
+     {t:'▶ 當播放被點擊',c:'ev'},
+     {t:'設定變數 [分數] 為 [0]',c:'da'},
+     {t:'激活 [寶箱]',c:'ev',box:true},
+     {t:'改變變數 [分數] 增加 [1]',c:'da'},
+     {t:'如果 [分數] == [3]',c:'co',box:true},
+     {t:'[Explorer] 說 ["過關！"] [2] 秒',c:'lo'},
+   ],
+   sol:[[0,0],[1,0],[2,0],[3,1],[4,1],[5,2]],
+   why:['程式由「當播放被點擊」開始。','一開始先把分數設為 0。','「點擊寶箱」→ 激活 寶箱。','每次點擊分數加 1：放在激活裏面。','加分後檢查是否等於 3：如果也在激活裏面。','過關句子放在「如果」裏面（縮排兩格）。'],
+  },
+],
+
+/* ---------- 7. 快問快答題庫（選擇題／是非題）a = 正確選項索引 ---------- */
+quiz: [
+  {u:1,q:'VR 的英文全寫是？',o:['Virtual reality','Visual reality','Video recording','Virtual room'],a:0,e:'VR = Virtual reality 虛擬實境。'},
+  {u:1,q:'VR 與 360 影片最大的分別是？',o:['VR 可自由走動及互動；360 影片只能原地轉頭觀看','360 影片可以自由走動','VR 一定是實景拍攝','兩者完全相同'],a:0,e:'360 影片是實景全景片；VR 由電腦生成，可走動、可互動。'},
+  {u:1,q:'沉浸感主要來自哪三方面？',o:['視覺、聽覺、互動','視覺、價錢、速度','聽覺、重量、顏色','互動、文字、價錢'],a:0,e:'視覺（立體畫面）、聽覺（立體音效）、互動（手柄／鍵盤）。'},
+  {u:1,q:'「Gallery」的中文是？',o:['畫廊','庫','圖片','環境'],a:0,e:'Gallery 是範例／作品畫廊；Library 才是素材庫。'},
+  {u:1,q:'可以插入物件的素材庫是？',o:['Library','Gallery','Scene','Skybox'],a:0,e:'Library 庫＝可插入物件的素材庫。'},
+  {u:1,q:'代表「離地高度」的是哪一條軸？',o:['Z 軸（藍色）','X 軸（紅色）','Y 軸（綠色）','W 軸（黃色）'],a:0,e:'Z 軸藍色，控制上升／下降。'},
+  {u:1,q:'X 軸是甚麼顏色？',o:['紅色','綠色','藍色','黃色'],a:0,e:'X 紅、Y 綠、Z 藍。'},
+  {u:1,q:'Y 軸控制哪個方向？',o:['前後','左右','上下','旋轉'],a:0,e:'Y 軸（綠色）＝前後移動。'},
+  {u:1,q:'是非題：2D 繪圖有 X、Y、Z 三條軸。',o:['正確','錯誤'],a:1,e:'2D 只有 X、Y 兩軸；3D 才有 X、Y、Z。',tf:true},
+  {u:1,q:'是非題：3D 建模有長、闊、高，可以旋轉觀察。',o:['正確','錯誤'],a:0,e:'3D：X、Y、Z 三軸，立體可旋轉觀察。',tf:true},
+  {u:1,q:'要改物件的顏色，應改哪個屬性？',o:['材質（Material）','碰撞（Collision）','可見性','位置'],a:0,e:'改顏色 → 材質。'},
+  {u:1,q:'「Collision」的中文是？',o:['碰撞','複製','組合','連結'],a:0,e:'Collision＝碰撞。'},
+  {u:1,q:'下列哪項「不是」常見的 VR 設備？',o:['打印機','頭戴裝置','手柄','定位感應器'],a:0,e:'常見設備：頭戴裝置、手柄、電腦或一體機、定位感應器。'},
+  {u:1,q:'彎箭頭圖示的變形工具是用來？',o:['旋轉物件','調較高度','調較大小','調較位置'],a:0,e:'彎箭頭＝旋轉；上下箭頭＝調高；四角箭嘴＝調大小；十字箭頭＝調位置。'},
+  {u:2,q:'Skybox（天空盒）的作用是？',o:['生成 360° 全景天空背景','計算分數','複製物件','連結物件'],a:0,e:'天空盒決定場景氣氛，例如藍天、日落、星空。'},
+  {u:2,q:'插入物件的第一步是？',o:['點擊庫（Library）','拖曳到場景','編輯大小和顏色','從列表選物件'],a:0,e:'庫 → 分類 → 物件 → 拖曳 → 編輯。'},
+  {u:2,q:'三個物件要一起移動，用哪個功能？',o:['Group 組合','Attach 連結','Hide 隱藏','Offset 軸心偏移'],a:0,e:'把多個物件併成一個整體 → Group。'},
+  {u:2,q:'武器握在角色手上並跟隨角色移動，應用？',o:['Attach／Link 連結','Group 組合','Duplicate 複製','Teleport 傳送點'],a:0,e:'甲固定到乙上、隨乙移動 → Attach。'},
+  {u:2,q:'令門以門軸而不是中心旋轉，應用？',o:['Offset 軸心偏移','Hide 隱藏','Group 組合','Material 材質'],a:0,e:'Offset 調整旋轉中心點。'},
+  {u:2,q:'要自由飛行、不受重力影響，選哪個鏡頭模式？',o:['飛翔','走路','位置固定','固定視圖'],a:0,e:'飛翔：不受重力，Q／E 升降。'},
+  {u:2,q:'飛翔模式中，上升及下降用哪兩個鍵？',o:['Q／E','W／S','A／D','空白鍵／Enter'],a:0,e:'Q／E 升降。'},
+  {u:2,q:'電腦端第一身「前、左、後、右」用？',o:['W、A、S、D','Q、W、E、R','I、J、K、L','Z、X、C、V'],a:0,e:'W 前、A 左、S 後、D 右。'},
+  {u:2,q:'想攝影機穿過物件，應怎樣做？',o:['移除碰撞屬性','開啟重力','加大物件','隱藏攝影機'],a:0,e:'保留碰撞會被擋住；移除碰撞可穿透。'},
+  {u:2,q:'是非題：「走路」模式受地心吸力影響。',o:['正確','錯誤'],a:0,e:'走路：在地面行走，受地心吸力。',tf:true},
+  {u:2,q:'「位置固定」鏡頭模式的特點是？',o:['位置不變，但可以轉頭觀看','可以自由飛行','跟隨角色在地面行走','完全不能轉頭'],a:0,e:'位置固定適合 360 全景導賞。'},
+  {u:2,q:'背景音（例如沙漠風聲）支援哪種檔案格式？',o:['.mp3','.obj','.stl','.jpg'],a:0,e:'聲音 .mp3；3D 模型 .obj／.stl；圖片 .jpg／.png。'},
+  {u:2,q:'下列哪個是 3D 模型檔案格式？',o:['.obj','.mp3','.mp4','.png'],a:0,e:'.obj、.stl 是 3D 模型格式。'},
+  {u:2,q:'是非題：Teleport 傳送點可以把角色瞬間移到指定位置。',o:['正確','錯誤'],a:0,e:'Teleport：瞬間移位，例如進入傳送門到下一個場景。',tf:true},
+  {u:2,q:'物件不顯示，首先應檢查？',o:['物件是否被隱藏','電腦有沒有喇叭','天空盒的顏色','檔案名稱長短'],a:0,e:'先檢查是否被隱藏、事件是否設錯、積木次序是否顛倒。'},
+  {u:2,q:'作品完成後，怎樣派給同學？',o:['發佈後取得分享連結或 QR 碼','把電腦搬到課室','截圖列印','用 USB 逐部電腦複製'],a:0,e:'發佈後有分享連結或 QR 碼。'},
+  {u:3,q:'「==」在程式中代表？',o:['邏輯比較：檢查是否相等','數學加法','設定變數的值','刪除變數'],a:0,e:'「==」檢查是否相等；「=」才是設定。'},
+  {u:3,q:'要兩段動作同時進行、不互相阻塞，用哪個積木？',o:['平行運行','永遠','暫停','重複'],a:0,e:'平行運行（Run parallel）。'},
+  {u:3,q:'點擊「說或想」後，要角色「說話」應選？',o:['say','think'],a:0,e:'say＝說出口（對話泡）；think＝心想（雲朵泡）。'},
+  {u:3,q:'「激活 [物件]」裏面的積木何時執行？',o:['點擊該物件時','游標停在物件上時','按播放時','物件碰撞時'],a:0,e:'激活＝點擊物件。'},
+  {u:3,q:'「當鼠標位於 [物件]」的「否」部分何時執行？',o:['游標離開物件時','點擊物件時','播放開始時','永遠不會執行'],a:0,e:'是：游標停在物件上；否：游標離開。'},
+  {u:3,q:'「永遠」積木的作用是？',o:['不斷循環，不會自己停','只做一次','暫停程式','結束程式'],a:0,e:'永遠＝不斷循環。'},
+  {u:3,q:'旋轉 by 720° 是轉多少個圈？',o:['2 個圈','1 個圈','7 個圈','半個圈'],a:0,e:'720° ÷ 360° = 2。'},
+  {u:3,q:'變數（Variable）像甚麼？',o:['貼上標籤的盒子','一條直線','一張地圖','一個喇叭'],a:0,e:'用來存放及更新數據，例如分數。'},
+  {u:3,q:'許多小型 360° 相機用哪種鏡頭拍攝？',o:['魚眼鏡頭（超廣角）','長焦鏡頭','微距鏡頭','望遠鏡'],a:0,e:'魚眼鏡頭可拍攝極寬闊範圍。'},
+  {u:3,q:'360 影片拼接（stitching）做得不好，會出現？',o:['接縫、物件變形','聲音變大','檔案變細','畫面變黑白'],a:0,e:'接縫、物件變形或畫面跳接。'},
+  {u:3,q:'完美提示詞公式包含？',o:['Role＋Task＋Format','Read＋Type＋Find','Run＋Test＋Fix','Rate＋Tag＋File'],a:0,e:'角色設定＋具體任務＋格式要求。'},
+  {u:3,q:'面對 AI 幻覺，最有效的查核做法是？',o:['用搜尋引擎交叉比對、留意知識庫時效、運用常理','相信 AI 的自信語氣','數據看起來複雜就代表正確','叫 AI 再答一次相同問題'],a:0,e:'交叉比對來源、留意時效、運用常理。'},
+  {u:3,q:'SIFT 中的「I」代表？',o:['Investigate the source 查來源','Ignore 忽略','Imagine 想像','Insert 插入'],a:0,e:'S Stop、I Investigate、F Find better coverage、T Trace claims。'},
+  {u:3,q:'今日 AI 主要能做到哪三項？',o:['撰寫文章、編寫程式、設計測驗','維修硬件、運送包裹、烹飪','預測彩票、讀取思想、製造機械人','駕駛飛機、做手術、參加比賽'],a:0,e:'AI 擅長處理文字、程式、題目等工作。'},
+  {u:3,q:'是非題：閱讀理解整段照抄，通常可以拿滿分。',o:['正確','錯誤'],a:1,e:'要用自己的文字歸納；每 1 分寫 1 點。',tf:true},
+  {u:3,q:'閱讀理解「原因題」應先寫？',o:['舊方法的不足','自己的感受','文章標題','作者名字'],a:0,e:'先寫舊方法不足，再寫新方法優點。'},
+],
+
+/* ---------- 8. SIFT 偵探 ---------- */
+sift: [
+  {q:'群組有人轉發「明天全港停課！」，你好想即刻轉發俾全班。第一步應該？',o:['S：Stop 停下來','I：Investigate 查來源','F：Find better coverage','T：Trace claims'],a:0,e:'未查證前先停手，不要立即相信或轉發。'},
+  {q:'一篇文章話「據某大學研究」，但你完全唔知作者係邊個、網站係咪可信。應用？',o:['I：Investigate 查來源','S：Stop','F：Find better coverage','T：Trace claims'],a:0,e:'查作者／網站是否可信 → Investigate the source。'},
+  {q:'只有一個不知名網站報道某消息，你想睇吓其他可靠傳媒有冇報。應用？',o:['F：Find better coverage','S：Stop','I：Investigate','T：Trace claims'],a:0,e:'找其他可靠來源交叉比對 → Find better coverage。'},
+  {q:'一張圖表聲稱用了政府數據，你想搵返數據最初出處同發佈日期。應用？',o:['T：Trace claims','S：Stop','I：Investigate','F：Find better coverage'],a:0,e:'追溯原始出處，核對數據與日期 → Trace claims。'},
+  {q:'AI 列出一本參考書，但你搵唔到呢本書。最好的做法是？',o:['用搜尋引擎交叉比對，確認書是否存在','叫 AI 再答一次','書名好專業，一定存在','直接抄入功課'],a:0,e:'AI 幻覺可能捏造來源，要交叉比對。'},
+  {q:'AI 話某款手機係「最新型號」，但佢嘅知識庫可能已經過時。應留意？',o:['知識庫的時效性','AI 的語氣','答案有幾長','答案有沒有表情符號'],a:0,e:'留意知識庫時效性，舊資料可能已經過時。'},
+  {q:'AI 好有信心咁講「人類只用咗 10% 嘅大腦」。最好點樣處理？',o:['運用常理判斷，再找可靠來源核對','因為語氣肯定，所以一定啱','叫 AI 再講一次','數據複雜所以正確'],a:0,e:'自信語氣 ≠ 正確；用常理及可靠來源查核。'},
+  {q:'一段「名人」影片好真，但口型同聲音有啲唔夾。最好點做？',o:['懷疑是 deepfake，追溯影片原始出處','即刻轉發','覺得好真所以一定真','只睇留言數目'],a:0,e:'影片亦可能由 AI 生成，要看細節、找原始來源。'},
+  {q:'一篇聲稱「獨家」嘅付費內容，你應該？',o:['更加要核對來源','付錢就代表可信','獨家所以一定正確','唔使理'],a:0,e:'付費或聲稱「獨家」的內容更須核對。'},
+],
+prompts: [
+  {p:'「你是一位導遊，請介紹敦煌莫高窟。」',a:2,e:'有角色、有任務，但沒有講輸出形式／字數 → 缺 Format。'},
+  {p:'「你是一位歷史老師。請以三點列出，每點不超過 20 字。」',a:1,e:'有角色、有格式，但沒有講要做甚麼 → 缺 Task。'},
+  {p:'「為中二學生設計 5 條 VR 選擇題，以表格列出，附答案。」',a:0,e:'有任務、有格式，但沒有角色設定 → 缺 Role。'},
+  {p:'「你是一位電腦科老師，為中二學生寫一段介紹 Skybox 的文字。」',a:2,e:'沒有講格式（字數、列點、語言）→ 缺 Format。'},
+  {p:'「你是一位營養師，為中學生設計一星期午餐餐單，用表格列出，繁體中文。」',a:3,e:'Role、Task、Format 三個元素都齊備。'},
+],
+
+/* ---------- 9. 閱讀理解（自擬文章，非真實新聞）----------
+   每句 p = 要點代號（null = 不是答案）；why = 揀錯時的提示 */
+reading: [
+  {title:'博物館推出 VR 絲路之旅（自擬示範文章）',type:'原因題',
+   q:'博物館為何引入 VR 導賞？試根據文章歸納四個原因。',need:4,
+   paras:[
+     [{t:'某博物館今年推出「VR 絲路之旅」，參觀者戴上頭戴裝置，便可走進一千年前的敦煌石窟。',p:null,why:'這句只是介紹背景，不是原因。'}],
+     [{t:'館長表示，以往文物都放在玻璃櫃內，參觀者只能遠距離觀看，難以看清細節。',p:'a'},
+      {t:'此外，展覽多以文字展板介紹，不少學生覺得沉悶，很快便失去興趣。',p:'b'}],
+     [{t:'透過 VR，參觀者可三百六十度觀察壁畫，又可放大文物仔細研究。',p:'c'},
+      {t:'參觀者形容可以仔細觀察壁畫，感覺十分真實。',p:'c',dup:true},
+      {t:'館方亦指，部分珍貴文物十分脆弱，不能讓公眾直接觸摸，VR 則讓參觀者「拿起」文物而不怕損壞。',p:'d'}],
+     [{t:'館方計劃明年加入更多絲綢之路城市。',p:null,why:'這是將來計劃，不是引入 VR 的原因。'},
+      {t:'每套 VR 設備售價約五千元。',p:null,why:'這是價錢資料，與原因無關。'}],
+   ],
+   model:['以往文物放在玻璃櫃內，參觀者只能遠看，難以看清細節 —— 第 2 段','文字展板沉悶，學生很快失去興趣 —— 第 2 段','VR 可三百六十度觀察及放大文物 —— 第 3 段','珍貴文物脆弱不能觸摸，VR 可讓參觀者「拿起」文物而不怕損壞 —— 第 3 段'],
+  },
+  {title:'阿明的 VR 火警逃生訓練（自擬示範文章）',type:'轉變題',
+   q:'阿明參加 VR 火警逃生訓練後，有哪三方面的轉變？',need:3,
+   paras:[
+     [{t:'學校今年與消防處合作，讓學生戴上 VR 眼鏡，體驗在濃煙中逃生。',p:null,why:'這是背景介紹，不是阿明的轉變。'}],
+     [{t:'阿明以往對火警演習不以為然，演習時常與同學談天，也不知道課室最近的逃生出口在哪裏。',p:null,why:'這是訓練「之前」的情況；轉變題要寫訓練「之後」變成怎樣。'}],
+     [{t:'訓練後，他每到一個新地方，都會先留意逃生路線及出口位置。',p:'a'},
+      {t:'他又說，在 VR 濃煙中練習過多次後，即使遇到緊急情況也能保持冷靜，不再慌張。',p:'b'}],
+     [{t:'回家後，阿明更主動提醒家人檢查電線，並不要在走廊堆放雜物。',p:'c'},
+      {t:'他笑言 VR 眼鏡有點重，戴久了會頭暈。',p:null,why:'這是他對設備的感受，不是處事上的轉變。'}],
+   ],
+   model:['到新地方會先留意逃生路線及出口位置 —— 第 3 段','遇到緊急情況能保持冷靜，不再慌張 —— 第 3 段','主動提醒家人檢查電線、不要在走廊堆放雜物 —— 第 4 段'],
+  },
+  {title:'學校成立「AI 查證小隊」（自擬示範文章）',type:'原因題',
+   q:'學校為何成立「AI 查證小隊」？試根據文章歸納四個原因。',need:4,
+   paras:[
+     [{t:'近年不少學生用 AI 做功課，但老師發現部分功課出現虛構的數據，以及根本不存在的書名。',p:'a'}],
+     [{t:'有學生直接複製 AI 的答案，完全沒有檢查。',p:'b'},
+      {t:'亦有學生以為只要叫 AI 再答一次，就可以確認答案正確。',p:'c'},
+      {t:'更有學生覺得 AI 語氣很肯定，所以一定可信。',p:'c',dup:true}],
+     [{t:'學校於是成立「AI 查證小隊」，教學生用 SIFT 法則及交叉比對來源。',p:null,why:'這是學校的「做法」，不是成立的原因。'}],
+     [{t:'校長希望學生成為負責任的 AI 使用者，懂得尊重版權及標明 AI 生成的內容。',p:'d'},
+      {t:'小隊逢星期三午膳時間在電腦室聚會。',p:null,why:'這是活動安排，與原因無關。'}],
+   ],
+   model:['AI 會出現幻覺，功課出現虛構數據及不存在的書名 —— 第 1 段','學生直接複製 AI 答案，沒有檢查 —— 第 2 段','學生用錯查核方法（叫 AI 再答一次／相信肯定語氣）—— 第 2 段','希望學生成為負責任的 AI 使用者 —— 第 4 段'],
+  },
+],
+
+/* ---------- 10. 呂Sir 的說話 ---------- */
+lines: {
+  home:['歡迎嚟到 <b>VR 絲路</b>！由長安出發，一站一站溫晒佢！','每個小遊戲最多 3 粒星，集齊 12 粒解鎖終極挑戰！','唔識嘅閃卡會再出現，溫多幾次就記得㗎啦！'],
+  good:['好嘢！','正！','叻仔叻女！','完全正確！','你係 VR 大師！'],
+  bad:['唔緊要，睇清楚解釋再試！','差少少，留意關鍵字！','錯咗唔緊要，記住就得！'],
+  done:['過關！休息一陣再挑戰下一站！','你今日進步咗好多！','做得好，記得溫埋其他站呀！'],
+},
+};
+
+/* =====================================================================
+   遊戲程式（一般毋須修改；題目請改上面的 DATA）
+   ===================================================================== */
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const app = $('#app');
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => (Math.round(n * 100) / 100).toString();
+
+/* ---------- 儲存 ---------- */
+const KEY = 'f2vr_review_v1';
+let S = { stars: {}, leit: {}, muted: false, final: null, name: '', cls: '', no: '' };
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch (e) { /* 無法讀取：用預設值 */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 無法儲存：忽略 */ } }
+
+/* ---------- 音效 ---------- */
+let ac = null;
+function tone(seq) {
+  if (S.muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    let t = ac.currentTime;
+    seq.forEach(([f, d, type]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + 0.03);
+      t += d * 0.85;
+    });
+  } catch (e) { /* 無聲 */ }
+}
+const sfx = {
+  ok: () => { tone([[660, .1], [880, .16]]); mood('correct'); },
+  bad: () => { tone([[240, .22, 'triangle'], [180, .28, 'triangle']]); mood('wrong'); },
+  win: () => { tone([[523, .14], [659, .14], [784, .14], [1047, .32]]); mood('cheer', 3500); },
+  flip: () => tone([[520, .05, 'square']]),
+};
+
+/* ---------- 呂Sir ---------- */
+const bubble = $('#bubble'); let bt;
+function say(html, ms = 4500) {
+  bubble.innerHTML = html; bubble.classList.remove('hide');
+  clearTimeout(bt); bt = setTimeout(() => bubble.classList.add('hide'), ms);
+}
+/* 想用自己的相片／卡通圖：把 GUIDE_IMAGE 設為圖片網址（例如 'lusir.png'，與 html 放同一資料夾）或 data URI；留空＝用內置卡通呂Sir */
+const GUIDE_IMAGE = '';
+const guideAv = $('#guideAv');
+if (GUIDE_IMAGE) {
+  const im = new Image(); im.alt = '呂Sir';
+  im.onload = () => { guideAv.innerHTML = ''; guideAv.appendChild(im); };
+  im.src = GUIDE_IMAGE;
+}
+let moodT;
+function mood(m, ms = 2200) {
+  guideAv.dataset.mood = m; clearTimeout(moodT);
+  if (m !== 'explain') moodT = setTimeout(() => { guideAv.dataset.mood = 'explain'; }, ms);
+}
+guideAv.addEventListener('click', () => {
+  mood('think', 3000);
+  const c = pick(DATA.flash);
+  say('💡 小貼士：<b>' + esc(c.f) + '</b> → ' + esc(c.b), 6500);
+});
+
+/* ---------- 彩紙 ---------- */
+const fx = $('#fx'); const fctx = fx.getContext('2d');
+function confetti() {
+  const W = fx.width = innerWidth, H = fx.height = innerHeight;
+  const cols = ['#c4622d', '#e8a91c', '#1f7a7a', '#8e5cc8', '#4a90e2', '#3aa35b'];
+  const ps = Array.from({ length: 110 }, () => ({ x: W / 2 + (Math.random() - .5) * 200, y: H * .35, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 4, s: 5 + Math.random() * 6, c: pick(cols), r: Math.random() * 6 }));
+  const t0 = performance.now();
+  (function f(t) {
+    fctx.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; p.r += .2; fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.fillStyle = p.c; fctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); fctx.restore(); });
+    if (t - t0 < 1800) requestAnimationFrame(f); else fctx.clearRect(0, 0, W, H);
+  })(t0);
+}
+
+/* ---------- 計時器管理（離開頁面時清除）---------- */
+let timers = [];
+function addTimer(id) { timers.push(id); return id; }
+function clearTimers() { timers.forEach(id => { clearInterval(id); clearTimeout(id); }); timers = []; }
+
+/* ---------- 遊戲清單 ---------- */
+const GAMES = {
+  flash: { name: '閃卡記憶站', icon: '🃏', fn: () => gFlash() },
+  quiz: { name: '快問快答（計時）', icon: '⚡', fn: () => gQuiz() },
+  memory: { name: '詞彙記憶翻牌', icon: '🧠', fn: () => gMemory() },
+  axes: { name: '座標與工具大考驗', icon: '🧭', fn: () => gAxes() },
+  detective: { name: '連結？組合？大偵探', icon: '🔍', fn: () => gDetective() },
+  sorts: { name: '步驟排排坐', icon: '🔢', fn: () => gSorts() },
+  trace: { name: '程式追蹤挑戰', icon: '🐪', fn: () => gTrace() },
+  parsons: { name: '砌積木工作坊', icon: '🧩', fn: () => gParsons() },
+  sift: { name: 'SIFT 事實偵探', icon: '🕵️', fn: () => gSift() },
+  reading: { name: '閱讀理解練功場', icon: '📰', fn: () => gReading() },
+};
+const STATIONS = [
+  { name: '長安・VR 概念城', tag: '單元一', icon: '🏯', sub: 'VR 概念、英中詞彙、3D 座標', games: ['memory', 'axes'] },
+  { name: '敦煌・場景工坊', tag: '單元二', icon: '🏜️', sub: '場景環境、物件操作、相機與操控', games: ['detective', 'sorts'] },
+  { name: '撒馬爾罕・編程市集', tag: '單元三', icon: '🐫', sub: 'CoBlocks 積木與程式閱讀', games: ['trace', 'parsons'] },
+  { name: '巴格達・AI 智慧宮', tag: '單元三', icon: '🕌', sub: '360 影片、AI 素養、閱讀理解', games: ['sift', 'reading'] },
+  { name: '駱駝驛站・全單元溫習', tag: '全部單元', icon: '⛺', sub: '閃卡 + 計時快問快答', games: ['flash', 'quiz'] },
+];
+const UNLOCK = 12;
+const MAXSTARS = Object.keys(GAMES).length * 3;
+const totalStars = () => Object.keys(GAMES).reduce((s, g) => s + (S.stars[g] || 0), 0);
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+function updateTop() { $('#starTotal').textContent = '⭐ ' + totalStars() + '／' + MAXSTARS; $('#muteBtn').textContent = S.muted ? '🔇' : '🔊'; }
+function award(id, n) { if (n > (S.stars[id] || 0)) { S.stars[id] = n; save(); } updateTop(); }
+const starsBy = (ratio) => ratio >= 0.9 ? 3 : ratio >= 0.65 ? 2 : 1;
+
+/* ---------- 共用畫面 ---------- */
+function gameShell(id) {
+  clearTimers(); clearSel();
+  const g = GAMES[id] || { name: '終極挑戰', icon: '🏆' };
+  app.innerHTML = `<div class="panel"><div class="gtitle"><button class="back">← 地圖</button><h2>${g.icon} ${esc(g.name)}</h2><span class="stars" style="color:var(--gold)">${GAMES[id] ? starStr(S.stars[id] || 0) : ''}</span></div><div id="gbody"></div></div>`;
+  $('.back').onclick = home;
+  window.scrollTo(0, 0);
+  return $('#gbody');
+}
+function result(id, n, detail, again) {
+  if (GAMES[id]) award(id, n);
+  sfx.win(); if (n >= 2) confetti();
+  const b = $('#gbody');
+  b.innerHTML = `<div class="result"><div class="bigstars">${starStr(n)}</div><h2>${n === 3 ? '完美過關！' : n === 2 ? '做得好！' : '完成！再試可以攞多啲星！'}</h2><div class="muted">${detail}</div>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="again">再玩一次</button><button class="btn teal" id="toMap">返回地圖</button></div></div>`;
+  $('#again').onclick = again; $('#toMap').onclick = home;
+  say(pick(DATA.lines.done));
+}
+
+/* ---------- 拖放（同時支援觸控及滑鼠；亦可「點選後再點目標」）---------- */
+let SEL = null;
+function clearSel() { if (SEL) SEL.el.classList.remove('sel'); SEL = null; }
+function dropTarget(x, y) {
+  for (const el of document.elementsFromPoint(x, y)) { const d = el.closest && el.closest('.drop'); if (d) return d; }
+  return null;
+}
+function draggable(el, onDrop) {
+  el.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    const sx = e.clientX, sy = e.clientY, rect = el.getBoundingClientRect();
+    let ghost = null, moved = false, over = null;
+    const move = ev => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) {
+        moved = true; clearSel();
+        ghost = el.cloneNode(true); ghost.classList.add('drag-ghost'); ghost.style.width = rect.width + 'px';
+        document.body.appendChild(ghost); el.classList.add('dragging');
+      }
+      if (moved) {
+        ghost.style.left = (ev.clientX - (sx - rect.left)) + 'px';
+        ghost.style.top = (ev.clientY - (sy - rect.top)) + 'px';
+        const t = dropTarget(ev.clientX, ev.clientY);
+        if (t !== over) { if (over) over.classList.remove('over'); over = t; if (over) over.classList.add('over'); }
+      }
+    };
+    const up = ev => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      if (over) over.classList.remove('over');
+      if (moved) {
+        ghost.remove(); el.classList.remove('dragging');
+        const t = dropTarget(ev.clientX, ev.clientY);
+        if (t) onDrop(t, ev);
+      } else {
+        if (SEL && SEL.el === el) { clearSel(); return; }
+        clearSel(); SEL = { el, onDrop }; el.classList.add('sel');
+      }
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+}
+function zone(el, handler) {
+  el.classList.add('drop');
+  el.addEventListener('click', ev => {
+    if (!SEL) { if (handler) handler(ev); return; }
+    if (SEL.el.contains(ev.target)) return; // 剛剛點選的晶片本身，唔當作放下
+    const s = SEL; clearSel(); s.onDrop(el, ev);
+  });
+}
+
+/* ---------- 選擇題引擎 ---------- */
+function runMC(body, { qs, timer = 0, combo = false, head = '', onEnd }) {
+  let i = 0, correct = 0, score = 0, streak = 0, ended = false;
+  const finishAll = () => { if (ended) return; ended = true; onEnd({ correct, total: qs.length, score, answered: i }); };
+  function show() {
+    if (ended) return;
+    if (i >= qs.length) return finishAll();
+    const q = qs[i];
+    const order = q.tf ? q.o.map((_, k) => k) : shuffle(q.o.map((_, k) => k));
+    body.innerHTML = `${typeof head === 'function' ? head() : head}
+      <div class="row muted"><span>第 ${i + 1}／${qs.length} 題</span>${combo ? `<span class="combo">${streak > 1 ? '🔥 連擊 ×' + streak : ''}</span><span style="margin-left:auto">分數：<b>${score}</b></span>` : `<span style="margin-left:auto">答對：${correct}</span>`}</div>
+      <div class="progress"><i style="width:${i / qs.length * 100}%"></i></div>
+      ${timer ? '<div class="timer"><i id="tm"></i></div>' : ''}
+      <div class="q">${q.html || esc(q.q)}</div>
+      <div class="opts">${order.map(k => `<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join('')}</div>
+      <div id="fbx"></div>`;
+    let done = false; const t0 = performance.now(); let iv = null;
+    const answer = k => {
+      if (done || ended) return; done = true; clearInterval(iv);
+      const ok = k === q.a;
+      $$('.opt', body).forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === q.a) b.classList.add('right'); else if (kk === k) b.classList.add('wrong'); });
+      if (ok) { correct++; streak++; score += 100 + Math.max(0, streak - 1) * 20; sfx.ok(); if (streak >= 3) mood('great'); if (streak >= 3 && streak % 3 === 0) say('🔥 ' + streak + ' 連擊！' + pick(DATA.lines.good), 2500); }
+      else { streak = 0; sfx.bad(); }
+      $('#fbx', body).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✔ 答對！' : (k === -1 ? '⏰ 時間到！' : '✘ 答錯。') + '正確答案：<b>' + esc(q.o[q.a]) + '</b>'}<br>${esc(q.e || '')}</div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="nx">${i + 1 >= qs.length ? '完成 ✓' : '下一題 →'}</button></div>`;
+      $('#nx', body).onclick = () => { i++; show(); };
+      $('#nx', body).focus();
+    };
+    $$('.opt', body).forEach(b => b.onclick = () => answer(+b.dataset.k));
+    if (timer) {
+      iv = addTimer(setInterval(() => {
+        const el = $('#tm', body); if (!el) { clearInterval(iv); return; }
+        const left = 1 - (performance.now() - t0) / (timer * 1000);
+        el.style.width = Math.max(0, left * 100) + '%';
+        if (left <= 0) answer(-1);
+      }, 100));
+    }
+  }
+  show();
+  return { end: finishAll };
+}
+
+/* =====================================================================
+   1. 閃卡
+   ===================================================================== */
+function gFlash() {
+  const body = gameShell('flash');
+  let unit = 0, onlyNew = false, rev = false;
+  const box = i => S.leit[i] || 1;
+  function setup() {
+    const ids = DATA.flash.map((c, i) => i).filter(i => !unit || DATA.flash[i].u === unit);
+    const cnt = [1, 2, 3].map(b => ids.filter(i => box(i) === b).length);
+    body.innerHTML = `
+      <p class="muted">翻卡記憶：<b>識</b> 嘅卡會升格、少啲出現；<b>未識</b> 嘅卡會返去第 1 格，好快再出現。亦可以向右撥＝識、向左撥＝未識。</p>
+      <div class="row" style="margin:8px 0"><span>單元：</span><div class="seg" id="segU">${['全部', '單元一', '單元二', '單元三'].map((t, k) => `<button data-u="${k}" class="${unit === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>
+      <div class="row" style="margin:8px 0"><span>範圍：</span><div class="seg" id="segN"><button data-n="0" class="${!onlyNew ? 'on' : ''}">全部卡</button><button data-n="1" class="${onlyNew ? 'on' : ''}">只溫未熟（第 1–2 格）</button></div></div>
+      <div class="row" style="margin:8px 0"><span>正面：</span><div class="seg" id="segR"><button data-r="0" class="${!rev ? 'on' : ''}">題目／英文</button><button data-r="1" class="${rev ? 'on' : ''}">答案／中文</button></div></div>
+      <div class="boxes" style="margin:12px 0"><span>📦 第 1 格（未識）：${cnt[0]}</span><span>📦 第 2 格（半熟）：${cnt[1]}</span><span>📦 第 3 格（熟）：${cnt[2]}</span></div>
+      <div class="row"><button class="btn" id="go">開始（每輪最多 15 張）</button></div>`;
+    $$('#segU button', body).forEach(b => b.onclick = () => { unit = +b.dataset.u; setup(); });
+    $$('#segN button', body).forEach(b => b.onclick = () => { onlyNew = b.dataset.n === '1'; setup(); });
+    $$('#segR button', body).forEach(b => b.onclick = () => { rev = b.dataset.r === '1'; setup(); });
+    $('#go', body).onclick = () => start(ids);
+  }
+  function start(ids) {
+    let pool = onlyNew ? ids.filter(i => box(i) < 3) : ids;
+    if (!pool.length) { say('呢個範圍全部都熟晒！揀「全部卡」再溫一次啦。'); return; }
+    const byBox = [1, 2, 3].map(b => shuffle(pool.filter(i => box(i) === b)));
+    let queue = byBox[0].concat(byBox[1], byBox[2]).slice(0, 15);
+    queue = shuffle(queue.slice(0, Math.min(queue.length, 15)));
+    const total = queue.length; const firstWrong = new Set(); let doneN = 0, known = 0;
+    function card() {
+      if (!queue.length) {
+        const n = starsBy(known / total);
+        return result('flash', n, `第一次就識：${known}／${total} 張`, gFlash);
+      }
+      const id = queue[0], c = DATA.flash[id];
+      const front = rev ? c.b : c.f, back = rev ? c.f : c.b;
+      body.innerHTML = `<div class="row muted"><span>已完成 ${doneN}／${total}</span><span style="margin-left:auto">📦 第 ${box(id)} 格・單元${['', '一', '二', '三'][c.u]}</span></div>
+        <div class="progress"><i style="width:${doneN / total * 100}%"></i></div>
+        <div class="flash-wrap"><div class="flash" id="fc"><div class="face front"><small>正面（點擊翻卡）</small>${esc(front)}</div><div class="face back"><small>背面</small>${esc(back)}</div></div></div>
+        <div class="row" style="justify-content:center"><button class="btn ghost" id="no">✘ 未識（←）</button><button class="btn teal" id="yes">✔ 識（→）</button></div>`;
+      const fc = $('#fc', body);
+      let sx = null;
+      fc.addEventListener('pointerdown', e => { sx = e.clientX; });
+      fc.addEventListener('pointerup', e => {
+        if (sx === null) return; const dx = e.clientX - sx; sx = null;
+        if (dx > 70) return yes(); if (dx < -70) return no();
+        if (busy) return;
+        fc.classList.toggle('flip'); sfx.flip();
+      });
+      let busy = false;
+      const yes = () => { if (busy) return; busy = true; if (!firstWrong.has(id)) known++; S.leit[id] = Math.min(3, box(id) + 1); save(); queue.shift(); doneN++; sfx.ok(); card(); };
+      const no = () => { if (busy) return; busy = true; firstWrong.add(id); S.leit[id] = 1; save(); queue.shift(); queue.splice(Math.min(queue.length, 3), 0, id); sfx.bad(); if (!fc.classList.contains('flip')) { fc.classList.add('flip'); setTimeout(card, 1400); } else card(); };
+      $('#yes', body).onclick = yes; $('#no', body).onclick = no;
+    }
+    card();
+  }
+  setup();
+}
+
+/* =====================================================================
+   2. 記憶翻牌
+   ===================================================================== */
+function gMemory() {
+  const body = gameShell('memory');
+  body.innerHTML = `<p class="muted">翻開兩張卡，英文同中文配啱就消失。步數越少，星星越多！</p>
+    <div class="row"><button class="btn" data-n="6">易（6 對）</button><button class="btn" data-n="8">中（8 對）</button><button class="btn" data-n="10">難（10 對）</button></div>`;
+  $$('[data-n]', body).forEach(b => b.onclick = () => play(+b.dataset.n));
+  function play(n) {
+    const pairs = shuffle(DATA.vocab).slice(0, n);
+    const cards = shuffle(pairs.flatMap((p, i) => [{ i, t: p[0] }, { i, t: p[1] }]));
+    let open = [], moves = 0, matched = 0, lock = false; const t0 = Date.now();
+    body.innerHTML = `<div class="row muted"><span>步數：<b id="mv">0</b></span><span>時間：<b id="tt">0</b> 秒</span><span style="margin-left:auto">配對：<b id="mt">0</b>／${n}</span></div>
+      <div class="mgrid ${n === 10 ? 'n20' : ''}" id="mg">${cards.map((c, k) => `<button class="mcard" data-k="${k}">${esc(c.t)}</button>`).join('')}</div>`;
+    addTimer(setInterval(() => { const e = $('#tt', body); if (e) e.textContent = Math.floor((Date.now() - t0) / 1000); }, 500));
+    $$('.mcard', body).forEach(el => el.onclick = () => {
+      if (lock || el.classList.contains('open') || el.classList.contains('done')) return;
+      el.classList.add('open'); sfx.flip(); open.push(el);
+      if (open.length === 2) {
+        moves++; $('#mv', body).textContent = moves;
+        const [a, b] = open; const ca = cards[+a.dataset.k], cb = cards[+b.dataset.k];
+        if (ca.i === cb.i) {
+          a.classList.add('done'); b.classList.add('done'); open = []; matched++; $('#mt', body).textContent = matched; sfx.ok();
+          if (matched === n) {
+            const sec = Math.floor((Date.now() - t0) / 1000);
+            let st = moves <= n * 1.6 ? 3 : moves <= n * 2.4 ? 2 : 1;
+            if (n === 6) st = Math.min(st, 2);
+            setTimeout(() => result('memory', st, `${n} 對・${moves} 步・${sec} 秒${n === 6 ? '（易級最多 2 粒星，試吓中級或難級！）' : ''}`, gMemory), 500);
+          }
+        } else { lock = true; setTimeout(() => { a.classList.remove('open'); b.classList.remove('open'); open = []; lock = false; }, 900); }
+      }
+    });
+  }
+}
+
+/* =====================================================================
+   共用：晶片放入格仔
+   ===================================================================== */
+function chipKit(poolEl) {
+  zone(poolEl);
+  function place(chip, target) {
+    $$('.slot', document).forEach(s => s.classList.remove('right', 'wrong'));
+    if (target.classList.contains('slot')) {
+      const old = target.querySelector('.chip');
+      if (old && old !== chip) chip.parentElement.classList.contains('slot') ? chip.parentElement.appendChild(old) : poolEl.appendChild(old);
+      target.appendChild(chip);
+    } else poolEl.appendChild(chip);
+  }
+  function chip(text, val, cls = '') {
+    const c = document.createElement('div'); c.className = 'chip ' + cls; c.textContent = text; c.dataset.val = val;
+    draggable(c, t => place(c, t)); poolEl.appendChild(c); return c;
+  }
+  function slot(el) { el.classList.add('slot'); zone(el); return el; }
+  return { chip, slot };
+}
+
+/* =====================================================================
+   3. 座標與工具大考驗
+   ===================================================================== */
+const ICONS = {
+  rotate: '<svg viewBox="0 0 64 64"><path d="M32 22 L42 32 L32 42 L22 32Z" fill="#555"/><path d="M14 26 A19 19 0 0 1 44 13" fill="none" stroke="#333" stroke-width="4"/><path d="M44 6 L48 16 L38 17Z" fill="#333"/><path d="M50 38 A19 19 0 0 1 20 51" fill="none" stroke="#333" stroke-width="4"/><path d="M20 58 L16 48 L26 47Z" fill="#333"/></svg>',
+  move: '<svg viewBox="0 0 64 64"><rect x="24" y="24" width="16" height="16" rx="3" fill="#555"/><path d="M32 6 L39 17 L25 17Z M32 58 L25 47 L39 47Z M6 32 L17 25 L17 39Z M58 32 L47 39 L47 25Z" fill="#333"/></svg>',
+  height: '<svg viewBox="0 0 64 64"><path d="M32 8 L44 26 L20 26Z" fill="#333"/><path d="M32 56 L20 38 L44 38Z" fill="#333"/></svg>',
+  scale: '<svg viewBox="0 0 64 64"><rect x="24" y="24" width="16" height="16" rx="2" fill="#555"/><path d="M8 8 L20 8 L8 20Z M56 8 L56 20 L44 8Z M8 56 L8 44 L20 56Z M56 56 L44 56 L56 44Z" fill="#333"/><path d="M10 10 L22 22 M54 10 L42 22 M10 54 L22 42 M54 54 L42 42" stroke="#333" stroke-width="3"/></svg>',
+};
+function gAxes() {
+  const body = gameShell('axes');
+  let score = 0;
+  const TOTAL = 6 + 4 + DATA.camera.length;
+  stage1();
+  function axesSVG(colored) {
+    const c = colored ? { x: '#d62828', y: '#2a9d3c', z: '#1d5fd1' } : { x: '#777', y: '#777', z: '#777' };
+    return `<svg viewBox="0 0 260 230" style="width:100%;max-width:320px;background:#fff;border:2px solid var(--dune);border-radius:12px">
+      <line x1="130" y1="140" x2="245" y2="140" stroke="${c.x}" stroke-width="5"/><line x1="130" y1="140" x2="20" y2="140" stroke="${c.x}" stroke-width="3" stroke-dasharray="6 5"/>
+      <line x1="130" y1="140" x2="205" y2="70" stroke="${c.y}" stroke-width="5"/><line x1="130" y1="140" x2="70" y2="196" stroke="${c.y}" stroke-width="3" stroke-dasharray="6 5"/>
+      <line x1="130" y1="140" x2="130" y2="18" stroke="${c.z}" stroke-width="5"/>
+      <circle cx="130" cy="140" r="6" fill="#333"/>
+      <text x="236" y="165" font-size="24" font-weight="bold" fill="#333">X</text><text x="210" y="66" font-size="24" font-weight="bold" fill="#333">Y</text><text x="140" y="26" font-size="24" font-weight="bold" fill="#333">Z</text>
+      <text x="80" y="222" font-size="14" fill="#666">（示意圖：線形不同，不靠顏色）</text></svg>`;
+  }
+  function stage1() {
+    body.innerHTML = `<h3>第 1 關：3D 座標軸（6 分）</h3><p class="muted">把顏色及方向拖到正確的軸（亦可先點晶片，再點格仔）。</p>
+      <div class="axes-wrap"><div id="ax">${axesSVG(false)}</div><div>
+      ${['X', 'Y', 'Z'].map(a => `<div class="axis-row"><b>${a} 軸</b><div class="sl" data-a="${a}" data-t="c"></div><div class="sl" data-a="${a}" data-t="d"></div></div>`).join('')}
+      </div></div><p class="muted">晶片：</p><div class="pool" id="pool"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="chk">檢查答案</button></div><div id="fbx"></div>`;
+    const kit = chipKit($('#pool', body));
+    const ANS = { X: { c: '紅色', d: '左右' }, Y: { c: '綠色', d: '前後' }, Z: { c: '藍色', d: '上下（離地高度）' } };
+    $$('.sl', body).forEach(s => kit.slot(s));
+    shuffle(['紅色', '綠色', '藍色', '左右', '前後', '上下（離地高度）']).forEach(t => kit.chip(t, t));
+    $('#chk', body).onclick = () => {
+      if ($$('.sl', body).some(s => !s.querySelector('.chip'))) { say('仲有格仔未放晶片呀！'); return; }
+      let ok = 0;
+      $$('.sl', body).forEach(s => { const v = s.querySelector('.chip').dataset.val; const r = v === ANS[s.dataset.a][s.dataset.t]; s.classList.add(r ? 'right' : 'wrong'); if (r) ok++; });
+      score += ok; ok === 6 ? sfx.ok() : sfx.bad();
+      $('#ax', body).innerHTML = axesSVG(true);
+      $('#fbx', body).innerHTML = `<div class="fb ${ok === 6 ? 'ok' : 'no'}">答對 ${ok}／6。記住：<b>X 紅・左右；Y 綠・前後；Z 藍・上下（離地高度）</b>。2D 只有 X、Y；3D 有 X、Y、Z。</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">下一關 →</button></div>`;
+      $('#chk', body).disabled = true; $('#nx', body).onclick = stage2;
+    };
+  }
+  function stage2() {
+    const tools = shuffle([['rotate', '旋轉物件'], ['height', '調較高度'], ['scale', '調較大小'], ['move', '調較位置']]);
+    body.innerHTML = `<h3>第 2 關：物件變形工具（4 分）</h3><p class="muted">每個圖示代表哪個功能？</p>
+      <div class="tools-grid">${tools.map(([k, v]) => `<div class="tool">${ICONS[k]}<div class="sl" data-v="${v}" style="width:100%"></div></div>`).join('')}</div>
+      <p class="muted">晶片：</p><div class="pool" id="pool"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="chk">檢查答案</button></div><div id="fbx"></div>`;
+    const kit = chipKit($('#pool', body));
+    $$('.sl', body).forEach(s => kit.slot(s));
+    shuffle(['旋轉物件', '調較高度', '調較大小', '調較位置']).forEach(t => kit.chip(t, t));
+    $('#chk', body).onclick = () => {
+      if ($$('.sl', body).some(s => !s.querySelector('.chip'))) { say('仲有格仔未放晶片呀！'); return; }
+      let ok = 0;
+      $$('.sl', body).forEach(s => { const r = s.querySelector('.chip').dataset.val === s.dataset.v; s.classList.add(r ? 'right' : 'wrong'); if (r) ok++; });
+      score += ok; ok === 4 ? sfx.ok() : sfx.bad();
+      $('#fbx', body).innerHTML = `<div class="fb ${ok === 4 ? 'ok' : 'no'}">答對 ${ok}／4。口訣：<b>彎箭頭＝旋轉；上下箭頭＝調高；四角箭嘴＝調大小；十字箭頭＝調位置</b>。</div><div class="row" style="margin-top:10px"><button class="btn" id="nx">下一關 →</button></div>`;
+      $('#chk', body).disabled = true; $('#nx', body).onclick = stage3;
+    };
+  }
+  function stage3() {
+    runMC(body, {
+      qs: shuffle(DATA.camera), head: `<h3>第 3 關：相機與操控（${DATA.camera.length} 分）</h3>`,
+      onEnd: r => { score += r.correct; result('axes', starsBy(score / TOTAL), `總分 ${score}／${TOTAL}`, gAxes); },
+    });
+  }
+}
+
+/* =====================================================================
+   4. 大偵探
+   ===================================================================== */
+function gDetective() {
+  const body = gameShell('detective');
+  runMC(body, {
+    qs: shuffle(DATA.detective), head: '<p class="muted">🔍 讀情境，揀最適合嘅功能。</p>',
+    onEnd: r => result('detective', starsBy(r.correct / r.total), `答對 ${r.correct}／${r.total}`, gDetective),
+  });
+}
+
+/* =====================================================================
+   5. 步驟排排坐
+   ===================================================================== */
+function gSorts() {
+  const body = gameShell('sorts');
+  const list = DATA.sorts; let k = 0, ok = 0, total = 0;
+  function round() {
+    if (k >= list.length) return result('sorts', starsBy(ok / total), `排啱 ${ok}／${total} 個步驟`, gSorts);
+    const s = list[k];
+    body.innerHTML = `<div class="row muted"><span>第 ${k + 1}／${list.length} 組</span></div><div class="progress"><i style="width:${k / list.length * 100}%"></i></div>
+      <h3>${esc(s.title)}</h3><p class="muted">把步驟拖到正確次序（亦可點選後再點格仔）。</p>
+      <div class="steps">${s.steps.map((_, i) => `<div class="step"><div class="n">${i + 1}</div><div class="sl" data-i="${i}"></div></div>`).join('')}</div>
+      <p class="muted">步驟：</p><div class="pool" id="pool"></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="chk">檢查答案</button></div><div id="fbx"></div>`;
+    const kit = chipKit($('#pool', body));
+    $$('.sl', body).forEach(x => kit.slot(x));
+    shuffle(s.steps.map((t, i) => [t, i])).forEach(([t, i]) => kit.chip(t, i, 'long'));
+    $('#chk', body).onclick = () => {
+      if ($$('.sl', body).some(x => !x.querySelector('.chip'))) { say('仲有步驟未放好呀！'); return; }
+      let c = 0;
+      $$('.sl', body).forEach(x => { const r = +x.querySelector('.chip').dataset.val === +x.dataset.i; x.classList.add(r ? 'right' : 'wrong'); if (r) c++; });
+      ok += c; total += s.steps.length; c === s.steps.length ? sfx.ok() : sfx.bad();
+      $('#fbx', body).innerHTML = `<div class="fb ${c === s.steps.length ? 'ok' : 'no'}">排啱 ${c}／${s.steps.length}。正確次序：<ol>${s.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div><div class="row"><button class="btn" id="nx">下一組 →</button></div>`;
+      $('#chk', body).disabled = true; $('#nx', body).onclick = () => { k++; round(); };
+    };
+  }
+  round();
+}
+
+/* =====================================================================
+   6. 程式追蹤挑戰
+   ===================================================================== */
+const DIRS = { '往前': [0, 1, 0], '往後': [0, -1, 0], '向左': [-1, 0, 0], '向右': [1, 0, 0], '向上': [0, 0, 1], '向下': [0, 0, -1] };
+const OPP = { '往前': '往後', '往後': '往前', '向左': '向右', '向右': '向左', '向上': '向下', '向下': '向上' };
+const SECS = [0.5, 1, 2, 3];
+const WHO = ['Camel', 'Robot', 'Casual girl', 'Merchant', 'Horse'];
+const TRIPLES = [[3, 4], [6, 8], [5, 12], [8, 15], [9, 12], [12, 5], [4, 3], [8, 6]];
+function blk(text, c) { return `<span class="blk ${c}">${esc(text).replace(/\[([^\]]*)\]/g, '<span class="v">$1</span>')}</span>`; }
+function genTrace(lv) {
+  const who = pick(WHO);
+  const mv = (dir, m) => ({ k: 'mv', dir, m, s: pick(SECS) });
+  let prog = [];
+  if (lv === 1) {
+    const ax = pick([['往前', '往後'], ['往前', '往後'], ['向上', '向下']]);
+    prog = [mv(ax[0], 1 + rnd(6)), mv(ax[1], 1 + rnd(6)), mv(pick(ax), 1 + rnd(5))];
+    prog = shuffle(prog);
+  } else if (lv === 2) {
+    const ax = pick([['往前', '往後'], ['向上', '向下'], ['向左', '向右']]);
+    const a = 1 + rnd(5); let b = 1 + rnd(5); if (b === a) b = a === 5 ? 2 : a + 1;
+    const inner = Math.random() < .5 ? [mv(ax[0], a), mv(ax[1], b)] : [mv(ax[1], a), mv(ax[0], b)];
+    prog = [{ k: 'rep', n: 2 + rnd(2), body: inner }];
+    if (Math.random() < .5) prog.unshift(mv(pick(ax), 1 + rnd(4)));
+  } else {
+    const [a, b] = pick(TRIPLES);
+    const fb = pick(['往前', '往後']), lr = pick(['向左', '向右']);
+    if (a % 2 === 0 && b % 2 === 0 && Math.random() < .5) {
+      prog = [{ k: 'rep', n: 2, body: shuffle([mv(fb, a / 2), mv(lr, b / 2)]) }];
+    } else if (a % 3 === 0 && b % 3 === 0 && Math.random() < .5) {
+      prog = [{ k: 'rep', n: 3, body: shuffle([mv(fb, a / 3), mv(lr, b / 3)]) }];
+    } else {
+      const k = 1 + rnd(3);
+      prog = shuffle([mv(fb, a + k), mv(lr, b)]);
+      prog.splice(rnd(3), 0, mv(OPP[fb], k));
+    }
+  }
+  return { who, prog };
+}
+function simulate(t) {
+  const pos = [0, 0, 0]; let time = 0; const steps = [];
+  const run = list => list.forEach(b => {
+    if (b.k === 'rep') { for (let i = 0; i < b.n; i++) run(b.body); return; }
+    const d = DIRS[b.dir]; const from = pos.slice();
+    for (let j = 0; j < 3; j++) pos[j] += d[j] * b.m;
+    steps.push({ from, to: pos.slice(), s: b.s, t0: time }); time += b.s;
+  });
+  run(t.prog);
+  return { steps, time: Math.round(time * 100) / 100, pos, dist: Math.round(Math.hypot(...pos) * 100) / 100 };
+}
+function progHTML(t) {
+  const line = (b, depth) => {
+    const bars = Array.from({ length: depth }, () => '<div class="bar co"></div>').join('');
+    if (b.k === 'rep') return `<div class="line">${bars}${blk(`重複 [${b.n}] times`, 'co')}</div>` + b.body.map(x => line(x, depth + 1)).join('');
+    return `<div class="line">${bars}${blk(`在 [${b.s}] 秒內移動 [${t.who}] [${b.m}] 米 [${b.dir}]`, 'mo')}</div>`;
+  };
+  return `<div class="prog"><div class="line">${blk('▶ 當播放被點擊', 'ev')}</div>${t.prog.map(b => line(b, 0)).join('')}</div>`;
+}
+function drawTrace(canvas, t, sim, onDone) {
+  const usesZ = sim.steps.some(s => s.from[2] !== s.to[2]) || sim.pos[2] !== 0;
+  const P = p => usesZ ? [p[1], p[2]] : [p[0], p[1]];
+  const pts = [[0, 0]].concat(sim.steps.map(s => P(s.to)));
+  let minX = Math.min(...pts.map(p => p[0])), maxX = Math.max(...pts.map(p => p[0]));
+  let minY = Math.min(...pts.map(p => p[1])), maxY = Math.max(...pts.map(p => p[1]));
+  const span = Math.max(maxX - minX, maxY - minY, 4) + 2;
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const dpr = window.devicePixelRatio || 1; const W = 420;
+  canvas.width = W * dpr; canvas.height = W * dpr;
+  const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cell = W / span;
+  const X = x => W / 2 + (x - cx) * cell, Y = y => W / 2 - (y - cy) * cell;
+  function bg() {
+    ctx.clearRect(0, 0, W, W); ctx.fillStyle = '#fffdf5'; ctx.fillRect(0, 0, W, W);
+    ctx.strokeStyle = '#eadfc8'; ctx.lineWidth = 1;
+    for (let i = Math.floor(cx - span / 2); i <= cx + span / 2; i++) { ctx.beginPath(); ctx.moveTo(X(i), 0); ctx.lineTo(X(i), W); ctx.stroke(); }
+    for (let i = Math.floor(cy - span / 2); i <= cy + span / 2; i++) { ctx.beginPath(); ctx.moveTo(0, Y(i)); ctx.lineTo(W, Y(i)); ctx.stroke(); }
+    ctx.fillStyle = '#6b5440'; ctx.font = '13px sans-serif';
+    ctx.fillText(usesZ ? '側視圖：→ 往前　↑ 向上（每格 1 米）' : '俯視圖：↑ 往前　→ 向右（每格 1 米）', 8, 18);
+    ctx.fillStyle = '#1f7a7a'; ctx.beginPath(); ctx.arc(X(0), Y(0), 7, 0, 7); ctx.fill();
+    ctx.fillStyle = '#1f7a7a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('起點', X(0) + 44 > W ? X(0) - 40 : X(0) + 9, Y(0) < 30 ? Y(0) + 20 : Y(0) - 8);
+  }
+  const tok = {}; canvas._tok = tok;
+  if (!sim.steps.length) { bg(); return; }
+  const total = sim.steps.reduce((a, s) => a + s.s, 0) || 1;
+  const speed = Math.min(600, 9000 / total); // 每「秒」動畫毫秒
+  const t0 = performance.now();
+  (function frame(now) {
+    if (!canvas.isConnected || canvas._tok !== tok) return;
+    const tt = (now - t0) / speed;
+    bg();
+    ctx.strokeStyle = '#c4622d'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+    let cur = [0, 0], clock = 0;
+    for (const s of sim.steps) {
+      const a = P(s.from), b = P(s.to);
+      const f = Math.max(0, Math.min(1, (tt - s.t0) / s.s));
+      if (tt < s.t0) break;
+      cur = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      ctx.lineTo(X(cur[0]), Y(cur[1])); clock = s.t0 + s.s * f;
+    }
+    ctx.stroke();
+    ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐪', X(cur[0]), Y(cur[1]));
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#3a2a1a'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('時間：' + fmt(Math.min(clock, sim.time)) + ' 秒', 8, W - 12);
+    if (tt < total) requestAnimationFrame(frame);
+    else {
+      const e = P(sim.pos);
+      ctx.setLineDash([7, 6]); ctx.strokeStyle = '#1f7a7a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(e[0]), Y(e[1])); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#1f7a7a'; ctx.font = 'bold 15px sans-serif';
+      ctx.fillText('相距 ' + fmt(sim.dist) + ' 米', Math.min(W - 110, (X(0) + X(e[0])) / 2 + 8), Math.max(36, (Y(0) + Y(e[1])) / 2 - 8));
+      onDone && onDone();
+    }
+  })(t0);
+}
+function genRot() {
+  const who = pick(WHO), dir = pick(['順時針', '逆時針']), other = dir === '順時針' ? '逆時針' : '順時針';
+  const deg = pick([360, 360, 720]), laps = deg / 360;
+  let t = pick([1, 2, 3, 4]), r = pick([1, 2, 3, 5]); if (r === t) r = t === 5 ? 2 : t + 1;
+  let html, right, wrongs;
+  if (Math.random() < .55) {
+    html = blk(`旋轉 [${who}] [${dir}] by [${deg}°] 使用半徑 [${r}] 公尺在 [${t}] 秒。`, 'mo');
+    right = `「${who}」會在 ${t} 秒內，以 ${r} 米為半徑，${dir}繞 ${laps} 個圈。`;
+    wrongs = [`「${who}」會在 ${r} 秒內，以 ${t} 米為半徑，${dir}繞 ${laps} 個圈。`, `「${who}」會在 ${t} 秒內，以 ${r} 米為半徑，${other}繞 ${laps} 個圈。`, `「${who}」會在 ${t} 秒內原地${dir}自轉 ${laps} 個圈。`, `「${who}」會在 ${t} 秒內，以 ${r} 米為半徑，${dir}繞 ${laps === 1 ? 2 : 1} 個圈。`];
+  } else {
+    html = blk(`在 [${t}] 秒內用 [${dir}] [${deg}°] 轉動 [${who}]`, 'mo');
+    right = `「${who}」會在 ${t} 秒內原地${dir}自轉 ${laps} 個圈。`;
+    wrongs = [`「${who}」會在 ${t} 秒內，以 ${t} 米為半徑，${dir}繞 ${laps} 個圈。`, `「${who}」會在 ${t} 秒內原地${other}自轉 ${laps} 個圈。`, `「${who}」會在 ${t} 秒內原地${dir}自轉 ${laps === 1 ? 2 : 1} 個圈。`, `「${who}」會在 ${laps} 秒內原地${dir}自轉 ${t} 個圈。`];
+  }
+  const o = [right].concat(shuffle([...new Set(wrongs)].filter(w => w !== right)).slice(0, 3));
+  return { html: `<div style="margin-bottom:8px">${html}</div>下列哪項描述正確？`, q: '', o, a: 0, e: '「轉動」＝原地自轉；「旋轉…使用半徑」＝繞圈。360° = 1 圈，720° = 2 圈；留意半徑（公尺）及時間（秒）的位置。' };
+}
+function traceMC() {
+  const lv = 1 + rnd(3), t = genTrace(lv), sim = simulate(t);
+  const xs = sim.steps.map(s => s.to.map((v, j) => v - s.from[j]));
+  const sumAbs = xs.reduce((a, d) => a + Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(d[2]), 0);
+  const cand = [sim.dist, sumAbs, sim.dist + 1, Math.abs(sim.dist - 2) || sim.dist + 3, sim.time].map(v => Math.round(v * 100) / 100).filter(v => v > 0);
+  const opts = [...new Set(cand)];
+  while (opts.length < 4) opts.push(Math.max(...opts) + 1 + rnd(3));
+  const o = [sim.dist].concat(shuffle(opts.filter(v => v !== sim.dist)).slice(0, 3)).map(v => fmt(v) + ' 米');
+  return { html: progHTML(t) + '<div style="margin-top:8px">播放後，角色最終位置與最初位置相距多少米？</div>', q: '', o, a: 0, e: `總時間 ${fmt(sim.time)} 秒；相距 ${fmt(sim.dist)} 米（方向相反要抵銷；前後＋左右用畢氏定理）。` };
+}
+function gTrace() {
+  const body = gameShell('trace');
+  body.innerHTML = `<p class="muted">讀程式 → 計時間 → 計距離 → 按播放睇吓自己啱唔啱！每輪 5 題。</p>
+    <div class="row"><button class="btn" data-lv="1">Lv1 方向抵銷</button><button class="btn" data-lv="2">Lv2 重複積木</button><button class="btn" data-lv="3">Lv3 畢氏定理</button><button class="btn teal" data-lv="4">旋轉積木解讀</button></div>
+    <div class="fb ok" style="margin-top:12px"><b>讀程式三步：</b>① 秒數相加＝總時間（重複 n 次要 ×n）；② 前後、左右、上下各自加減（方向相反會抵銷）；③ 前後＋左右混合 → √(a²＋b²)。</div>`;
+  $$('[data-lv]', body).forEach(b => b.onclick = () => +b.dataset.lv === 4 ? rot() : play(+b.dataset.lv));
+  function rot() {
+    runMC(body, { qs: Array.from({ length: 5 }, genRot), head: '<p class="muted">分清「自轉」同「繞圈」，讀出半徑、秒數、方向、圈數。</p>', onEnd: r => result('trace', starsBy(r.correct / r.total), `旋轉解讀：答對 ${r.correct}／${r.total}`, gTrace) });
+  }
+  function play(lv) {
+    let n = 0, pts = 0;
+    function q() {
+      if (n >= 5) return result('trace', starsBy(pts / 10), `Lv${lv}：${pts}／10 分（每題時間 1 分、距離 1 分）`, gTrace);
+      const t = genTrace(lv), sim = simulate(t);
+      body.innerHTML = `<div class="row muted"><span>Lv${lv}・第 ${n + 1}／5 題</span><span style="margin-left:auto">得分：${pts}</span></div><div class="progress"><i style="width:${n / 5 * 100}%"></i></div>
+        <div class="trace-grid"><div>${progHTML(t)}
+          <div class="ans-in"><label>總共 <input id="aT" type="number" step="0.5" inputmode="decimal"> 秒後停止</label></div>
+          <div class="ans-in"><label>最終與原位相距 <input id="aD" type="number" step="0.5" inputmode="decimal"> 米</label></div>
+          <div class="row"><button class="btn" id="go">提交並播放 ▶</button></div><div id="fbx"></div></div>
+          <div><canvas id="tc"></canvas></div></div>`;
+      const cv = $('#tc', body);
+      drawTrace(cv, { prog: [] }, { steps: [], time: 0, pos: [0, 0, 0], dist: 0 });
+      $('#go', body).onclick = () => {
+        const vT = parseFloat($('#aT', body).value), vD = parseFloat($('#aD', body).value);
+        if (isNaN(vT) || isNaN(vD)) { say('兩格都要填數字呀！'); return; }
+        const okT = Math.abs(vT - sim.time) < 0.01, okD = Math.abs(vD - sim.dist) < 0.05;
+        pts += (okT ? 1 : 0) + (okD ? 1 : 0);
+        $('#go', body).disabled = true;
+        drawTrace(cv, t, sim, () => {
+          (okT && okD) ? sfx.ok() : sfx.bad();
+          const xs = sim.pos;
+          const parts = [];
+          if (xs[1]) parts.push(`${xs[1] > 0 ? '前' : '後'} ${Math.abs(xs[1])} 米`);
+          if (xs[0]) parts.push(`${xs[0] > 0 ? '右' : '左'} ${Math.abs(xs[0])} 米`);
+          if (xs[2]) parts.push(`${xs[2] > 0 ? '上' : '下'} ${Math.abs(xs[2])} 米`);
+          const how = parts.length > 1 ? `√(${parts.map(p => p.match(/[\d.]+/)[0] + '²').join('＋')}) = ${fmt(sim.dist)}` : `${fmt(sim.dist)}`;
+          const fb = $('#fbx', body);
+          if (!fb) return;
+          fb.innerHTML = `<div class="fb ${okT && okD ? 'ok' : 'no'}">時間：${okT ? '✔' : '✘'} 正確答案 <b>${fmt(sim.time)} 秒</b><br>距離：${okD ? '✔' : '✘'} 正確答案 <b>${fmt(sim.dist)} 米</b><br>
+            <span class="muted">終點：${parts.length ? parts.join('、') : '返回起點'} → 相距 ${how} 米</span></div><div class="row" style="margin-top:8px"><button class="btn" id="nx">下一題 →</button></div>`;
+          $('#nx', body).onclick = () => { n++; q(); };
+        });
+      };
+    }
+    q();
+  }
+}
+
+/* =====================================================================
+   7. 砌積木（Parsons，支援巢狀）
+   ===================================================================== */
+function gParsons() {
+  const body = gameShell('parsons');
+  const list = DATA.parsons; let k = 0, extraTries = 0;
+  function round() {
+    if (k >= list.length) {
+      const st = extraTries <= 1 ? 3 : extraTries <= 4 ? 2 : 1;
+      return result('parsons', st, `完成 ${list.length} 個程式，額外嘗試 ${extraTries} 次`, gParsons);
+    }
+    const P = list[k]; const B = P.blocks;
+    const all = P.sol.map(s => s[0]).concat(P.extra || []);
+    let palette = shuffle(all), work = [], tries = 0;
+    body.innerHTML = `<div class="row muted"><span>程式 ${k + 1}／${list.length}</span></div><div class="progress"><i style="width:${k / list.length * 100}%"></i></div>
+      <h3>${esc(P.title)}</h3><div class="fb ok" style="margin:0 0 10px">${esc(P.task)}</div>
+      <p class="muted">拖積木到程式區（或先點積木、再點程式區的位置）。用 ⇥ 放入上一粒「容器積木」裏面（例如「激活」「永遠」「重複」），⇤ 移出；▲▼ 調次序；✕ 放回。</p>
+      <div class="pz"><div><b>積木</b><div class="palette" id="pal"></div></div><div><b>我的程式</b><div class="work" id="wk"></div></div></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="chk">檢查程式</button><button class="btn ghost" id="rs">重新開始</button><button class="btn ghost hidden" id="show">顯示答案</button></div><div id="fbx"></div>`;
+    const pal = $('#pal', body), wk = $('#wk', body);
+    zone(wk); zone(pal);
+    const isBox = bi => !!B[bi].box;
+    const maxInd = idx => { if (idx <= 0) return 0; const p = work[idx - 1]; return p.ind + (isBox(p.bi) ? 1 : 0); };
+    function fix() { work.forEach((r, i) => { r.ind = Math.max(0, Math.min(r.ind, maxInd(i))); }); }
+    function insertAt(bi, idx, ind) { palette = palette.filter(x => x !== bi); work.splice(idx, 0, { bi, ind: ind === undefined ? maxInd(idx) : ind }); fix(); draw(); }
+    function draw() {
+      $$('.wrow', wk).forEach(r => r.classList.remove('right', 'wrong'));
+      pal.innerHTML = palette.length ? '' : '<div class="empty-hint">積木全部用晒（或者有多餘積木未用）</div>';
+      palette.forEach(bi => {
+        const el = document.createElement('div'); el.innerHTML = blk(B[bi].t, B[bi].c); const b = el.firstChild; pal.appendChild(b);
+        draggable(b, (target, ev) => {
+          if (target === pal) return;
+          if (target === wk || wk.contains(target)) {
+            const rows = $$('.wrow', wk); let idx = rows.length;
+            if (ev && ev.clientY !== undefined) { for (let i = 0; i < rows.length; i++) { const rc = rows[i].getBoundingClientRect(); if (ev.clientY < rc.top + rc.height / 2) { idx = i; break; } } }
+            let ind;
+            if (ev && ev.clientX !== undefined && ev.type !== 'click') { const wr = wk.getBoundingClientRect(); ind = Math.max(0, Math.round((ev.clientX - wr.left - 20) / 40)); ind = Math.min(ind, maxInd(idx)); }
+            insertAt(bi, idx, ind);
+          }
+        });
+      });
+      wk.innerHTML = work.length ? '' : '<div class="empty-hint">把積木拖到這裏</div>';
+      work.forEach((r, i) => {
+        let guides = '';
+        for (let L = 0; L < r.ind; L++) {
+          let col = '#bbb';
+          for (let j = i - 1; j >= 0; j--) { if (work[j].ind === L && isBox(work[j].bi)) { col = `var(--${B[work[j].bi].c})`; break; } if (work[j].ind < L) break; }
+          guides += `<i style="border-color:${col}"></i>`;
+        }
+        const row = document.createElement('div'); row.className = 'wrow'; row.dataset.i = i;
+        row.innerHTML = `<div class="wmain"><div class="guides">${guides}</div>${blk(B[r.bi].t, B[r.bi].c)}</div><div class="rbs"><button class="rb" data-a="up" title="上移">▲</button><button class="rb" data-a="dn" title="下移">▼</button><button class="rb" data-a="out" title="移出">⇤</button><button class="rb" data-a="in" title="放入容器">⇥</button><button class="rb" data-a="del" title="放回">✕</button></div>`;
+        wk.appendChild(row);
+      });
+      $$('.rb', wk).forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const i = +b.closest('.wrow').dataset.i, a = b.dataset.a;
+        if (a === 'up' && i > 0) { [work[i - 1], work[i]] = [work[i], work[i - 1]]; }
+        if (a === 'dn' && i < work.length - 1) { [work[i + 1], work[i]] = [work[i], work[i + 1]]; }
+        if (a === 'in') work[i].ind = Math.min(work[i].ind + 1, maxInd(i));
+        if (a === 'out') work[i].ind = Math.max(0, work[i].ind - 1);
+        if (a === 'del') { palette.push(work[i].bi); work.splice(i, 1); }
+        fix(); draw();
+      });
+    }
+    draw();
+    $('#rs', body).onclick = () => { palette = shuffle(all); work = []; draw(); $('#fbx', body).innerHTML = ''; };
+    $('#show', body).onclick = () => {
+      work = P.sol.map(([bi, ind]) => ({ bi, ind })); palette = (P.extra || []).slice(); draw();
+      $('#fbx', body).innerHTML = `<div class="fb no">已顯示正確答案，睇清楚每粒積木放喺邊、縮排幾多格。</div><div class="row" style="margin-top:8px"><button class="btn" id="nx">下一個程式 →</button></div>`;
+      extraTries += 2; $('#nx', body).onclick = () => { k++; round(); };
+    };
+    $('#chk', body).onclick = () => {
+      tries++;
+      const exp = P.sol.map(([bi, ind]) => ({ t: B[bi].t, ind }));
+      const got = work.map(r => ({ t: B[r.bi].t, ind: r.ind }));
+      const rows = $$('.wrow', wk); let ok = 0; const hints = [];
+      got.forEach((g, i) => {
+        const e = exp[i]; const r = !!e && e.t === g.t && e.ind === g.ind;
+        rows[i].classList.add(r ? 'right' : 'wrong'); if (r) ok++;
+        else if ((P.extra || []).some(x => B[x].t === g.t) && !exp.some(x => x.t === g.t)) hints.push(`「${B[work[i].bi].t.replace(/[[\]]/g, '')}」係多餘積木，唔使用。`);
+        else if (e) hints.push(`第 ${i + 1} 行：${P.why[i]}`);
+      });
+      if (got.length < exp.length) hints.push(`仲欠 ${exp.length - got.length} 粒積木。`);
+      const all_ok = ok === exp.length && got.length === exp.length;
+      if (all_ok) {
+        sfx.ok(); extraTries += tries - 1;
+        $('#fbx', body).innerHTML = `<div class="fb ok">✔ 程式完全正確！${tries === 1 ? '一次就砌啱，好犀利！' : ''}</div><div class="row" style="margin-top:8px"><button class="btn" id="nx">下一個程式 →</button></div>`;
+        $('#chk', body).disabled = true; $('#nx', body).onclick = () => { k++; round(); };
+        say(pick(DATA.lines.good));
+      } else {
+        sfx.bad();
+        $('#fbx', body).innerHTML = `<div class="fb no">有 ${ok}／${exp.length} 行正確。<br>${[...new Set(hints)].slice(0, 3).map(esc).join('<br>')}</div>`;
+        if (tries >= 3) $('#show', body).classList.remove('hidden');
+      }
+    };
+  }
+  round();
+}
+
+/* =====================================================================
+   8. 快問快答
+   ===================================================================== */
+function gQuiz() {
+  const body = gameShell('quiz');
+  body.innerHTML = `<p class="muted">每輪 10 題，每題 15 秒。連續答啱有連擊加分！</p>
+    <div class="row"><button class="btn" data-u="0">全部單元</button><button class="btn ghost" data-u="1">單元一</button><button class="btn ghost" data-u="2">單元二</button><button class="btn ghost" data-u="3">單元三</button></div>`;
+  $$('[data-u]', body).forEach(b => b.onclick = () => {
+    const u = +b.dataset.u; const pool = DATA.quiz.filter(q => !u || q.u === u);
+    runMC(body, { qs: shuffle(pool).slice(0, 10), timer: 15, combo: true, onEnd: r => result('quiz', starsBy(r.correct / r.total), `答對 ${r.correct}／${r.total}・分數 ${r.score}`, gQuiz) });
+  });
+}
+
+/* =====================================================================
+   9. SIFT 偵探
+   ===================================================================== */
+const PROMPT_OPTS = ['缺 Role（角色設定）', '缺 Task（具體任務）', '缺 Format（格式要求）', '三個元素都齊備'];
+function promptQ(p) { return { html: `🛠️ 提示詞修理工：以下提示詞欠缺「完美提示詞公式」哪一個元素？<div class="fb" style="background:#fff;border:2px dashed #999;font-weight:normal">${esc(p.p)}</div>`, q: '', o: PROMPT_OPTS, a: p.a, e: p.e, tf: true }; }
+function gSift() {
+  const body = gameShell('sift');
+  const qs = shuffle(DATA.sift).concat(shuffle(DATA.prompts).map(promptQ));
+  runMC(body, {
+    qs, head: '<p class="muted">🕵️ S＝Stop 停下來・I＝Investigate 查來源・F＝Find better coverage 找其他來源・T＝Trace claims 追溯出處</p>',
+    onEnd: r => result('sift', starsBy(r.correct / r.total), `答對 ${r.correct}／${r.total}`, gSift),
+  });
+}
+
+/* =====================================================================
+   10. 閱讀理解
+   ===================================================================== */
+function gReading() {
+  const body = gameShell('reading');
+  const list = DATA.reading; let k = 0, got = 0, need = 0;
+  function round() {
+    if (k >= list.length) return result('reading', starsBy(got / need), `三篇文章合共得 ${got}／${need} 分`, gReading);
+    const R = list[k]; const sents = [];
+    const html = R.paras.map((p, pi) => `<p class="para"><span class="pn">第 ${pi + 1} 段</span>${p.map(s => { sents.push(Object.assign({ para: pi + 1 }, s)); return `<span class="sent" data-i="${sents.length - 1}">${esc(s.t)}</span>`; }).join('')}</p>`).join('');
+    body.innerHTML = `<div class="row muted"><span>文章 ${k + 1}／${list.length}・${esc(R.type)}</span></div><div class="progress"><i style="width:${k / list.length * 100}%"></i></div>
+      <h3>${esc(R.title)}</h3><div class="article">${html}</div>
+      <div class="fb ok" style="margin-top:10px"><b>題目：</b>${esc(R.q)}（${R.need} 分）<br><span class="muted">點選文章中「可以作答案」的句子，一句一點。<b>一點一意思、註明段落、不要重複同一點！</b>${R.type === '原因題' ? '原因題：先搵舊方法不足，再搵新方法優點。' : '轉變題：要寫「之後」變成點，唔係「之前」。'}</span></div>
+      <div class="row" style="margin-top:8px"><span id="cnt" class="muted">已選 0 句</span><button class="btn" id="sub">提交答案</button></div><div id="fbx"></div>`;
+    $$('.sent', body).forEach(el => el.onclick = () => { if (el.dataset.lock) return; el.classList.toggle('pick'); sfx.flip(); $('#cnt', body).textContent = '已選 ' + $$('.sent.pick', body).length + ' 句'; });
+    $('#sub', body).onclick = () => {
+      const picks = $$('.sent.pick', body).map(el => +el.dataset.i);
+      if (!picks.length) { say('未揀任何句子呀！'); return; }
+      const seen = new Set(); let wrong = 0; const notes = [];
+      picks.forEach(i => {
+        const s = sents[i], el = $(`.sent[data-i="${i}"]`, body);
+        el.classList.remove('pick');
+        if (!s.p) { wrong++; el.classList.add('badpick'); notes.push(`✘ 第 ${s.para} 段「${s.t.slice(0, 14)}…」：${s.why || '不是答案。'}`); }
+        else if (seen.has(s.p)) { wrong++; el.classList.add('badpick'); notes.push(`✘ 第 ${s.para} 段「${s.t.slice(0, 14)}…」：同另一句講緊同一點，重複唔會多分！`); }
+        else { seen.add(s.p); el.classList.add('good'); }
+      });
+      const pts = Math.max(0, Math.min(R.need, seen.size) - wrong);
+      sents.forEach((s, i) => { if (s.p && !seen.has(s.p) && !s.dup) $(`.sent[data-i="${i}"]`, body).classList.add('miss'); });
+      $$('.sent', body).forEach(el => el.dataset.lock = '1');
+      got += pts; need += R.need; pts === R.need ? sfx.ok() : sfx.bad();
+      $('#sub', body).disabled = true;
+      $('#fbx', body).innerHTML = `<div class="fb ${pts === R.need ? 'ok' : 'no'}">得分：<b>${pts}／${R.need}</b>（答中 ${seen.size} 點，揀錯／重複 ${wrong} 句會扣分）${notes.length ? '<br>' + notes.map(esc).join('<br>') : ''}
+        <br><br><b>示範答案：</b><ol>${R.model.map(m => `<li>${esc(m)}</li>`).join('')}</ol><span class="muted">綠色＝答中；紅色＝揀錯；波浪底線＝漏咗嘅要點。</span></div>
+        <div class="row" style="margin-top:8px"><button class="btn" id="nx">下一篇 →</button></div>`;
+      $('#nx', body).onclick = () => { k++; round(); };
+    };
+  }
+  round();
+}
+
+/* =====================================================================
+   終極挑戰
+   ===================================================================== */
+function gFinal() {
+  const body = gameShell('final');
+  const qs = shuffle([].concat(
+    shuffle(DATA.quiz).slice(0, 8),
+    shuffle(DATA.detective).slice(0, 3),
+    shuffle(DATA.camera).slice(0, 2),
+    shuffle(DATA.sift).slice(0, 2),
+    shuffle(DATA.prompts).slice(0, 1).map(promptQ),
+    [traceMC(), traceMC(), traceMC()],
+    [genRot()],
+  ));
+  const LIMIT = 8 * 60; const t0 = Date.now();
+  const left = () => Math.max(0, LIMIT - Math.floor((Date.now() - t0) / 1000));
+  const head = () => `<div class="fb" style="background:#fff3d6;border:2px solid var(--gold)">🏆 終極挑戰：20 題・限時 8 分鐘　⏱️ 剩餘 <b id="fl">${Math.floor(left() / 60)}:${String(left() % 60).padStart(2, '0')}</b></div>`;
+  const ctl = runMC(body, {
+    qs, head, combo: true,
+    onEnd: r => {
+      clearTimers();
+      const sc = r.correct;
+      const level = sc >= 18 ? 'VR 大師' : sc >= 13 ? 'VR 建築師' : 'VR 見習生';
+      if (!S.final || sc > S.final.score) { S.final = { score: sc, level, date: new Date().toLocaleDateString('zh-HK') }; save(); }
+      sfx.win(); if (sc >= 13) confetti();
+      body.innerHTML = `<div class="result"><div style="font-size:60px">🏆</div><h2>終極挑戰完成！</h2><p>答對 <b>${sc}／20</b>${r.answered < 20 ? '（時間到）' : ''}・分數 ${r.score}</p>
+        <div class="lv" style="font-size:28px;font-weight:bold;border:3px solid var(--ink);display:inline-block;padding:6px 20px;border-radius:12px">${level}</div>
+        <p class="muted">18 題或以上：VR 大師；13 題或以上：VR 建築師</p>
+        <div class="row" style="justify-content:center"><button class="btn" id="cert2">📜 列印證書</button><button class="btn ghost" id="again">再挑戰</button><button class="btn teal" id="toMap">返回地圖</button></div></div>`;
+      $('#cert2').onclick = openCert; $('#again').onclick = gFinal; $('#toMap').onclick = home;
+      say('恭喜你成為 <b>' + level + '</b>！');
+    },
+  });
+  addTimer(setInterval(() => {
+    const el = $('#fl'); if (el) el.textContent = `${Math.floor(left() / 60)}:${String(left() % 60).padStart(2, '0')}`;
+    if (left() <= 0) ctl.end();
+  }, 500));
+}
+
+/* =====================================================================
+   證書
+   ===================================================================== */
+function levelNow() {
+  if (S.final) return S.final.level;
+  const t = totalStars(); return t >= 24 ? 'VR 大師' : t >= 12 ? 'VR 建築師' : 'VR 見習生';
+}
+function openCert() {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="box"><h2 style="margin-top:0">📜 列印完成證書</h2>
+    <div class="form-row"><input id="cn" placeholder="姓名" value="${esc(S.name)}"><input id="cc" placeholder="班別（例如 2A）" value="${esc(S.cls)}" style="max-width:150px"><input id="cno" placeholder="學號" value="${esc(S.no)}" style="max-width:110px"></div>
+    <p class="muted">目前：⭐ ${totalStars()}／${MAXSTARS}${S.final ? `・終極挑戰 ${S.final.score}／20` : '・未挑戰終極挑戰（等級按星星數計算）'}・等級：<b>${levelNow()}</b></p>
+    <div class="row"><button class="btn" id="pr">列印</button><button class="btn ghost" id="cl">關閉</button></div></div>`;
+  document.body.appendChild(m);
+  $('#cl', m).onclick = () => m.remove();
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  $('#pr', m).onclick = () => {
+    S.name = $('#cn', m).value.trim(); S.cls = $('#cc', m).value.trim(); S.no = $('#cno', m).value.trim(); save();
+    $('#cert').innerHTML = `<div class="cert-inner"><div style="font-size:20px">瑪利諾中學・中二電腦科</div><h1>完成證書</h1>
+      <div style="font-size:20px">茲證明</div><div class="nm">${esc(S.name || '＿＿＿＿＿＿')}　（${esc(S.cls || '　　')} 班 ${esc(S.no || '　')} 號）</div>
+      <div style="font-size:20px;line-height:2">已完成「VR 絲路溫習大冒險」<br>共獲星星 ★ ${totalStars()}／${MAXSTARS} 粒${S.final ? `<br>終極挑戰：答對 ${S.final.score}／20 題` : ''}</div>
+      <div class="lv">${levelNow()}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:40px;font-size:18px"><span>日期：${new Date().toLocaleDateString('zh-HK')}</span><span>導師：呂Sir ＿＿＿＿＿＿</span></div></div>`;
+    m.remove();
+    setTimeout(() => window.print(), 100);
+  };
+}
+
+/* =====================================================================
+   地圖（主畫面）
+   ===================================================================== */
+let resetArmed = false;
+function home() {
+  clearTimers(); clearSel();
+  const t = totalStars(), unlocked = t >= UNLOCK;
+  app.innerHTML = `<div class="hero"><h2>🐪 VR 絲路溫習大冒險</h2><div class="muted">由長安出發，沿住絲綢之路一站一站溫習。每個小遊戲最多 3 粒星，集齊 <b>${UNLOCK}</b> 粒星解鎖「終極挑戰」！</div></div>
+    <div class="route">${STATIONS.map((s, si) => `${si ? '' : ''}<div class="station"><span class="big">${s.icon}</span><span class="tag">${s.tag}</span><h3>${s.name}</h3><p class="sub">${s.sub}</p>
+      ${s.games.map(g => `<button class="gbtn" data-g="${g}"><span>${GAMES[g].icon} ${GAMES[g].name}</span><span class="stars">${starStr(S.stars[g] || 0)}</span></button>`).join('')}</div>`).join('')}
+      <div class="station final"><span class="big">🏆</span><span class="tag" style="background:var(--terra)">終點</span><h3>羅馬・終極挑戰</h3><p class="sub">混合全部題型 20 題・限時 8 分鐘・完成後可列印證書</p>
+      <button class="gbtn ${unlocked ? '' : 'locked'}" id="fin"><span>${unlocked ? '🏆 開始終極挑戰' : `🔒 仲差 ${UNLOCK - t} 粒星解鎖`}</span><span class="stars">${S.final ? S.final.score + '／20・' + S.final.level : ''}</span></button>
+      <button class="gbtn" id="cer"><span>📜 列印完成證書（隨時可印）</span><span class="stars">${levelNow()}</span></button></div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="rst">${resetArmed ? '⚠️ 再按一次確認清除' : '重設進度'}</button></div>`;
+  $$('[data-g]').forEach(b => b.onclick = () => { resetArmed = false; GAMES[b.dataset.g].fn(); });
+  $('#fin').onclick = () => { if (unlocked) gFinal(); else say(`集齊 ${UNLOCK} 粒星先可以挑戰呀！你而家有 ${t} 粒。`); };
+  $('#cer').onclick = openCert;
+  $('#rst').onclick = () => {
+    if (!resetArmed) { resetArmed = true; home(); return; }
+    resetArmed = false; S.stars = {}; S.leit = {}; S.final = null; save(); updateTop(); home(); say('進度已清除，重新出發！');
+  };
+  updateTop();
+  window.scrollTo(0, 0);
+}
+
+$('#homeBtn').onclick = home;
+$('#certBtn').onclick = openCert;
+$('#muteBtn').onclick = () => { S.muted = !S.muted; save(); updateTop(); };
+home();
+setTimeout(() => say(pick(DATA.lines.home), 6000), 400);
+
+/* 供自我測試用 */
+window.__test = { genTrace, simulate, traceMC, genRot };
+})();
+
+</script>
+</body>
+</html>

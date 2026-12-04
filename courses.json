@@ -2,7 +2,7 @@
  "ok": true,
  "canDelete": true,
  "canEdit": true,
- "generated": "2026-12-01 20:57:00",
+ "generated": "2026-12-04 09:59:00",
  "courses": [
   {
    "grade": "中一",
@@ -102,6 +102,17 @@
    "tags": "互動,練習",
    "uploader": "Johnathan",
    "updated": "2026-12-01 20:56"
+  },
+  {
+   "grade": "中二",
+   "unit": "VR 絲綢之路",
+   "topic": "考試溫習",
+   "title": "VR 絲路溫習大冒險",
+   "link": "F2/VR 絲路溫習大冒險.html",
+   "desc": "上學期考試溫習：VR／CoSpaces 概念及英中詞彙、3D 座標、場景環境及物件操作、相機與操控、CoBlocks 程式追蹤（動畫）及砌積木、360 影片、AI 素養（提示詞、AI 幻覺、SIFT）、閱讀理解。絲綢之路地圖 10 個小遊戲（閃卡、記憶翻牌、計時快問快答等），集星解鎖終極挑戰，可列印證書。",
+   "tags": "互動,練習,遊戲,溫習",
+   "uploader": "Johnathan",
+   "updated": "2026-12-04 09:58"
   }
  ]
 }
