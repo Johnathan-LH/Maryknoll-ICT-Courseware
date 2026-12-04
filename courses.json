@@ -2,7 +2,7 @@
  "ok": true,
  "canDelete": true,
  "canEdit": true,
- "generated": "2026-12-04 09:59:00",
+ "generated": "2026-12-04 12:18:00",
  "courses": [
   {
    "grade": "中一",
@@ -113,6 +113,17 @@
    "tags": "互動,練習,遊戲,溫習",
    "uploader": "Johnathan",
    "updated": "2026-12-04 09:58"
+  },
+  {
+   "grade": "中三",
+   "unit": "AI 讀心術",
+   "topic": "考試溫習",
+   "title": "AI 讀心術溫習大冒險",
+   "link": "F3/AI 讀心術溫習大冒險.html",
+   "desc": "上學期考試溫習（App Inventor「AI 讀心術」）：介面與元件、版面配置、事件、變數追蹤（手機模擬器，隨機生成）、多畫面傳值、除錯、砌積木、拍照與權限、AI 上傳流程（Base64、回應代碼、JSON）、雲端與私隱及時事閱讀。10 關按試卷比重安排（連線、分類拖放、排序、除錯偵探等），附模擬考衝刺及錯題本。",
+   "tags": "互動,練習,遊戲,溫習",
+   "uploader": "Johnathan",
+   "updated": "2026-12-04 12:17"
   }
  ]
 }
