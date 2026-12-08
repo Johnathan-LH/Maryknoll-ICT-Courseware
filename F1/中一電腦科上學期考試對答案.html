@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中一電腦科上學期考試對答案</title>
+<meta name="claude:search" content="A projector-friendly answer review page for a Form 1 computer literacy exam. The teacher steps through every question, reveals the answer, then reveals a plain-language explanation of why. Includes fill-in-the-blank, matching, true/false, multiple choice, long questions and micro:bit coding questions with a working 5x5 LED simulator and MakeCode-style blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a teacher's marked answer paper, calm and very legible from the back of the room
+   IDEA: the exam paper itself, with the teacher's red pen filling in the blanks on demand
+   PICTURE: one large question card at a time; the red answer appears in place, then the "why" note
+   COLOUR and TYPE: white paper, ink navy, marking-pen red accent, green tick; Noto Sans TC
+   LAYOUT: sticky section tabs on top, one card centred, big prev/next bar at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f4,#12141a);--paper:light-dark(#ffffff,#1c1f27);--ink:light-dark(#18203a,#e9ecf3);--mut:light-dark(#5d6680,#9aa3b8);--line:light-dark(#d9dde6,#2e3341);--red:light-dark(#c8231d,#ff6b62);--redbg:light-dark(#fdecea,#3a1c1c);--ok:light-dark(#12804a,#4fd18b);--okbg:light-dark(#e2f5ea,#173326);--note:light-dark(#fff7dc,#2b2614);--noteline:light-dark(#e9b928,#a8841c);--chip:light-dark(#f1f3f8,#262a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.65;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:.4rem .8rem;min-height:44px}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.bar{display:flex;align-items:center;gap:.5rem;padding:.45rem max(2vw,12px);flex-wrap:wrap}
+.ttl{margin-right:auto;font-weight:800;font-size:1rem;line-height:1.25}
+.ttl small{display:block;font-weight:400;color:var(--mut);font-size:.72rem}
+.bar button{font-size:.8rem;padding:.3rem .65rem}
+button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.secs{display:flex;gap:.4rem;padding:0 max(2vw,12px) .5rem;overflow-x:auto}
+.secs button{white-space:nowrap;font-size:.82rem;flex:none}
+.lv{font-size:.68rem;margin-left:.35rem;padding:.05rem .4rem;border-radius:5px;border:1px solid currentColor}
+</style>
+<header>
+  <div class="bar">
+    <div class="ttl">中一電腦科　第一學期考試　對答案<small>2026-27 · 100 分 · 先問學生，再揭曉答案和原因</small></div>
+    <button id="mSingle" class="on">單題模式</button>
+    <button id="mList">列表模式</button>
+    <button id="fMinus" aria-label="字體縮小">A−</button>
+    <button id="fPlus" aria-label="字體放大">A+</button>
+    <button id="allShow">全部顯示答案</button>
+    <button id="allHide">全部收起</button>
+  </div>
+  <nav class="secs" id="secs"></nav>
+</header>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:1rem max(2vw,12px) 6.5rem}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:1.1rem 1.4rem 1.2rem;margin-bottom:1rem;scroll-margin-top:120px}
+body.single .card{display:none;font-size:1.3rem}
+body.single .card.cur{display:block}
+body.list .card.cur{border-color:var(--ink)}
+.qh{display:flex;justify-content:space-between;gap:1rem;color:var(--mut);font-size:.8em;font-weight:600;margin-bottom:.4rem}
+.qt{font-size:1.1em;font-weight:600}
+.blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--ink);text-align:center;margin:0 .2em;line-height:1.3}
+.blank .f{display:none;color:var(--red);font-weight:800}
+.card.s1 .blank .e,.card.s2 .blank .e{display:none}
+.card.s1 .blank .f,.card.s2 .blank .f{display:inline}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:.7rem 0 .2rem;font-size:.72em}
+.chips span{background:var(--chip);border-radius:6px;padding:.05rem .45rem}
+.card.s1 .chips span.hit,.card.s2 .chips span.hit{background:var(--red);color:#fff}
+.opts{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.35rem}
+.opts li{border:1.5px solid var(--line);border-radius:10px;padding:.35rem .7rem;display:flex;gap:.6rem}
+.opts b{flex:none}
+.card.s1 .opts li.c,.card.s2 .opts li.c{border-color:var(--ok);background:var(--okbg);font-weight:700}
+.card.s1 .opts li.c::after,.card.s2 .opts li.c::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:800}
+.card.s1 .opts li:not(.c),.card.s2 .opts li:not(.c){opacity:.55}
+.tf{display:flex;gap:.8rem;margin-top:.7rem}
+.tf span{border:2px solid var(--line);border-radius:999px;padding:.1rem 1.1rem;font-weight:700}
+.card.s1 .tf span.c,.card.s2 .tf span.c{border-color:var(--red);color:var(--red);background:var(--redbg)}
+.btns{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+.btns button{font-size:.85em;font-weight:600}
+.b-ans{border-color:var(--red);color:var(--red)}
+.ans,.exp{display:none;margin-top:.9rem;border-radius:12px;padding:.7rem 1rem}
+.card.s1 .ans,.card.s2 .ans{display:block}
+.card.s2 .exp{display:block}
+.ans{background:var(--redbg);color:var(--red);font-weight:700;border-left:5px solid var(--red)}
+.ans .pt{display:block;font-weight:400;color:var(--ink);font-size:.85em;margin-top:.3rem}
+.exp{background:var(--note);border-left:5px solid var(--noteline)}
+.exp h4{margin:0 0 .25rem;font-size:.85em}
+.exp p{margin:.2rem 0}
+.exp .miss{margin-top:.5rem;font-size:.9em}
+.exp ul{margin:.2rem 0;padding-left:1.2em}
+.sec h2{margin:.1rem 0 .3rem;font-size:1.6em;line-height:1.15}
+.sec p{margin:.2rem 0;color:var(--mut)}
+.sec .big{font-size:1.1em;color:var(--ink)}
+details{margin-top:.6rem;font-size:.85em}
+details summary{cursor:pointer;color:var(--mut);font-weight:600}
+.passage{background:var(--chip);border-radius:10px;padding:.7rem 1rem;font-size:.92em}
+.passage p{margin:.3rem 0;text-indent:2em}
+.reflist{columns:2;column-gap:1.5rem;margin:.4rem 0 0;padding-left:0;list-style:none}
+@media(max-width:600px){.reflist{columns:1}html{font-size:16px}body.single .card{font-size:1.1rem}}
+</style>
+<main id="main"></main>
+
+<style>
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;gap:1rem;padding:.55rem}
+.foot button{font-size:1rem;font-weight:700;padding:.5rem 1.4rem;min-width:7.5rem}
+#cnt{font-weight:600;color:var(--mut);min-width:5.5rem;text-align:center}
+.keys{position:absolute;right:1rem;font-size:.7rem;color:var(--mut)}
+@media(max-width:800px){.keys{display:none}}
+</style>
+<div class="foot">
+  <button id="prev">← 上一題</button>
+  <span id="cnt">1 / 1</span>
+  <button id="next">下一題 →</button>
+  <span class="keys">鍵盤：← → 換題　空白鍵 = 答案 → 原因 → 下一題</span>
+</div>
+
+<style>
+/* MakeCode-style blocks and micro:bit simulator */
+.wid{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start;margin-top:.8rem}
+.code{background-color:light-dark(#f2f4f8,#22262f);background-image:radial-gradient(light-dark(#d3d8e2,#343a47) 1px,transparent 1px);background-size:14px 14px;border-radius:12px;padding:.8rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start;font-size:.78rem;flex:1 1 320px}
+.ev{display:inline-block;color:#fff;font-weight:600}
+.ev .h{background:var(--c);padding:.35rem .7rem;border-radius:10px 10px 0 0;width:max-content;min-width:9rem}
+.ev .h.mid{border-radius:0}
+.ev .b{border-left:14px solid var(--c);padding:2px 0;min-height:1.4rem}
+.ev .f{background:var(--c);height:12px;border-radius:0 0 8px 0;min-width:9rem}
+.ev .b>.ev{display:block}
+.blk{background:var(--c);padding:.3rem .6rem;border-radius:6px;margin:2px 0;display:flex;align-items:center;gap:.35rem;width:max-content}
+.run{outline:3px solid #ffd400;box-shadow:0 0 0 7px rgba(255,212,0,.35)}
+.pill{background:#fff;color:#333;border-radius:999px;padding:0 .55rem;font-weight:600}
+.pill.in{background:#d400d4;color:#fff;border:1px solid #fff}
+.ico{display:inline-grid;grid-template-columns:repeat(5,5px);gap:1px;background:rgba(0,0,0,.25);padding:2px;border-radius:3px}
+.ico i{width:5px;height:5px;background:rgba(255,255,255,.25)}.ico i.l{background:#fff}
+.ico.big{grid-template-columns:repeat(5,12px);gap:3px;padding:4px}.ico.big i{width:12px;height:12px;border-radius:2px}
+.simbox{display:flex;flex-direction:column;gap:.5rem;align-items:center}
+.mb{width:210px;background:#202020;border-radius:18px;padding:16px 0;position:relative}
+.mb::before{content:"";position:absolute;top:-1px;left:22px;right:22px;height:10px;background:#f2c200;border-radius:0 0 6px 6px}
+.mbg{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;padding:18px 46px}
+.mbg i{display:block;height:20px;background:#3a1c1c;border-radius:2px}
+.mbg i.lit{background:#ff2a2a;box-shadow:0 0 10px #ff2a2a}
+.mbb{position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#555;border:4px solid #888;color:#fff;font-size:10px;display:grid;place-items:center}
+.mbb.a{left:8px}.mbb.b{right:8px}
+.mbl{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;background:linear-gradient(#f5d90a 50%,#555 50%);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;text-shadow:0 0 3px #000}
+.simctl{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.simctl button{font-size:.75rem;min-height:40px}
+.simlab{font-size:.75rem;color:var(--mut);text-align:center;min-height:2.6em;max-width:260px}
+.rng{display:flex;align-items:center;gap:.5rem;font-size:.75rem}
+.rng input{width:150px}
+table.at{border-collapse:collapse;margin-top:.4rem;font-size:.9em;color:var(--ink);font-weight:400}
+table.at td{border:1px solid var(--line);padding:.3rem .7rem;vertical-align:top}
+table.at .r{color:var(--red);font-weight:700}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const SECS=[
+ {id:'A',name:'甲部',full:'甲部：供詞填充',marks:20,lv:'淺',note:'每題 1 分，共 20 分。注意：部分詞語不會使用。'},
+ {id:'B1',name:'乙一部',full:'乙一部：配對題',marks:10,lv:'淺',note:'每題 1 分，共 10 分。每個答案只可使用一次。'},
+ {id:'B2',name:'乙二部',full:'乙二部：是非題',marks:10,lv:'淺',note:'每題 1 分，共 10 分。圈出「對」或「錯」。'},
+ {id:'C',name:'丙部',full:'丙部：多項選擇題',marks:10,lv:'中',note:'每題 1 分，共 10 分。'},
+ {id:'D',name:'丁部',full:'丁部：問答題',marks:30,lv:'中',note:'共 30 分：閱讀理解、IPO、電訊騙案、弱 AI 與強 AI。'},
+ {id:'E',name:'戊部',full:'戊部：micro:bit 編程題',marks:20,lv:'深',note:'共 20 分。可以按模擬器的按鈕親手試。'}
+];
+const BANK=['處理器','加速度計','.hex','監督式','非監督式','強化式','深度學習','圖靈測試','神經網絡','大數據','物聯網','私隱','起底','輸入','處理','輸出','LED 屏幕','觸摸 logo','咪高峰','MakeCode'];
+
+/* 甲部 [題目, 答案, 解釋, 易混淆提示] */
+const FILL=[
+['micro:bit 的工作流程可分為三個步驟：___ → 處理 → 輸出。','輸入','IPO 的第一步是「輸入」：先接收外界的訊號，例如按按鈕。題目已寫出「處理 → 輸出」，排第一的空格就是輸入。','「輸出」也在詞庫，但它已經寫在題目裏，是干擾詞。'],
+['micro:bit 負責思考、執行程式的部件是___。','處理器','處理器就像 micro:bit 的「大腦」，負責執行程式和作判斷。','「處理」是 IPO 的步驟，「處理器」才是部件名稱。題目問「部件」，要寫處理器。'],
+['搖動 micro:bit 時，由___感應裝置的移動。','加速度計','加速度計感應移動、搖動和傾斜，所以 MakeCode 有「當搖動時」積木。','咪高峰感應聲音，不是感應移動。'],
+['___是 micro:bit 的輸入部件，輕觸就可以發送信號。','觸摸 logo','micro:bit 正面那個金色標誌是觸摸感應器，手指一碰就等於輸入一個訊號。','按鈕要「按下」，題目說「輕觸」，指的是觸摸 logo。'],
+['在 MakeCode 編寫完程式，要把___格式的檔案傳入 micro:bit。','.hex','在 MakeCode 按「下載」會得到一個 .hex 檔案，把它拖入 MICROBIT 磁碟，程式就會傳入 micro:bit。','題目問「格式」，答案是副檔名 .hex，不是 MakeCode。'],
+['___網站是 micro:bit 的線上積木編程平台。','MakeCode','MakeCode 是 Microsoft 的網上平台，用拖放積木寫 micro:bit 程式。','第 5 題題目已經寫了 MakeCode，可以當作提示。'],
+['___學習：訓練用的全部數據都附有標籤（答案）。','監督式','關鍵字是「有標籤」。監督式學習好像老師改卷：每題都給出正確答案，讓 AI 跟着學。','非監督式＝沒有標籤；強化式＝靠獎勵和懲罰。三個很易混淆，要認關鍵字。'],
+['___學習，AI 透過環境給予的獎勵或懲罰逐步修正行為。','強化式','關鍵字是「獎勵或懲罰」。好像訓練小狗：做對有零食，做錯就沒有，慢慢學會。','不要因為有「修正」就以為是監督式。監督式靠標籤，強化式靠獎懲。'],
+['___屬於機器學習的分支，模擬人腦神經網絡處理複雜數據。','深度學習','「模擬人腦神經網絡」是深度學習的特徵，常用於圖片辨識、語音轉文字。','詞庫的「神經網絡」是干擾詞：神經網絡是深度學習用的結構，題目問的是「機器學習的分支」叫什麼。'],
+['___透過大量收集數據，是發展人工智能的重要基礎。','大數據','AI 要從數據中學習，數據越多、越好，AI 通常越準確，所以大數據是 AI 的基礎。','關鍵字是「大量收集數據」。'],
+['___用來測試機器是否展現出等同人類的智慧。','圖靈測試','圖靈測試由電腦科學家圖靈（Alan Turing）提出：如果人分辨不出對方是人還是機器，這部機器就算通過。','關鍵字是「測試」和「等同人類的智慧」。'],
+['___是把各種物件透過網路互相連接交換數據的技術。','物聯網','物聯網（IoT）＝「物件」＋「網路」。例如智能水錶、智能燈、智能門鎖會連網交換數據。','名稱本身已有提示：物件聯網＝物聯網。'],
+['未經同意搜集及公開他人個人網上資料的行為稱為___。','起底','未經同意搜集並公開別人的資料就是起底。起底會侵犯私隱，在香港可能觸犯法例。','私隱是要「保護」的東西，起底是「侵犯」別人的行為，兩者不要調轉。'],
+['保護自己個人資料不被隨意洩露，屬於網上___保護。','私隱','個人資料（姓名、電話、地址、相片）屬於私隱，我們要保護它不被洩露。','和第 13 題比較：保護自己的資料 → 私隱；公開別人的資料 → 起底。'],
+['micro:bit 的___可以顯示圖案、數字與文字，屬於輸出部件。','LED 屏幕','micro:bit 有 5×5 共 25 粒 LED，可以顯示圖案、數字和文字，把結果給人看，所以是輸出部件。','關鍵字是「顯示」和「輸出部件」。'],
+['micro:bit 的___可以感應環境聲音的強弱，屬於輸入部件。','咪高峰','咪高峰（麥克風）接收聲音，是輸入部件。','加速度計感應移動，咪高峰感應聲音。'],
+['在 IPO 流程，___代表電腦接收外界的訊號。','輸入','「接收外界訊號」就是輸入，例如按按鈕、搖動、聲音。','IPO 三步：輸入（收）→ 處理（想）→ 輸出（做）。'],
+['在 IPO 流程，___代表電腦計算、判斷，思考如何回應。','處理','「計算、判斷、思考」是 IPO 的「處理」步驟。','這裏問 IPO 的步驟，要填「處理」，不是部件「處理器」。'],
+['Teachable Machine 是用來訓練___學習模型的免費網上工具。','監督式','使用 Teachable Machine 時，我們先把相片分好類並加上名稱（例如「貓」、「狗」），即是加上標籤，所以它訓練的是監督式學習模型。','回想上堂的做法：每一個 Class 都有我們改的名稱，那就是標籤。'],
+['___學習不需要給數據標籤，由 AI 自行從資料找特徵分群。','非監督式','關鍵字是「不需要標籤」和「自行分群」。好像把一堆雜物自己分堆：沒有人告訴你答案，你只是把相似的放在一起。','和第 7 題比較：有標籤 → 監督式；沒有標籤 → 非監督式。']
+];
+
+/* 乙一部 */
+const DESC={A:'micro:bit，負責執行程式、進行「思考」',B:'未經許可搜集並公開他人個人資料，即「起底」',C:'全部訓練數據都附有標籤答案的機器學習',D:'micro:bit，輸入部件，搖動時感應移動',E:'模擬人腦神經網絡，處理大量複雜數據',F:'網上工具，可自行訓練圖像辨識 AI 模型',G:'保護個人資料不被隨意洩露的資訊素養概念',H:'micro:bit，輸出部件，顯示文字圖案',I:'下載到 micro:bit 的程式檔案格式',J:'數據沒有標籤，AI 自行找出特徵分群'};
+const MATCH=[
+['監督式學習','C','關鍵字「全部數據都附有標籤」。小心不要和 J（沒有標籤）調轉。'],
+['Teachable Machine','F','Teachable Machine 是網上工具，用相機拍幾張相，就可以訓練 AI 辨識圖像。'],
+['深度學習','E','「模擬人腦神經網絡」是深度學習的特徵。'],
+['處理器','A','負責執行程式、「思考」的是處理器，即 micro:bit 的大腦。'],
+['加速度計','D','關鍵字「搖動時感應移動」，所以是加速度計（輸入部件）。'],
+['.hex 檔案','I','.hex 是下載到 micro:bit 的程式檔案格式。'],
+['個人資料私隱','G','「保護個人資料不被洩露」就是私隱。和 B 起底剛好相反：G 是保護，B 是侵犯。'],
+['非監督式學習','J','關鍵字「沒有標籤、自行分群」。'],
+['LED 5×5 點陣屏幕','H','關鍵字「輸出部件、顯示文字圖案」。'],
+['網絡起底','B','「未經許可搜集並公開他人資料」就是起底。']
+];
+
+/* 乙二部 [句子, 對/錯, 解釋] */
+const TF=[
+['micro:bit 的喇叭屬於輸入部件。','錯','錯在「輸入」。喇叭是發出聲音給人聽，所以是<b>輸出</b>部件。輸入部件的例子有：按鈕、咪高峰、加速度計、觸摸 logo。'],
+['MakeCode 是使用積木拼砌方式編寫程式，不用書寫複雜文字代碼。','對','MakeCode 用拖放積木寫程式，初學者不用打文字代碼。'],
+['強人工智能已經在現實世界廣泛投入使用。','錯','錯在「已經廣泛投入使用」。強人工智能要有自我意識、像人一樣思考，<b>目前尚未實現</b>。現在廣泛使用的是弱人工智能，例如語音助手、AlphaGo。'],
+['強化式學習會透過給予正面、負面反饋來修正 AI 模型。','對','正面反饋＝獎勵，負面反饋＝懲罰，正正是強化式學習的定義。'],
+['把網上貼文刪除後，就代表網上完全沒有該內容的副本。','錯','錯在「完全沒有副本」。你刪除前，別人可能已經截圖、轉發或下載，網站也可能有備份。所以發文前要三思。'],
+['大數據是訓練人工智能模型的重要基礎，數據越多一般預測越準確。','對','AI 從數據中學習，數據越多，學到的規律一般越準確。'],
+['micro:bit 的重設掣可以重新啟動正在運行的程式。','對','按 micro:bit 背面的重設掣，程式會由頭開始運行，即重新執行「當啟動時」。'],
+['圖靈測試用來判斷電腦能否表現出類人智慧。','對','這是圖靈測試的用途：看人能否分辨對方是人還是機器。'],
+['在公共電腦登入社交帳號，用完不用登出也不會有私隱風險。','錯','錯在「不會有私隱風險」。不登出的話，下一位使用者可以直接進入你的帳戶，看你的訊息，甚至冒你的名發文。用完<b>一定要登出</b>。'],
+['物聯網是把不同裝置透過網路連接，互相交換數據。','對','這是物聯網的定義：物件＋網路＋交換數據。']
+];
+
+/* 丙部 [題目, 選項, 答案 index, 解釋 html] */
+const MC=[
+['下列哪一項屬於 micro:bit 的輸出部件？',['按鈕 A','喇叭','加速度計','觸摸 logo'],1,'喇叭發出聲音給人聽，所以是輸出。<ul><li>A 按鈕 A：按下時接收訊號，是輸入。</li><li>C 加速度計：感應移動，是輸入。</li><li>D 觸摸 logo：感應觸摸，是輸入。</li></ul>'],
+['在 MakeCode，「當按鈕 A 被按下，就顯示笑臉」，「顯示笑臉」屬於？',['輸入','處理','輸出','收集數據'],2,'笑臉顯示在 LED 上給人看到，是輸出。<ul><li>A 輸入：是「按下按鈕 A」那部分。</li><li>B 處理：是 micro:bit 在內部判斷「按鈕 A 有沒有被按下」，我們看不見。</li><li>D 收集數據：這個程式沒有收集數據。</li></ul>'],
+['以下哪項最適合使用機器學習處理？',['預測彩票號碼','分辨照片中的貓和狗','計算 100+200','手動排版文件'],1,'機器學習要從大量數據中找出規律。貓和狗有明顯的特徵（耳朵、臉形），很適合讓 AI 學習。<ul><li>A 彩票號碼是隨機的，沒有規律，AI 也學不到。</li><li>C 固定的計算用普通程式或計算機就可以，不用學習。</li><li>D「手動」排版由人做，不是 AI 的工作。</li></ul>'],
+['以下哪一項是弱人工智能例子？',['擁有自我意識的科幻機械人','AlphaGo 圍棋程式','會自主思考創造生命的 AI','完全擁有和人一樣情感的 AI'],1,'弱人工智能只擅長一件特定工作。AlphaGo 只會下圍棋，沒有自我意識，所以是弱人工智能。<ul><li>A、C、D 都有自我意識、自主思考或情感，屬於強人工智能，目前尚未實現。</li></ul>'],
+['有關非監督式學習，正確的是',['全部數據都要有標籤','電腦自行從數據找出特徵進行分群','一定要用人給予獎勵懲罰','只能處理圖片資料'],1,'非監督式學習沒有標籤，由電腦自行找特徵分群。<ul><li>A 有標籤的是監督式學習。</li><li>C 靠獎勵和懲罰的是強化式學習。</li><li>D 錯，非監督式學習可以處理很多種數據，例如把顧客的購物紀錄分群。</li></ul>'],
+['使用公共電腦上網，以下哪個做法可以保護私隱？',['離開前一定要登出帳戶','記住密碼在瀏覽器','打開私人社交媒體就離開座位','隨意打開陌生人檔案'],0,'登出後，下一位使用者就不能進入你的帳戶。<ul><li>B 密碼記在公共電腦，下一個人可以直接登入。</li><li>C 離開座位時，別人可以看到甚至使用你的帳戶。</li><li>D 陌生檔案可能有病毒或惡意程式。</li></ul>'],
+['以下哪個<u>不是</u>生成式人工智能的應用？',['AI 繪圖生成圖畫','ChatGPT 寫短文','傳統計數器','AI 音樂生成'],2,'生成式 AI 會「創作新內容」，例如圖畫、文字、音樂。傳統計數器只按固定規則計算，根本不是 AI。<ul><li>A、B、D 都創作出新的內容，是生成式 AI。留意題目問「不是」。</li></ul>'],
+['micro:bit 要重新執行程式，應按哪個部件？',['按鈕 A','觸摸 logo','重設掣','USB 接口'],2,'重設掣（背面的小按鈕）會令程式由頭開始運行。<ul><li>A、B 是輸入部件，按下後做什麼由程式決定，不會重新啟動。</li><li>D USB 接口用來連接電腦、傳送檔案和供電。</li></ul>'],
+['以下哪一項屬於物聯網的例子？',['手機離線單機遊戲','智能感應水錶自動上傳用水數據','紙本筆記簿','離線計算機'],1,'物聯網要有「物件＋網路＋交換數據」。智能水錶連網，會自動上傳用水數據。<ul><li>A、D 都是「離線」，沒有連網。</li><li>C 紙本筆記簿不是電子裝置。</li></ul>'],
+['有關網上起底，哪個描述正確？',['起底是合法娛樂活動','起底會侵犯他人個人私隱','只有黑客才會得到網上公開資料','公開貼文一定不會被用作起底'],1,'起底公開別人的個人資料，侵犯他人私隱。<ul><li>A 起底不是娛樂，在香港可能違法。</li><li>C 公開資料任何人都看得到，不用是黑客。</li><li>D 公開貼文正正最常被人用來起底。</li></ul>']
+];
+
+const PASSAGE='<div class="passage"><p>機器學習是人工智能其中一個重要分支。傳統電腦程式，要由人預先寫好所有規則，電腦只會依照寫好的指令執行；但機器學習並不是由人寫死全部規則，而是讓電腦從大量數據當中，自行找出資料的特徵，建立模型。訓練模型的數據質素和數量，會直接影響 AI 預測的準確度。如果數據太少、有錯誤或者帶有偏見，AI 的判斷就可能不準確。</p><p>機器學習常見有三種模式。監督式學習要為訓練數據加上標籤，也就是預先提供正確答案，讓 AI 學習輸入資料和結果之間的關係；非監督式學習不需要標籤，AI 會自行尋找數據當中的規律，把相近的資料分組；強化式學習透過獎勵與懲罰的回饋，讓模型不斷嘗試，慢慢改善做法。</p><p>深度學習是機器學習的進一步發展，它參考人腦神經網絡的結構，能夠處理比較複雜的影像、聲音資料，例如 AI 辨識圖片、語音轉文字都會用到。不過訓練大型 AI 模型需要運算海量數據，會消耗大量電力，產生碳足跡，帶來環境問題，這也是發展 AI 時需要關注的地方。</p></div>';
+
+/* 丁部 [題號, 題目, 分數, 參考答案, 評分, 解釋, 常見失分位, 附短文] */
+const LONG=[
+['1a','寫出機器學習和一般寫死規則的程式最大分別。',2,'一般程式由人寫好全部規則；機器學習讓電腦從大量數據自行找特徵，建立模型。','（2 分）','答案在短文第一段。重點是「誰定規則」：一般程式由人寫死規則；機器學習由電腦從數據自己學。','只寫「機器學習會自己學」，沒有和一般程式比較。問「分別」要寫兩邊。',1],
+['1b','寫出並簡單解釋哪一種學習方法不需要為數據加上標籤。',2,'非監督式學習：AI 自行尋找數據中的規律，把相近的資料分組。','非監督式學習（2 分）','答案在短文第二段：「非監督式學習不需要標籤……把相近的資料分組」。','把「監督式」和「非監督式」調轉。記住：有「非」字的那個就是沒有標籤。',1],
+['1c','寫出並簡單解釋哪一種學習方法成本最高。',2,'監督式學習：每一筆訓練數據都要由人逐一加上標籤（正確答案），需要大量人力和時間，所以成本最高。','監督式學習（2 分）','短文沒有直接寫「成本」兩個字，要自己推論：短文說監督式學習要「為訓練數據加上標籤，也就是預先提供正確答案」。數據動輒成千上萬筆，每筆都要人手標籤，所以最花人力、時間和金錢。','以為強化式學習要不斷嘗試，所以成本最高。題目要比較的是「人手」成本，監督式要人逐筆加標籤。',1],
+['1d','根據短文，寫出大型 AI 模型訓練帶來的其中一個環境問題。',2,'消耗大量電力，產生碳足跡、造成環境污染。','（2 分）','答案在短文最後一句：訓練大型模型「會消耗大量電力，產生碳足跡」。','只寫「污染環境」太籠統，要用短文的關鍵字「電力」、「碳足跡」。',1],
+['1e','寫出深度學習依靠什麼來處理複雜資料。',2,'人工神經網絡（參考人腦神經網絡的結構）。','（2 分）','答案在短文第三段：深度學習「參考人腦神經網絡的結構」。','寫了「大數據」。大數據是所有 AI 的基礎，題目問的是深度學習特有的結構。',1],
+['2a','電腦操作涉及 IPO。何謂 IPO？',2,'IPO 即「輸入 → 處理 → 輸出」（Input → Process → Output）。','（2 分）','IPO 是三個英文字的開頭：Input 輸入、Process 處理、Output 輸出。電腦做任何事都依這個次序：收 → 想 → 做。','次序寫錯，或只寫英文字母沒有寫出三個步驟。',0],
+['2b','在 micro:bit 場景下，寫出及簡單解釋「輸入」、「輸出」，各舉一個例子。',4,'輸入：把外界訊息交給 micro:bit，例：按按鈕 A。<br>輸出：micro:bit 回應動作給人察覺，例：LED 顯示圖案。','輸入（2 分）＋ 輸出（2 分）','輸入的例子還有：搖動（加速度計）、聲音（咪高峰）、觸摸 logo。輸出的例子還有：LED 屏幕、喇叭發聲。','只寫例子沒有解釋，或把例子放錯位置（例如把 LED 屏幕寫成輸入）。',0],
+['3a','近日電訊騙案增加。寫出及簡單解釋一個電訊騙案的例子。',4,'例：網上情緣投資騙案。騙徒利用 AI 仿冒身份扮演情人，取得信任後誘騙對方「投資」，最後捲款消失。接受任何合理答案。','正確舉例（2 分）＋ 解釋清楚（2 分）','其他合理例子：假冒官員或銀行職員來電、假冒速遞短訊連結、網購騙案、假冒親友求助等。解釋要說出騙徒「怎樣騙」。','只寫名稱（例如「投資騙案」），沒有解釋騙徒如何行騙，只能拿一半分數。',0],
+['3b','寫出及簡單解釋兩個保護網上個人私隱的做法。',4,'任寫兩個：社交媒體設定高私隱權限；公共電腦用完要登出；不要隨便在網上發放個人資料等。','任寫 2 個，每個做法連解釋 2 分','每個做法都要說明它保護了什麼，例如「設定私隱權限，只讓朋友看到貼文，陌生人就看不到我的資料」。','兩個做法意思太接近（例如「不公開電話」和「不公開地址」），最好寫兩個不同方向的做法。',0],
+['4','寫出及簡單解釋一般（弱）人工智能與通用（超級／強）人工智能的分別。',6,'弱人工智能：按照人類指令完成特定工作，沒有自我意識，現已廣泛使用。<br>強人工智能：具備自我意識，可自主思考決策，目前尚未實現。','弱 AI（2 分）；強 AI：自我意識（2 分）、自主思考／尚未實現（2 分）','用例子記：AlphaGo 只會下圍棋，是弱 AI；科幻電影中有感情、會自己做決定的機械人，是強 AI。','只寫一邊，或漏寫最重要的分別：「有沒有自我意識」。',0]
+];
+
+/* micro:bit patterns */
+const P={heart:'0101011111111110111000100',smile:'0000001010000001000101110',tick:'0000000001000101010001000',all:'1'.repeat(25),none:'0'.repeat(25),
+B:'1110010010111001001011100',C:'0111010000100001000001110',O:'0110010010100101001001100',K:'1001010100110001010010010',X:'1000101010001000101010001'};
+const ico=(p,big)=>'<span class="ico'+(big?' big':'')+'">'+[...p].map(c=>c==='1'?'<i class="l"></i>':'<i></i>').join('')+'</span>';
+const pill=(t,c)=>'<span class="pill'+(c?' '+c:'')+'">'+t+'</span>';
+const BL='#1e90ff',IN='#d400d4',LG='#00a4a6',LED='#5c2d91';
+const ev=(c,id,h,b)=>'<div class="ev" style="--c:'+c+'"><div class="h" data-b="'+id+'">'+h+'</div><div class="b">'+b+'</div><div class="f"></div></div>';
+const blk=(c,id,h)=>'<div class="blk" data-b="'+id+'" style="--c:'+c+'">'+h+'</div>';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function simHTML(light){return '<div class="mb">'+(light?'<div class="mbl">128</div>':'')+'<span class="mbb a">A</span><span class="mbb b">B</span><div class="mbg">'+'<i></i>'.repeat(25)+'</div></div>';}
+function mkCtx(root){
+  const leds=[...root.querySelectorAll('.mbg i')],lab=root.querySelector('.simlab');
+  return {tok:0,show(p){leds.forEach((l,k)=>l.classList.toggle('lit',p[k]==='1'))},
+    hl(ids){root.querySelectorAll('.run').forEach(e=>e.classList.remove('run'));(ids||[]).forEach(i=>{const e=root.querySelector('[data-b="'+i+'"]');if(e)e.classList.add('run')})},
+    say(t){if(lab)lab.innerHTML=t}};
+}
+async function seq(ctx,steps){const t=++ctx.tok;for(const s of steps){if(t!==ctx.tok)return;ctx.hl(s.b);if(s.p)ctx.show(s.p);if(s.say)ctx.say(s.say);await sleep(s.t)}if(t===ctx.tok)ctx.hl([])}
+
+const CODE_A=ev(BL,'s0','當啟動時',blk(BL,'s1','顯示 圖示 '+ico(P.heart)))+ev(IN,'a0','當按鈕 A ▾ 被按下',blk(BL,'a1','顯示 文字 '+pill('"B"'))+blk(BL,'a2','暫停 '+pill('200 ▾')+' 毫秒')+blk(BL,'a3','顯示 文字 '+pill('"C"'))+blk(BL,'a4','顯示 圖示 '+ico(P.smile))+blk(BL,'a5','清空 畫面'));
+const CODE_B=ev(IN,'b0','當按鈕 B ▾ 被按下',blk(BL,'b1','顯示 文字 '+pill('"OK"'))+blk(BL,'b2','暫停 '+pill('1000 ▾')+' 毫秒')+blk(BL,'b3','顯示 文字 '+pill('"X"')));
+const CODE_C=ev(BL,'c0','當啟動時',blk(BL,'c0b','顯示 圖示 '+ico(P.heart)))+ev(BL,'cl','重複無限次','<div class="ev" style="--c:'+LG+'"><div class="h" data-b="c1">如果 '+pill('光線感測值','in')+' &lt; '+pill('70')+' 那麼</div><div class="b">'+blk(LED,'c2','顯示 指示燈 '+ico(P.all,1))+'</div><div class="h mid" data-b="c3">否則</div><div class="b">'+blk(BL,'c4','顯示 圖示 '+ico(P.tick))+'</div><div class="f"></div></div>');
+
+function widA(root){
+  root.innerHTML='<div class="wid"><div class="code">'+CODE_A+'</div><div class="simbox">'+simHTML()+'<div class="simctl"><button data-k="start">▶ 啟動</button><button data-k="a">按鈕 A</button></div><div class="simlab">按「▶ 啟動」開始</div></div></div>';
+  const c=mkCtx(root);c.show(P.none);
+  root.querySelector('[data-k=start]').onclick=()=>seq(c,[{b:['s0','s1'],p:P.heart,say:'當啟動時 → 顯示心形',t:600}]);
+  root.querySelector('[data-k=a]').onclick=()=>seq(c,[
+    {b:['a0','a1'],p:P.B,say:'① 顯示文字 "B"',t:900},
+    {b:['a0','a2'],say:'② 暫停 200 毫秒（只有 0.2 秒，很快！）',t:200},
+    {b:['a0','a3'],p:P.C,say:'③ 顯示文字 "C"',t:900},
+    {b:['a0','a4'],p:P.smile,say:'④ 顯示笑臉',t:1100},
+    {b:['a0','a5'],p:P.none,say:'⑤ 清空畫面：25 粒 LED 全部熄滅',t:900}]);
+}
+function widB(root){
+  root.innerHTML='<div class="wid"><div class="code">'+CODE_B+'</div><div class="simbox">'+simHTML()+'<div class="simctl"><button data-k="b">按鈕 B</button></div><div class="simlab">按「按鈕 B」試試看</div></div></div>';
+  const c=mkCtx(root);c.show(P.none);
+  root.querySelector('[data-k=b]').onclick=()=>seq(c,[
+    {b:['b0','b1'],p:P.O,say:'顯示 "OK"（真機會捲動顯示）',t:600},{b:['b0','b1'],p:P.K,t:600},
+    {b:['b0','b2'],say:'暫停 1000 毫秒 = 1 秒',t:1000},
+    {b:['b0','b3'],p:P.X,say:'顯示 "X"',t:900}]);
+}
+function widC(root){
+  root.innerHTML='<div class="wid"><div class="code">'+CODE_C+'</div><div class="simbox">'+simHTML(1)+'<div class="rng"><label>光線感測值 <b class="v">128</b></label><input type="range" min="0" max="255" value="128" aria-label="光線感測值"></div><div class="simctl"><button data-k="start">▶ 啟動</button><button data-k="128">設為 128</button><button data-k="50">設為 50</button></div><div class="simlab">按「▶ 啟動」，再拖動滑桿改變光線</div></div></div>';
+  const c=mkCtx(root),r=root.querySelector('input'),v=root.querySelector('.v'),m=root.querySelector('.mbl');let timer=null;c.show(P.none);
+  const upd=()=>{v.textContent=r.value;m.textContent=r.value};
+  r.oninput=upd;
+  const loop=()=>{const x=+r.value;if(x<70){c.hl(['cl','c1','c2']);c.show(P.all);c.say(x+' &lt; 70 成立 → 執行「那麼」→ LED 全亮（天黑開燈）')}else{c.hl(['cl','c3','c4']);c.show(P.tick);c.say(x+' &lt; 70 不成立 → 執行「否則」→ 顯示 V')}};
+  root.querySelector('[data-k=start]').onclick=async()=>{clearInterval(timer);const t=++c.tok;c.hl(['c0','c0b']);c.show(P.heart);c.say('當啟動時 → 先顯示心形');await sleep(1300);if(t!==c.tok)return;loop();timer=setInterval(loop,150)};
+  root.querySelector('[data-k="128"]').onclick=()=>{r.value=128;upd()};
+  root.querySelector('[data-k="50"]').onclick=()=>{r.value=50;upd()};
+}
+
+/* 戊部 */
+const CODE_EX=[
+ {n:'(a)',m:5,q:'陳同學在練習 micro:bit 編程。完成以下編程後，根據模擬器顯示，完成表格。',w:widA,
+  a:'<table class="at"><tr><td>當啟動時</td><td>顯示 "<span class="r">心形</span>"</td></tr><tr><td>按鈕 A 被按下</td><td>顯示 "B"<br>維持 <span class="r">200</span> 毫秒<br><span class="r">顯示 "C"</span><br><span class="r">顯示 "笑面"</span><br><span class="r">清空畫面</span></td></tr></table>',
+  pt:'心形（1）；200 毫秒（1）；顯示 C（1）；顯示笑面（1）；清空畫面（1）',
+  e:'程式由上而下逐塊執行。「當啟動時」只在開機時做一次；「當按鈕 A 被按下」每按一次就由第一塊做到最後一塊。用模擬器按「按鈕 A」，留意黃框逐塊移動。',
+  x:'次序寫錯，或漏了最後的「清空畫面」。'},
+ {n:'(b)',m:10,q:'加入「按鈕 B 被按下」，顯示 "OK" 維持 1 秒，顯示 "X"，完成所需編程。',w:null,
+  a:'當按鈕 B 被按下 → 顯示文字 "OK" → 暫停 1000 毫秒 → 顯示文字 "X"',
+  pt:'每個正確積木 2 分 × 4；整體 2 分',wa:widB,
+  e:'「維持 1 秒」要用「暫停」積木。MakeCode 的暫停以<b>毫秒</b>計算：1 秒 = 1000 毫秒。積木要放在「當按鈕 B 被按下」裏面，次序是：顯示 OK → 暫停 → 顯示 X。',
+  x:'暫停寫成 1 毫秒；用了「按鈕 A」；積木次序錯。'},
+ {n:'(c)',m:5,q:'根據以下編程回答問題。（左上角是模擬器的光線感測值，現在是 128。）',w:widC,info:1,
+  e:'先親手試：按「▶ 啟動」，再按「設為 50」，看看 LED 的變化。'}
+];
+const CODE_SUB=[
+ ['(c) a','「重複無限次」的功用是什麼？',1,'自動化／不斷重複','自動化（1 分）或 不斷重複（1 分）','「重複無限次」令 micro:bit 不停檢查光線。光線一變，LED 就即時跟着變，不用人按任何按鈕。如果沒有它，程式只會檢查一次。','只寫「重複」，沒有說明它令程式不停檢查。'],
+ ['(c) b','說明這程式模擬的功能。',2,'自動夜燈：環境暗（光線感測值 &lt; 70）就自動亮燈。','自動夜燈（1 分）','光線暗 → LED 全亮；光線足夠 → 只顯示 V。生活例子：走廊和街燈天黑時自動亮起。','只描述積木（「如果小於 70 就顯示」），沒有說出它模擬什麼用途。'],
+ ['(c) c','根據以上編程，寫出啟動後有什麼發生。',1,'先顯示「心形」，之後顯示「V」。','心形（1 分）；V（1 分）','程式先做「當啟動時」，顯示心形。然後進入「重複無限次」：光線值是 128，128 &lt; 70 不成立，所以執行「否則」，顯示 V。','只寫心形，忘了「重複無限次」之後還會顯示 V。'],
+ ['(c) d','如左上角數值改為 50，寫出啟動後有什麼發生。',1,'LED 全亮（先顯示心形，之後 25 粒 LED 全亮）。','LED 全亮（1 分）','50 &lt; 70 成立，所以執行「那麼」裏的「顯示指示燈」，25 粒全部亮起。可以在上一張卡的模擬器按「設為 50」親眼看看。','以為數值越小越亮。其實是「越暗」就要「開燈」：光線值細過 70 才會全亮。']
+];
+
+/* build cards */
+const cards=[];
+const esc=s=>s;
+function card(sec,head,mk,body,ans,exp,opt){cards.push({sec,head,mk,body,ans,exp,opt:opt||{}})}
+SECS.forEach(s=>{
+  cards.push({sec:s.id,secCard:1,body:'<div class="sec"><p>'+s.name+' · '+s.marks+' 分 · 難度：'+s.lv+'</p><h2>'+s.full+'</h2><p class="big">'+s.note+'</p></div>'});
+  if(s.id==='A')FILL.forEach((f,i)=>{
+    const q=f[0].replace('___','<span class="blank"><span class="e">　</span><span class="f">'+f[1]+'</span></span>');
+    card('A','甲部　第 '+(i+1)+' 題','1 分','<div class="qt">'+q+'</div><div class="chips">'+BANK.map(w=>'<span'+(w===f[1]?' class="hit"':'')+'>'+w+'</span>').join('')+'</div>','答案：'+f[1],'<h4>為什麼？</h4><p>'+f[2]+'</p><p class="miss">⚠ 易混淆：'+f[3]+'</p>')});
+  if(s.id==='B1')MATCH.forEach((m,i)=>card('B1','乙一部　第 '+(i+1)+' 題','1 分','<div class="qt">'+(i+1)+'. '+m[0]+'　（ <span class="blank" style="min-width:2em"><span class="e">　</span><span class="f">'+m[1]+'</span></span> ）</div><details><summary>A–J 描述</summary><ul class="reflist">'+Object.entries(DESC).map(([k,v])=>'<li><b>'+k+'.</b> '+v+'</li>').join('')+'</ul></details>','答案：'+m[1]+'　'+DESC[m[1]],'<h4>為什麼？</h4><p>'+m[2]+'</p>'));
+  if(s.id==='B2')TF.forEach((t,i)=>card('B2','乙二部　第 '+(i+1)+' 題','1 分','<div class="qt">'+(i+1)+'. '+t[0]+'</div><div class="tf"><span'+(t[1]==='對'?' class="c"':'')+'>對</span><span'+(t[1]==='錯'?' class="c"':'')+'>錯</span></div>','答案：'+t[1],'<h4>為什麼？</h4><p>'+t[2]+'</p>'));
+  if(s.id==='C')MC.forEach((m,i)=>card('C','丙部　第 '+(i+1)+' 題','1 分','<div class="qt">'+(i+1)+'. '+m[0]+'</div><ul class="opts">'+m[1].map((o,k)=>'<li'+(k===m[2]?' class="c"':'')+'><b>'+'ABCD'[k]+'.</b><span>'+o+'</span></li>').join('')+'</ul>','答案：'+'ABCD'[m[2]],'<h4>為什麼？</h4>'+m[3]));
+  if(s.id==='D'){
+    cards.push({sec:'D',head:'丁部　第 1 題　閱讀理解（10 分）',mk:'',body:'<div class="qt">閱讀以下短文，回答 a 至 e 題。</div>'+PASSAGE});
+    LONG.forEach(l=>card('D','丁部　第 '+l[0]+' 題',l[2]+' 分','<div class="qt">'+l[1]+'</div>'+(l[7]?'<details><summary>📖 再看短文</summary>'+PASSAGE+'</details>':''),'參考答案：'+l[3]+'<span class="pt">評分：'+l[4]+'</span>','<h4>為什麼？</h4><p>'+l[5]+'</p><p class="miss">⚠ 常見失分位：'+l[6]+'</p>'));
+  }
+  if(s.id==='E'){
+    CODE_EX.forEach(x=>{
+      if(x.info)cards.push({sec:'E',head:'戊部　'+x.n,mk:x.m+' 分',body:'<div class="qt">'+x.q+'</div><div class="w"></div><p style="font-size:.85em;color:var(--mut)">'+x.e+'</p>',w:x.w});
+      else card('E','戊部　'+x.n,x.m+' 分','<div class="qt">'+x.q+'</div><div class="w"></div>',x.a+'<span class="pt">評分：'+x.pt+'</span>'+(x.wa?'<div class="wa" style="font-weight:400"></div>':''),'<h4>為什麼？</h4><p>'+x.e+'</p><p class="miss">⚠ 常見失分位：'+x.x+'</p>',{w:x.w,wa:x.wa});
+    });
+    CODE_SUB.forEach(l=>card('E','戊部　'+l[0],l[2]+' 分','<div class="qt">'+l[1]+'</div><details><summary>程式</summary><div class="code" style="margin-top:.5rem">'+CODE_C+'</div></details>','參考答案：'+l[3]+'<span class="pt">評分：'+l[4]+'</span>','<h4>為什麼？</h4><p>'+l[5]+'</p><p class="miss">⚠ 常見失分位：'+l[6]+'</p>'));
+  }
+});
+
+const main=$('#main');
+main.innerHTML=cards.map((c,i)=>{
+  if(c.secCard)return '<section class="card" data-i="'+i+'">'+c.body+'</section>';
+  const btn=c.ans?'<div class="btns"><button class="b-ans">顯示答案</button><button class="b-exp">為什麼？</button></div><div class="ans">'+c.ans+'</div><div class="exp">'+c.exp+'</div>':'';
+  return '<section class="card" data-i="'+i+'"><div class="qh"><span>'+c.head+'</span><span>'+(c.mk||'')+'</span></div>'+c.body+btn+'</section>';
+}).join('');
+const els=[...main.querySelectorAll('.card')];
+cards.forEach((c,i)=>{const e=els[i];const w=c.w||c.opt&&c.opt.w;if(w)w(e.querySelector('.w'));if(c.opt&&c.opt.wa)c.opt.wa(e.querySelector('.wa'))});
+
+const step=(e,n)=>{e.classList.remove('s1','s2');if(n)e.classList.add('s'+n);e.dataset.s=n;const b=e.querySelector('.b-ans');if(b)b.textContent=n?'隱藏答案':'顯示答案'};
+els.forEach(e=>{
+  const a=e.querySelector('.b-ans'),x=e.querySelector('.b-exp');
+  if(a)a.onclick=()=>{step(e,+e.dataset.s?0:1);go(+e.dataset.i,1)};
+  if(x)x.onclick=()=>{step(e,+e.dataset.s===2?1:2);go(+e.dataset.i,1)};
+  step(e,0);
+});
+
+/* navigation */
+let cur=0;
+const nav=$('#secs');
+nav.innerHTML=SECS.map(s=>'<button data-s="'+s.id+'">'+s.name+' '+s.marks+' 分<span class="lv">'+s.lv+'</span></button>').join('');
+nav.querySelectorAll('button').forEach(b=>b.onclick=()=>go(cards.findIndex(c=>c.sec===b.dataset.s)));
+function go(i,noScroll){
+  cur=Math.max(0,Math.min(els.length-1,i));
+  els.forEach((e,k)=>e.classList.toggle('cur',k===cur));
+  $('#cnt').textContent=(cur+1)+' / '+els.length;
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===cards[cur].sec));
+  const ob=nav.querySelector('button.on');if(ob)ob.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(!noScroll){if(document.body.classList.contains('single'))window.scrollTo(0,0);else els[cur].scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function advance(){const e=els[cur],s=+e.dataset.s||0;if(e.querySelector('.b-ans')&&s<2)step(e,s+1);else go(cur+1)}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',ev=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;
+  if(ev.key==='ArrowRight'||ev.key==='PageDown'){ev.preventDefault();go(cur+1)}
+  else if(ev.key==='ArrowLeft'||ev.key==='PageUp'){ev.preventDefault();go(cur-1)}
+  else if(ev.key===' '&&ev.target.tagName!=='BUTTON'){ev.preventDefault();advance()}
+  else if(ev.key===' '&&ev.target.tagName==='BUTTON'){ev.preventDefault();ev.target.blur();advance()}
+});
+const setMode=m=>{document.body.className=m;$('#mSingle').classList.toggle('on',m==='single');$('#mList').classList.toggle('on',m==='list');try{localStorage.setItem('f1cl-mode',m)}catch(e){}go(cur)};
+$('#mSingle').onclick=()=>setMode('single');$('#mList').onclick=()=>setMode('list');
+let fs=18;try{fs=+localStorage.getItem('f1cl-fs')||18}catch(e){}
+const setFs=v=>{fs=Math.max(13,Math.min(30,v));document.documentElement.style.fontSize=fs+'px';try{localStorage.setItem('f1cl-fs',fs)}catch(e){}};
+$('#fMinus').onclick=()=>setFs(fs-2);$('#fPlus').onclick=()=>setFs(fs+2);
+$('#allShow').onclick=()=>els.forEach(e=>{if(e.querySelector('.b-ans'))step(e,2)});
+$('#allHide').onclick=()=>els.forEach(e=>step(e,0));
+let mode='single';try{mode=localStorage.getItem('f1cl-mode')||'single'}catch(e){}
+setFs(fs);setMode(mode);
+}
+</script>
+</body>
+</html>
