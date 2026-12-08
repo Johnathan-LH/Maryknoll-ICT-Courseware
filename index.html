@@ -75,6 +75,11 @@ h1{font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0
 .chip[aria-pressed="true"]::before{content:"✓";font-weight:800}
 .chip[aria-pressed="true"] .n{color:var(--ink)}
 .chip:disabled{opacity:.4;cursor:default}
+.views{gap:10px}
+.view{border:3px solid var(--line);border-radius:18px;padding:8px 18px;background:var(--card);color:var(--ink);font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--line);display:inline-flex;gap:8px;align-items:center;min-height:48px}
+.view .n{font-family:var(--num);font-size:13px;background:var(--bg);border-radius:99px;padding:0 9px;color:var(--muted)}
+.view[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 4px 0 #0c1530}
+.view[aria-pressed="true"] .n{background:rgba(255,255,255,.25);color:#fff}
 .search-box{position:relative;flex:1 1 260px;max-width:420px}
 .search-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px}
 .search{width:100%;border:3px solid var(--line);border-radius:99px;padding:8px 16px 8px 40px;font-size:16px;background:var(--card);min-height:44px}
@@ -200,6 +205,7 @@ dialog:not([open]){display:none}
   </section>
 
   <div class="filters">
+    <div class="row views" id="views" aria-label="分頁"></div>
     <div class="row" id="grades" aria-label="年級"></div>
     <div class="row" id="units" aria-label="單元"></div>
     <div class="row">
@@ -412,7 +418,8 @@ const CONFIG = {
     "A 資訊處理", "B 電腦系統基礎", "C 互聯網及其應用", "D 計算思維與程式編寫", "E 資訊及通訊科技的社會影響",
     "2A 數據庫", "2B 網頁應用開發", "2C 算法與程式編寫", "2D 軟件開發"
   ],
-  MAX_MB: 5
+  MAX_MB: 5,
+  EXAM_RULE: /考試|測驗|小測|統測|測考/    // 「單元」或「課題」符合，或「標籤」有 考試／測驗／對答案，就放入「考試測驗」分頁
 };
 /* 試算表第一行（欄名）：年級 | 單元 | 課題 | 課件名稱 | 連結 | 簡介 | 標籤 | 上傳者 | 更新日期 */
 
@@ -430,9 +437,9 @@ const store = {
 const K = { view: "ictcw-view", list: "ictcw-list", cred: "ictcw-cred" };
 
 let COURSES = [];
-const state = { grade: "全部", unit: "全部", q: "" };
+const state = { view: "main", grade: "全部", unit: "全部", q: "" };
 try { Object.assign(state, JSON.parse(store.get(K.view) || "{}"), { q: "" }); } catch (e) {}
-const saveView = () => store.set(K.view, JSON.stringify({ grade: state.grade, unit: state.unit }));
+const saveView = () => store.set(K.view, JSON.stringify({ view: state.view, grade: state.grade, unit: state.unit }));
 
 $("#school").textContent = CONFIG.school;
 $("#title").textContent = CONFIG.title;
@@ -462,11 +469,14 @@ function toCourses(list){
 
 const matchQ = c => !state.q || [c.topic, c.title, c.desc, c.unit, c.uploader, ...c.tags].join(" ").toLowerCase().includes(state.q.toLowerCase());
 const countReal = arr => arr.filter(c => c.title).length;
+/* 考試／測驗類課件另放「考試測驗」分頁，避免和一般課件堆在一起 */
+const isExam = c => CONFIG.EXAM_RULE.test(c.unit + " " + c.topic) || c.tags.some(t => /^(考試|測驗|對答案)$/.test(t));
+const VIEWS = [["main", "📚 課件"], ["exam", "📝 考試測驗"]];
 
 function render(){
   $("#teacherKey").textContent = TEACHER ? "離開教師模式" : "教師模式";
   if (!COURSES.length){
-    $("#grades").innerHTML = ""; $("#units").innerHTML = "";
+    $("#views").innerHTML = ""; $("#grades").innerHTML = ""; $("#units").innerHTML = "";
     $("#stats").innerHTML = "";
     $("#list").innerHTML = `<div class="empty"><span class="big">📭</span>暫時未有課件。<br>按右上角「上傳課件」加入第一個課件吧！</div>`;
     return;
@@ -474,7 +484,11 @@ function render(){
   $("#stats").innerHTML = `<span class="stat"><b>${countReal(COURSES)}</b> 個課件</span><span class="stat"><b>${new Set(COURSES.map(c => c.grade + "|" + c.topic)).size}</b> 個課題</span>`
     + (TEACHER ? `<span class="stat teacher">🔓 教師模式<button type="button" id="teacherOut">登出</button></span>` : "");
 
-  const searched = COURSES.filter(matchQ);
+  if (state.view !== "exam") state.view = "main";
+  $("#views").innerHTML = VIEWS.map(([v, label]) =>
+    `<button class="view" type="button" data-v="${v}" aria-pressed="${v === state.view}">${label}<span class="n">${countReal(COURSES.filter(c => isExam(c) === (v === "exam")))}</span></button>`).join("");
+  const POOL = COURSES.filter(c => isExam(c) === (state.view === "exam"));
+  const searched = POOL.filter(matchQ);
   const allGrades = [...new Set([...CONFIG.grades, ...COURSES.map(c => c.grade)])].sort((a, b) => gradeOrder(a) - gradeOrder(b));
   if (state.grade !== "全部" && !allGrades.includes(state.grade)) state.grade = "全部";
   $("#grades").innerHTML = `<span class="lbl">年級</span>` + ["全部", ...allGrades].map(g => {
@@ -484,7 +498,7 @@ function render(){
   }).join("");
 
   const inGrade = searched.filter(c => state.grade === "全部" || c.grade === state.grade);
-  const units = [...new Set(COURSES.filter(c => state.grade === "全部" || c.grade === state.grade).map(c => c.unit))]
+  const units = [...new Set(POOL.filter(c => state.grade === "全部" || c.grade === state.grade).map(c => c.unit))]
     .sort((a, b) => unitOrder(a) - unitOrder(b) || a.localeCompare(b, "zh-Hant"));
   if (state.unit !== "全部" && !units.includes(state.unit)) state.unit = "全部";
   $("#units").innerHTML = `<span class="lbl">單元</span>` + ["全部", ...units].map(u => {
@@ -495,7 +509,7 @@ function render(){
 
   const shown = inGrade.filter(c => state.unit === "全部" || c.unit === state.unit);
   if (!shown.length){
-    $("#list").innerHTML = `<div class="empty"><span class="big">🔍</span>${state.q ? `找不到「${esc(state.q)}」相關的課件。` : "這裏暫時未有課件。"}</div>`;
+    $("#list").innerHTML = `<div class="empty"><span class="big">🔍</span>${state.q ? `找不到「${esc(state.q)}」相關的課件。` : (state.view === "exam" ? "這裏暫時未有考試測驗類課件。" : "這裏暫時未有課件。")}</div>`;
     return;
   }
 
@@ -546,6 +560,10 @@ function card(c){
   </article>`;
 }
 
+$("#views").addEventListener("click", e => {
+  const b = e.target.closest(".view"); if (!b) return;
+  state.view = b.dataset.v; state.grade = "全部"; state.unit = "全部"; saveView(); render();
+});
 $("#grades").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b || b.disabled) return;
   state.grade = b.dataset.g; state.unit = "全部"; saveView(); render();

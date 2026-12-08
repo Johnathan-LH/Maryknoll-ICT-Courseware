@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中三電腦科上學期考試對答案</title>
+<meta name="claude:search" content="中三電腦科第一學期考試的課堂對答案及講解網站，主題是 App Inventor「AI 讀心術」。老師逐題揭示答案、解釋和錯誤選項分析，並可操作計分 App、問候 App、清單顯示器等互動模擬器。版面為大字投影機友善的題目卡，左側有題目導覽列。">
+<style>
+/* VOICE: 老師在黑板旁講解，親切、清楚、投影機上一眼看懂
+   IDEA: 一疊試卷講解卡，旁邊放 App Inventor 積木和仿手機
+   PICTURE: 每題的積木程式／仿手機模擬器就是主角
+   COLOUR and TYPE: 白底深字，App Inventor 積木原色；系統正體中文字體
+   LAYOUT: 左側導覽、右側一題一卡；圖在左，題目在右 */
+:root{color-scheme:light;--bg:#f4f6f8;--card:#fff;--ink:#14202b;--mut:#5a6772;--line:#d5dce2;--ok:#16823a;--okbg:#e6f6ea;--warn:#b45309;--acc:#1f5fbf;--hl:#fff1a6;font-size:22px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.35rem .8rem;background:#14202b;color:#fff;font-size:.8rem}
+.top b{font-size:.9rem;margin-right:auto}
+.top button{background:#2b3a48;color:#fff;border:1px solid #4a5c6c;border-radius:8px;padding:.25rem .6rem;min-height:40px}
+.top button.on{background:#b45309;border-color:#f59e0b}
+.wrap{display:grid;grid-template-columns:15rem minmax(0,1fr);min-height:calc(100vh - 3rem)}
+.wrap.collapsed{grid-template-columns:0 minmax(0,1fr)}
+.wrap.collapsed nav{display:none}
+nav{background:#fff;border-right:1px solid var(--line);padding:.6rem;overflow-y:auto;max-height:calc(100vh - 3rem);position:sticky;top:3rem;font-size:.75rem}
+nav h4{margin:.7rem 0 .3rem;font-size:.8rem}
+nav .grid{display:flex;flex-wrap:wrap;gap:.25rem}
+nav .q{width:2.1rem;height:2.1rem;border:1.5px solid var(--line);border-radius:6px;background:#fff;position:relative;font-size:.75rem;padding:0}
+nav .q.cur{border-color:var(--acc);background:var(--acc);color:#fff;font-weight:700}
+nav .q.done::after{content:"✓";position:absolute;right:1px;top:-4px;font-size:.6rem;color:var(--ok)}
+nav .q.cur.done::after{color:#fff}
+nav .q.flag::before{content:"⚠";position:absolute;left:1px;top:-5px;font-size:.6rem;color:var(--warn)}
+nav .q.hide{display:none}
+nav .pg{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:6px;background:#fff;padding:.3rem .5rem;margin-bottom:.3rem;min-height:40px}
+nav .pg.cur{background:var(--acc);color:#fff}
+main{padding:1rem 1.2rem 4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.3rem;max-width:1800px;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.chead{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.chead h2{margin:0;font-size:1.25rem;margin-right:auto}
+.tag{font-size:.75rem;border:1.5px solid var(--ink);border-radius:999px;padding:.05rem .6rem;white-space:nowrap}
+.tag.lv{border-style:dashed}
+.flagbtn{border:1.5px solid var(--warn);color:var(--warn);background:#fff;border-radius:999px;padding:.05rem .6rem;font-size:.75rem;min-height:36px}
+.flagbtn.on{background:var(--warn);color:#fff}
+.qg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+.qg.one{grid-template-columns:minmax(0,1fr)}
+.stem{font-size:1.18rem;line-height:1.65}
+.opts{list-style:none;padding:0;margin:.6rem 0;display:grid;gap:.35rem}
+.opts li{border:2px solid var(--line);border-radius:10px;padding:.3rem .7rem;font-size:1.1rem;display:flex;gap:.6rem;align-items:baseline}
+.opts li .L{font-weight:700;min-width:1.4rem}
+:is(.r1,.r2,.r3) .opts li.ok{border:3px solid var(--ok);background:var(--okbg);font-weight:700}
+.tick{color:var(--ok);font-weight:900;margin-left:auto}
+.r0 .s1,.r0 .s2,.r0 .s3,.r1 .s2,.r1 .s3,.r2 .s3{display:none!important}
+.box{border-radius:10px;padding:.55rem .8rem;margin-top:.6rem;border:2px solid}
+.box h3{margin:0 0 .25rem;font-size:.95rem}
+.box p{margin:.2rem 0}
+.bans{border-color:var(--ok);background:var(--okbg);font-size:1.15rem}
+.bans strong{font-size:1.3rem}
+.bwhy{border-color:#1f5fbf;background:#eef4fd}
+.bwrong{border-color:#8a95a0;background:#f6f7f8}
+.bwrong ul,.bmark ul{margin:.2rem 0;padding-left:1.3rem}
+.btrap{border-color:var(--warn);background:#fff7ed}
+.bmark{border-color:#6b21a8;background:#f7f0fd}
+.bmark li b{color:#6b21a8}
+.blank{display:inline-block;min-width:6em;border-bottom:2.5px solid var(--ink);text-align:center;padding:0 .3em;margin:0 .15em}
+.fa{color:var(--ok);font-weight:800}
+.bank{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .8rem;padding:.5rem;border:2px solid var(--ink);border-radius:8px;font-size:.9rem}
+.bank span{border:1.5px solid var(--line);border-radius:6px;padding:.05rem .5rem;background:#fff}
+:is(.r1,.r2,.r3) .bank span.hit{border:3px solid var(--ok);background:var(--okbg);font-weight:800}
+.r3 .bank span.nu{text-decoration:line-through;color:#8a95a0}
+.hint{font-size:.75rem;color:var(--mut);margin-top:.8rem;text-align:center}
+.navbtns{display:flex;gap:.6rem;justify-content:center;margin-top:1rem}
+.navbtns button{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:.3rem 1.2rem;min-height:44px}
+.navbtns button.pri{background:var(--ink);color:#fff}
+</style>
+
+<style>
+/* App Inventor 積木 */
+.prog{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;font-size:.72rem;line-height:1.35;overflow-x:auto;max-width:100%;padding-bottom:.2rem}
+.prog .ptitle{font-weight:700;font-size:.8rem;text-decoration:underline}
+.b{display:inline-flex;flex-direction:column;align-items:flex-start;color:#fff;border-radius:6px;padding:.2rem .45rem;border:1px solid rgba(0,0,0,.25);transition:box-shadow .2s}
+.b>.h{display:flex;align-items:center;gap:.25rem;flex-wrap:nowrap;white-space:nowrap}
+.b>.do{display:flex;gap:.35rem;padding:.2rem 0 .25rem;align-items:flex-start}
+.b>.do>i{font-style:normal;padding-top:.15rem;white-space:nowrap}
+.sk{display:flex;flex-direction:column;gap:.18rem;background:rgba(255,255,255,.18);border-radius:4px;padding:.2rem;min-width:3rem;min-height:1.6rem}
+.st{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap;color:#fff;border-radius:5px;padding:.15rem .4rem;border:1px solid rgba(0,0,0,.25)}
+.v{display:inline-flex;align-items:center;gap:.25rem;color:#fff;border-radius:5px;padding:.1rem .35rem;border:1px solid rgba(0,0,0,.25);white-space:nowrap}
+.col{display:inline-flex;flex-direction:column;gap:.15rem;align-items:flex-start}
+.col>.row{display:flex;align-items:center;gap:.25rem;justify-content:flex-start}
+.dd{background:rgba(255,255,255,.9);color:#222;border-radius:4px;padding:0 .3rem;white-space:nowrap}
+.dd::after{content:" ▾";font-size:.7em;color:#666}
+.pm{background:rgba(255,255,255,.25);border:1px dashed rgba(255,255,255,.8);border-radius:4px;padding:0 .3rem}
+.slot{display:inline-block;width:2rem;height:1.1rem;border:1.5px dashed rgba(255,255,255,.9);border-radius:3px;vertical-align:middle}
+.ev,.ct{background:#b8860b}
+.cs{background:#3b8a3a}.cg{background:#5aa556}
+.cm{background:#7c4d8c}
+.tx{background:#b32d5e}
+.mt{background:#3f71b5}
+.lg{background:#5d9431}
+.ls{background:#3d97c4}
+.dc{background:#2d4b99}
+.vr{background:#c9572a}
+.pc{background:#7c5385}
+.hot{box-shadow:0 0 0 4px #ffd400,0 0 0 7px #14202b!important;position:relative}
+.hot::before{content:"▶ 執行中";position:absolute;left:-.2rem;top:-1.25rem;background:#14202b;color:#ffd400;font-size:.62rem;padding:0 .35rem;border-radius:4px;white-space:nowrap}
+.bd{background:#fff;color:#14202b;border-radius:999px;padding:0 .35rem;font-weight:900;margin-right:.2rem}
+.lib{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start;border:2px dashed #8a95a0;border-radius:10px;padding:.6rem;font-size:.7rem}
+.lib>.it{position:relative}
+:is(.r1,.r2,.r3) .lib>.it.un{opacity:.3;filter:grayscale(1)}
+.lib .nouse{position:absolute;right:-.3rem;top:-.6rem;background:#14202b;color:#fff;font-size:.6rem;padding:0 .3rem;border-radius:4px}
+.libt{font-weight:700;font-size:.85rem;margin:.2rem 0}
+.fly>*{animation:fly .6s both}
+.fly>*:nth-child(2){animation-delay:.25s}.fly>*:nth-child(3){animation-delay:.5s}.fly>*:nth-child(4){animation-delay:.75s}
+@keyframes fly{from{opacity:0;transform:translateY(-1.5rem) scale(.9)}to{opacity:1;transform:none}}
+</style>
+
+<style>
+/* 仿手機與模擬器 */
+.phone{width:11rem;border:3px solid #14202b;border-radius:1.2rem;padding:.5rem .4rem 1.2rem;background:#fff;flex:none;font-size:.68rem;position:relative}
+.phone .bar{background:#4a4a4a;color:#fff;padding:.1rem .4rem;border-radius:4px 4px 0 0;font-size:.62rem}
+.phone .scr{border:1px solid #aaa;min-height:9rem;padding:.4rem;display:flex;flex-direction:column;gap:.3rem;align-items:center}
+.phone .scr.left{align-items:stretch}
+.phone::after{content:"◁   ○   □";position:absolute;bottom:.1rem;left:0;right:0;text-align:center;font-size:.6rem;color:#444}
+.pbtn{border:1px solid #777;background:#eee;border-radius:4px;padding:.1rem .45rem;font-size:.66rem;min-height:30px}
+.pbtn.big{min-height:40px;font-size:.75rem;padding:.2rem .7rem}
+.pimg{width:3rem;height:2rem;border:1px solid #888;background:linear-gradient(160deg,#fff 50%,#999 50%)}
+.pin{border:1px solid #888;padding:.1rem .3rem;width:100%;font:inherit;font-size:.7rem;min-height:32px}
+.lvw{width:100%;border:1px solid #888}
+.lvw div{border-bottom:1px solid #ccc;padding:.1rem .3rem}
+.tree{font-size:.68rem;border:1px solid #888;padding:.4rem .6rem;background:#fff;flex:none}
+.tree ul{list-style:none;margin:0;padding-left:.9rem;border-left:1px solid #999}
+.tree>ul{border:0;padding-left:0}
+.tree li::before{content:"☐ ";color:#666}
+.tree .hl{background:var(--hl);font-weight:800;outline:2px solid #14202b}
+.figrow{display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.sim{border:2px solid #14202b;border-radius:12px;padding:.6rem;background:#fbfcfd}
+.simt{font-weight:800;font-size:.85rem;margin-bottom:.4rem}
+.simt::before{content:"🕹 ";}
+.side{display:flex;flex-direction:column;gap:.4rem;font-size:.75rem;flex:1}
+.vars{font-family:Consolas,monospace;font-size:.95rem;background:#14202b;color:#9ef0b0;border-radius:8px;padding:.3rem .6rem}
+.log{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.3rem .5rem}
+.ctl{display:flex;flex-wrap:wrap;gap:.3rem}
+.ctl button{border:1.5px solid #14202b;background:#fff;border-radius:8px;padding:.15rem .6rem;font-size:.72rem;min-height:40px}
+.ctl button.on{background:#14202b;color:#fff}
+.call{background:#fff7ed;border:2px solid var(--warn);border-radius:8px;padding:.3rem .5rem;font-weight:800;font-size:.9rem}
+.call:empty{display:none}
+.flow{display:flex;flex-wrap:wrap;gap:.3rem;align-items:stretch;font-size:.66rem}
+.flow .nd{border:2px solid #8a95a0;border-radius:8px;padding:.25rem .4rem;background:#fff;max-width:9rem}
+.flow .nd.past{border-color:#14202b}
+.flow .nd.now{border:3px solid #14202b;background:var(--hl);font-weight:800}
+.flow .ar{align-self:center;color:#5a6772}
+.tbl{border-collapse:collapse;font-size:.72rem;width:100%}
+.tbl td,.tbl th{border:1px solid #aab;padding:.15rem .35rem;text-align:left}
+.tbl th{background:#eef1f4}
+.art{border:2.5px solid #14202b;padding:.6rem .9rem;font-size:.85rem;line-height:1.75;background:#fff}
+.art h3{text-align:center;margin:.1rem 0 .4rem}
+.art p{text-indent:2em;margin:.2rem 0}
+.art small{display:block;font-size:.62rem;color:var(--mut);margin-top:.4rem}
+:is(.r1,.r2,.r3) .art .on{background:var(--hl);text-decoration:underline 3px;text-underline-offset:4px}
+.scale{position:relative;height:9rem;margin:.5rem 0}
+.beam{position:absolute;left:10%;right:10%;top:2.2rem;height:.35rem;background:#14202b;transition:transform .4s;transform-origin:center}
+.pan{position:absolute;top:.6rem;width:40%;min-height:5.5rem;border:2px solid #14202b;border-radius:0 0 10px 10px;padding:.25rem;font-size:.62rem;background:#fff}
+.pan.l{left:0}.pan.r{right:0}
+.pan div{background:#eef1f4;border-radius:4px;margin-bottom:.15rem;padding:0 .2rem}
+.args{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;font-size:.66rem}
+.args button{text-align:left;border:1.5px solid #14202b;background:#fff;border-radius:6px;padding:.2rem .35rem;margin-bottom:.2rem;width:100%;min-height:40px}
+.args button.used{opacity:.4}
+.match td{font-size:.95rem;padding:.25rem .5rem}
+.big{font-size:1.4rem;font-weight:900}
+</style>
+
+<style>
+.home h1{font-size:1.9rem;margin:.2rem 0 .4rem;line-height:1.15}
+.home .meta{color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.stat{border:2px solid var(--ink);border-radius:10px;padding:.5rem .7rem}
+.stat b{display:block;font-size:1.6rem}
+.barrow{display:flex;align-items:center;gap:.5rem;margin:.3rem 0}
+.barrow span:first-child{width:3rem}
+.barrow .bar{height:1.2rem;background:#14202b;border-radius:3px}
+.barrow .bar.m{background:repeating-linear-gradient(45deg,#14202b 0 6px,#5a6772 6px 12px)}
+.barrow .bar.d{background:repeating-linear-gradient(90deg,#14202b 0 3px,#fff 3px 6px);border:1.5px solid #14202b}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.85rem}
+kbd{border:1.5px solid var(--ink);border-bottom-width:3px;border-radius:5px;padding:0 .35rem;font-family:inherit;background:#fff}
+.sumg{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.3rem;font-size:.85rem}
+.sumg div{border:1.5px solid var(--line);border-radius:6px;padding:.15rem .4rem}
+.sumg b{margin-right:.4rem;color:var(--mut)}
+.sumh{margin:1rem 0 .3rem;font-size:1.05rem}
+.summark{font-size:.8rem;margin:0;padding-left:1.2rem}
+.timer{display:flex;gap:.3rem;align-items:center;border-left:1px solid #4a5c6c;padding-left:.5rem}
+.timer button{background:#2b3a48;color:#fff;border:1px solid #4a5c6c;border-radius:6px;min-height:36px;padding:0 .5rem}
+@media(max-width:1100px){.qg{grid-template-columns:minmax(0,1fr)}.wrap{grid-template-columns:0 minmax(0,1fr)}.wrap nav{display:none}.wrap.open nav{display:block;position:fixed;left:0;top:3rem;bottom:0;z-index:25;width:15rem}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){:root{font-size:16px}main{padding:.5rem}.card{padding:.7rem}}
+</style>
+
+<div class="top">
+  <b>瑪利諾中學 2026–27 中三電腦科 第一學期考試 · 對答案講解</b>
+  <button id="tNav" title="顯示／收起題目列">☰ 題目</button>
+  <button id="tFlag" title="只看標記為全班易錯的題目">⚠ 只看標記</button>
+  <button id="tSmall" title="縮小字體">A−</button>
+  <button id="tBig" title="放大字體">A+</button>
+  <button id="tFull" title="全螢幕 (F)">⛶ 全螢幕</button>
+  <span class="timer"><span>⏱</span><span id="tm">00:00</span><button id="tmGo">開始</button><button id="tmRe">重設</button></span>
+</div>
+<div class="wrap" id="wrap">
+  <nav id="nav"></nav>
+  <main id="main"><div class="card">載入中…</div></main>
+</div>
+
+<script>
+{
+/* ---------- 積木小工具 ---------- */
+const dd=s=>`<span class="dd">${s}</span>`;
+const pm=s=>`<span class="pm">${s}</span>`;
+const slot='<span class="slot"></span>';
+const V=(c,h)=>`<span class="v ${c}">${h}</span>`;
+const T=s=>V('tx',`“ ${s} ”`);
+const N=n=>V('mt',String(n));
+const G=s=>V('vr',`取得 ${dd(s)}`);
+const C=(...r)=>`<span class="col">${r.map(x=>`<span class="row">${x}</span>`).join('')}</span>`;
+const CG=(c,p)=>V('cg',`${dd(c)} . ${dd(p)}`);
+const S=(c,h,k)=>`<div class="st ${c}"${k?` data-k="${k}"`:''}>${h}</div>`;
+const SET=(c,p,v,k)=>S('cs',`設 ${dd(c)} . ${dd(p)} 為 ${v}`,k);
+const VS=(n,v,k)=>S('vr',`設置 ${dd(n)} 為 ${v}`,k);
+const BK=(cls,h,lab,body,k)=>`<div class="b ${cls}"${k?` data-k="${k}"`:''}><div class="h">${h}</div><div class="do"><i>${lab}</i><div class="sk">${body}</div></div></div>`;
+const E=(h,body,k)=>BK('ev',`當 ${h}`,'執行',body,k);
+const DL=(x,k,d)=>V('dc',C(`取得字典 ${x}`,`中對應於鍵 ${k}`,`的值，如果沒找到則回傳 ${d}`));
+const J=(...p)=>V('tx',`合併文字 ${C(...p)}`);
+const INIT=V('ct','取得初始值');
+const PR=(t,...b)=>`<div class="prog">${t?`<div class="ptitle">${t}</div>`:''}${b.join('')}</div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- 共用程式 ---------- */
+const progA=E(`${dd('按鈕1')} .被點選`,S('cm',C(`呼叫 ${dd('Screen1')} .要求允許權限`,`權限名稱 ${V('cg','權限 '+dd('照相機'))}`))+S('cm',`呼叫 ${dd('照相機1')} .拍照`));
+const progB=E(`${dd('照相機1')} .拍攝完成 ${pm('圖像位址')}`,VS('全域 result',G('圖像位址'))+SET('圖像1','可見性',V('lg',dd('真')))+SET('圖像1','圖片',G('圖像位址')));
+const progC=E(`${dd('網路1')} .取得文字 ${pm('URL網址')} ${pm('回應代碼')} ${pm('回應類型')} ${pm('回應內容')}`,
+  VS('全域 emotion',DL(V('cm',C(`呼叫 ${dd('網路1')} .解碼JSON文字為字典`,`JSON文字 ${G('回應內容')}`)),T('emotions'),T('not found')))
+  +S('cm',`呼叫 ${dd('對話框1')} .關閉進度對話框`)
+  +S('ct',C(`開啟其他畫面並傳值 畫面名稱 ${T('Result')}`,`初始值 ${V('dc',C(`建立一個字典 鍵 ${T('emotion')} 值 ${G('全域 emotion')}`,`鍵 ${T('image')} 值 ${G('全域 result')}`))}`)));
+const progABC=PR('',`<div class="ptitle">程序 A</div>`+progA,`<div class="ptitle">程序 B</div>`+progB,`<div class="ptitle">程序 C</div>`+progC);
+
+const progCtr=PR('Ken 的計分 App 程式',
+  S('vr',`初始化全域變數 ${dd('count')} 為 ${N(0)}`,'c-var'),
+  E(`${dd('Screen1')} .初始化`,SET('標籤1','文字',G('全域 count')),'c-init'),
+  E(`${dd('按鈕1')} .被點選`,VS('全域 count',V('mt',`${G('全域 count')} + ${N(1)}`))+SET('標籤1','文字',G('全域 count')),'c-b1'),
+  E(`${dd('按鈕2')} .被點選`,VS('全域 count',N(0)),'c-b2'),
+  E(`${dd('按鈕3')} .被點選`,VS('全域 count',V('mt',`${G('全域 count')} × ${N(2)}`))+SET('標籤1','文字',J(T('分數：'),G('全域 count'))),'c-b3'));
+
+const progGreet=fix=>PR('',
+  `<div class="ptitle">Screen1 程式</div>`+E(`${dd('按鈕1')} .被點選`,S('ct',C(`開啟其他畫面並傳值 畫面名稱 ${T('Screen2')}`,`初始值 ${V('dc',C(`建立一個字典 鍵 ${T('name')} 值 ${CG('文字輸入盒1','文字')}`,`鍵 ${T('class')} 值 ${CG('文字輸入盒2','文字')}`))}`)),'g-b1'),
+  `<div class="ptitle">Screen2 程式</div>`+E(`${dd('Screen2')} .初始化`,SET('標籤1','文字',J(T('你好，'),DL(INIT,T('name'),T('?'))))+SET('標籤2','文字',DL(INIT,T(fix?'class':'班別'),T('沒有資料'))),'g-init'),
+  E(`${dd('Screen2')} .按下返回`,S('ct',`開啟另一畫面 畫面名稱 ${T('Screen1')}`),'g-back'));
+
+const progResult=PR('Result 畫面程式',E(`${dd('Result')} .初始化`,
+  VS('全域 startValue',INIT)
+  +SET('圖像1','圖片',DL(G('全域 startValue'),T('image'),T('not found')))
+  +VS('全域 emotionList',V('cm',C(`呼叫 ${dd('網路1')} .解碼JSON文字`,`JSON文字 ${DL(G('全域 startValue'),T('emotion'),T('not found'))}`)))
+  +S('pc',`呼叫 ${dd('updateListView')}`)));
+
+const progLV=PR('程序 updateListView',BK('pc',`定義程序 ${dd('updateListView')}`,'執行',
+  BK('vr',`初始化區域變數 ${dd('listForShowingData')} 為 ${V('ls','建立空清單')}`,'作用範圍',
+    BK('ct',`對於任意 ${dd('item')} 清單 ${G('全域 emotionList')}`,'執行',
+      S('ls',C(`增加清單項目 清單 ${G('listForShowingData')}`,`項目 ${J(DL(G('item'),T('label'),T('not found')),T(' - '),V('mt',`${DL(G('item'),T('score'),T('not found'))} × ${N(100)}`),T('%'))}`),'u-add'),'u-loop')
+    +SET('清單顯示器1','元素',G('listForShowingData'),'u-set'),'u-init'),'u-proc'));
+
+const progUpload=PR('「Upload」按鈕（按鈕 2）程式',E(`${dd('按鈕2')} .被點選`,
+  S('vr',`<b class="bd s1">①</b>設置 ${dd('全域 isLoading')} 為 ${V('lg',dd('真'))}`)
+  +S('cm',`<b class="bd s1">①</b>`+C(`呼叫 ${dd('對話框1')} .顯示進度對話框`,`訊息 ${T('')}`,`標題 ${T('Uploading')}`))
+  +S('cs',`<b class="bd s1">②</b>設 ${dd('網路1')} . ${dd('網址')} 為 ${T('https://elearnserver.haircosys.ai:8081/api/v1/ps…')}`)
+  +S('cs',`<b class="bd s1">③</b>設 ${dd('網路1')} . ${dd('請求標頭')} 為 ${V('ls',C('建立清單',V('ls',C(`建立清單 ${T('Content-Type')}`,T('application/x-www-form-urlencoded'))),V('ls',C(`建立清單 ${T('Connection')}`,T('keep-alive'))),V('ls',C(`建立清單 ${T('api_debug_token')}`,T('qwertyuiop')))))}`)
+  +S('cm',`<b class="bd s1">④</b>`+C(`呼叫 ${dd('網路1')} .執行POST文字請求`,`文字 ${J(T('image='),G('全域 byte'))}`))));
+
+/* ---------- 圖 ---------- */
+const tree=(items,hl)=>{const r=a=>`<ul>${a.map(x=>Array.isArray(x)?`<li><span class="${hl&&hl.includes(x[0])?'hl':''}">${x[0]}</span>${r(x[1])}</li>`:`<li><span class="${hl&&hl.includes(x)?'hl':''}">${x}</span></li>`).join('')}</ul>`;return `<div class="tree"><b>元件清單</b>${r(items)}</div>`};
+const s1Tree=hl=>tree([['Screen1',[['垂直配置1',['標籤1','圖像1']],'垂直配置2',['水平配置1',[['垂直配置4',['按鈕1']],'垂直配置3',['垂直配置5',['按鈕2']]]],'圖像2','照相機1','對話框1','網路1']]],hl);
+const s1Phone=`<div class="phone"><div class="bar">Screen1</div><div class="scr"><div>What is your emotion?</div><div class="pimg"></div><div style="display:flex;justify-content:space-between;width:100%"><span class="pbtn">Take Photo</span><span class="pbtn">Upload Photo</span></div><div class="pimg"></div></div></div>`;
+const figQ45=hl=>`<div class="figrow">${s1Phone}${s1Tree(hl)}</div>`;
+const resPhone=`<div class="phone"><div class="bar">Result</div><div class="scr"><div>Your emotion result:</div><div class="pimg"></div><div class="lvw"><div>Happy - 75%</div><div>Sad - 20%</div><div>Angry - 3%</div><div>……</div></div><span class="pbtn">Back</span></div></div>`;
+const figRes=`<div class="figrow">${resPhone}${tree([['Result',['標籤1','垂直配置1','圖像1',['垂直捲動配置1',['清單顯示器1']],'按鈕1','對話框1','網路1']]],['垂直捲動配置1','清單顯示器1'])}</div>`;
+
+const lib=items=>`<div class="libt">積木庫（灰色＝不用）</div><div class="lib">${items.map(([h,u])=>`<div class="it${u?' un':''}">${h}${u?'<span class="nouse s1">不用</span>':''}</div>`).join('')}</div>`;
+const ans=(...b)=>`<div class="s1"><div class="libt">參考答案</div><div class="prog fly">${b.join('')}</div></div>`;
+
+/* ---------- 丁部文章 ---------- */
+const ART=[
+ ['p',[['s1','警務處宣布，本月內會在「銳眼計劃」的閉路電視系統加入人工智能（AI）人臉識別功能，以更快、更準確地偵測罪案和尋找失蹤人士，例如患有認知障礙症的長者。']]],
+ ['p',[['s2','「銳眼計劃」現有超過一萬支鏡頭，目標在 2028 年增至約六萬支，覆蓋港鐵、機場、公共屋邨等地點；警方亦正與多個大型商場商討，把商場的閉路電視接入系統。']]],
+ ['p',[['x','人臉識別有兩種用法：'],['a1','一是「回溯搜尋」，輸入疑犯的面部特徵，在指定片段中追查其行蹤；'],['a2','二是「實時追蹤」，經家屬授權後輸入失蹤者的相片，當事人一出現在鏡頭前，系統便會即時發出提示。']]],
+ ['p',[['x','私隱方面，'],['b1','警方表示系統只作防止及偵查罪案、維護公共安全等法定用途，'],['b2','鏡頭只拍攝公眾地方，'],['b3','人員調閱片段前須通過內部審批，'],['b4','運作程序亦參考了私隱專員公署的意見。'],['b5','一般片段會在 30 日內自動刪除，'],['e2','但人臉特徵數據佔用空間少，會保存較長時間，報道指約為 180 日。'],['b6','系統使用專用光纖網絡，商場鏡頭亦須經防火牆才可接入。'],['e3','不過，有市民關注生物特徵數據會否被長期保存，以及接入更多鏡頭會否增加網絡攻擊的風險。']]]
+];
+const article=hl=>`<div class="art"><h3>警方「銳眼」閉路電視加入 AI 人臉識別</h3>${ART.map(([,ss])=>`<p>${ss.map(([k,t])=>`<span class="${hl.includes(k)?'on':''}">${t}</span>`).join('')}</p>`).join('')}<small>資料來源：星島頭條〈銳眼增 AI 人臉識別 精準快速尋失蹤者 2028 年 6 萬鏡頭覆蓋全港〉，2026 年 11 月 6 日。</small></div>`;
+
+/* ---------- 甲部 ---------- */
+const BANK=['回應內容','水平配置','初始化','AI Companion','元件屬性','照相機','工作面板','不可見的元件','取得初始值','Base64','按下返回','請求標頭','元件面板','回應代碼','垂直捲動配置'];
+const UNUSED=['水平配置','工作面板','回應代碼'];
+const Q=[];
+const fill=(n,stem,a,why,wrong,trap)=>Q.push({sec:'甲',n,m:1,lv:'淺',type:'fill',stem,a,why,wrong,trap});
+fill(1,'設計 App 版面時，我們從 ＿ 把按鈕、標籤等元件拖曳到工作面板上。','元件面板','<b>元件面板</b>就像「工具箱」，放着所有可以用的元件（按鈕、標籤、圖像……）。我們由工具箱<b>拿出</b>元件，再<b>放到</b>工作面板上。',['<b>工作面板</b>：是拖放的「目的地」（題目已寫明），不是來源。','<b>元件屬性</b>：只能修改已放好的元件的設定，不能拿出新元件。']);
+fill(2,'要把「按鈕 1」上顯示的字改為「拍照」，可以在 ＿ 中修改「文字」一項。','元件屬性','先在工作面板選取「按鈕 1」，右邊的<b>元件屬性</b>會列出它的設定，例如文字、字型大小、背景顏色。改「文字」一項，按鈕上的字便會改變。',['<b>元件面板</b>：只負責提供新元件，不能修改設定。']);
+fill(3,'Result 版面要列出很多種情緒分數。為了讓使用者可以上下捲動查看，應把「清單顯示器 1」放在 ＿ 之內。','垂直捲動配置','情緒結果可能有很多行，超出手機畫面高度。<b>垂直捲動配置</b>的內容可以<b>上下捲動</b>，用戶便能看完全部結果。',['<b>水平配置</b>：把元件左右排成一行，不能上下捲動。','普通的垂直配置：雖然上下排列，但不能捲動（字詞表也沒有它）。']);
+fill(4,'照相機 1、網路 1 和 對話框 1 不會出現在手機畫面上，它們會列在工作面板下方的「＿」。','不可見的元件','這些元件<b>沒有畫面外觀</b>，只在背後工作（拍照、上網、彈出對話框），所以 App Inventor 把它們列在工作面板下方的「<b>不可見的元件</b>」。',['<b>元件面板</b>：是拿元件的工具箱，不是放好後顯示的位置。']);
+fill(5,'「當 Screen1.＿」事件會在畫面一開啟時自動執行，常用來設定元件的起始狀態。','初始化','「當 Screen1.<b>初始化</b>」在畫面<b>一開啟</b>時自動執行<b>一次</b>，所以常用來設定起始狀態，例如先把圖像隱藏。',['<b>取得初始值</b>：是一塊「值」積木，用來接收上一個畫面傳來的資料，不是事件。']);
+fill(6,'用戶按下手機的返回鍵時，會觸發「當 Screen1.＿」事件。','按下返回','手機的返回鍵（◁）被按下時，會觸發「當 Screen1.<b>按下返回</b>」事件，我們可以在這裏決定要開哪個畫面或關閉 App。',[]);
+fill(7,'拍照前，程式先呼叫 Screen1.要求允許權限，並把權限名稱設為「權限 ＿」。','照相機','使用照相機涉及私隱，Android 規定 App 要先<b>取得用戶同意</b>。所以先「要求允許權限」，權限名稱選「權限 <b>照相機</b>」，之後才呼叫 照相機1.拍照。',[]);
+fill(8,'ImageBase64 元件把相片翻譯成一長串 ＿ 文字，方便放進 POST 請求中傳送給 AI 分析。','Base64','相片本身是二進位資料，不能直接放進「執行POST<b>文字</b>請求」。<b>Base64</b> 把相片「翻譯」成一長串只有英文字母、數字的文字，才可以當文字傳送。',[]);
+fill(9,'上傳相片前，要把 Content-Type、Connection 和 api_debug_token 這些「包裹貼紙」設定到「網路 1」元件的 ＿ 屬性之中。','請求標頭','寄包裹時，貼紙寫明內容類型和收件資料；<b>請求標頭</b>就是網絡請求上的「貼紙」，告訴伺服器資料格式（Content-Type）、連線方式（Connection）及通行證（api_debug_token）。',['<b>回應代碼</b>：是伺服器<b>傳回來</b>的數字（例如 200），不是我們上傳前設定的東西。','<b>回應內容</b>：同樣是伺服器傳回來的資料。']);
+fill(10,'在「當 網路 1.取得文字」事件中，伺服器傳回的 JSON 數據存放在參數「＿」之中。','回應內容','「取得文字」事件有四個參數：URL網址、回應代碼、回應類型、<b>回應內容</b>。真正的 JSON 數據（情緒結果）放在<b>回應內容</b>，所以程序 C 用「取得 回應內容」去解碼。',['<b>回應代碼</b>：只是 200、401、404 這類<b>數字</b>，表示請求成功與否，沒有情緒數據。']);
+fill(11,'Result 畫面要用「＿」積木，接收 Screen1 以「開啟其他畫面並傳值」傳過來的資料。','取得初始值','Screen1 用「開啟其他畫面並傳值」把字典<b>送出</b>；Result 用「<b>取得初始值</b>」把它<b>收下</b>。兩塊積木是一對的。',['<b>初始化</b>：是事件（畫面開啟時執行），不是用來接收資料的值。']);
+fill(12,'測試 App 時，按上方的「連線」，再選「＿ 程式」，然後用手機的 MIT AI2 Companion 掃描 QR Code。','AI Companion','即時測試的步驟：<b>連線 → AI Companion 程式</b> → 電腦顯示 QR Code → 手機 MIT AI2 Companion 掃描，App 便會在手機上即時運行。',[],'全部做完：字詞表中<b>水平配置、工作面板、回應代碼</b>三個沒有用到，是干擾項。');
+const tf=(n,stem,a,why,trap)=>Q.push({sec:'甲',n,m:1,lv:'淺',type:'tf',stem,a,why,trap});
+tf(13,'把三個按鈕放進「水平配置」，它們會由左至右排成一行。','T','<b>水平</b>配置＝由左至右排成一行；<b>垂直</b>配置＝由上至下排成一列。');
+tf(14,'「標籤」元件可以讓使用者在手機上輸入自己的名字。','F','<b>標籤</b>只能<b>顯示</b>文字，用戶不能在上面打字。要讓用戶輸入，應該用<b>文字輸入盒</b>。');
+tf(15,'AI 讀心術 App 把相片傳到雲端伺服器分析，手機只負責拍照和顯示結果，因此可以減輕手機的運算負擔和耗電。','T','真正吃力的 AI 運算在<b>雲端</b>完成，手機只做拍照、上傳和顯示，所以手機運算少、較省電。');
+tf(16,'「初始化全域變數」積木必須放在某個事件處理器（例如「當 Screen1.初始化」）之內才可以使用。','F','「初始化全域變數」是<b>獨立</b>的積木，要放在工作區空白處，<b>不能</b>放進任何事件之內（它根本沒有可以扣進去的凹口）。','容易和「初始化區域變數」混淆：區域變數才是放在事件／程序<b>之內</b>。');
+tf(17,'伺服器回傳狀態碼 200，表示請求順利完成，並已傳回分析結果。','T','<b>200 = OK</b>，請求成功。對比：401 未授權、404 找不到、500 伺服器內部錯誤。');
+tf(18,'UI 著重 App「看起來」如何，UX 著重使用者「用起來」的感受。','T','<b>UI</b>（用戶介面）＝外觀：版面、顏色、按鈕；<b>UX</b>（用戶體驗）＝感受：好不好用、順不順暢。');
+tf(19,'在「當 按鈕 1.被點選」之內放入「設 標籤 1.文字 為 “Hi”」，App 一開啟，標籤 1 便會立即顯示 Hi。','F','那句積木放在「<b>被點選</b>」事件之內，要等用戶<b>按下按鈕 1</b> 才會執行。想一開啟就顯示，應放在「當 Screen1.<b>初始化</b>」之內。','留意積木放在<b>哪個事件</b>之內，就決定它<b>甚麼時候</b>執行。');
+tf(20,'「開啟另一畫面 畫面名稱 “Screen1”」會把 Result 畫面上的資料一併傳回 Screen1。','F','「開啟另一畫面」<b>只會開畫面</b>，不會傳任何資料。要傳資料，須用「開啟其他畫面<b>並傳值</b>」，對方再用「取得初始值」接收。','兩塊積木名稱很像，分別在「<b>並傳值</b>」三個字。');
+
+/* ---------- 乙部 ---------- */
+const mc=(n,o)=>Q.push(Object.assign({sec:'乙',n,m:1,lv:'中',type:'mc'},o));
+mc(1,{stem:'下列哪個元件最適合讓使用者輸入自己的名字？',opts:['標籤','按鈕','文字輸入盒','圖像'],a:'C',why:'要讓用戶<b>打字輸入</b>，就要用<b>文字輸入盒</b>。程式之後可用「文字輸入盒1.文字」讀取用戶輸入的內容。',wrong:{A:'標籤只用來顯示文字，用戶不能在上面打字。',B:'按鈕是用來「被點選」以觸發事件。',D:'圖像只用來顯示圖片。'}});
+mc(2,{stem:'小明想把「拍照」和「上傳」兩個按鈕在畫面上左右並排，他應把兩個按鈕放進哪個元件之內？',opts:['垂直配置','水平配置','垂直捲動配置','清單顯示器'],a:'B',why:'「左右並排」＝<b>水平</b>方向，所以用<b>水平配置</b>。',wrong:{A:'垂直配置會把按鈕上下排列。',C:'垂直捲動配置也是上下排列，只是可以捲動。',D:'清單顯示器用來顯示一行行文字清單，不能放按鈕。'}});
+mc(3,{stem:'設計畫面時，在哪裏可以清楚看到每個元件被放在哪個配置之內（即元件的層次）？',opts:['元件清單','元件面板','元件屬性','不可見的元件'],a:'A',why:'<b>元件清單</b>用<b>樹狀</b>顯示所有元件：哪個元件縮排在哪個配置下面，一看便知層次（見下一題的圖）。',wrong:{B:'元件面板是「工具箱」，列出可以用的元件種類，不顯示你放了甚麼。',C:'元件屬性只顯示「一個」元件的設定。',D:'只列出照相機、網路等看不見的元件，沒有層次。'}});
+mc(4,{fig:()=>figQ45([]),figS1:()=>figQ45(['垂直配置5','按鈕2']),stem:'參考 AI 讀心術 Screen1 的版面和元件清單。「按鈕 2」被<b>直接</b>放在哪個配置之內？',opts:['垂直配置 1','垂直配置 4','垂直配置 5','水平配置 1'],a:'C',why:'在元件清單樹中，按鈕2 的<b>上一層</b>是垂直配置5（水平配置1 → 垂直配置5 → 按鈕2）。「直接」放在＝<b>最近的上一層</b>。',wrong:{A:'垂直配置1 裏面是標籤1 和圖像1。',B:'垂直配置4 裏面是<b>按鈕1</b>，不是按鈕2。',D:'水平配置1 是垂直配置5 的上一層，按鈕2 只是「間接」在它之內。'},trap:'題目的關鍵字是「<b>直接</b>」。很多同學選了 D 水平配置1。'});
+mc(5,{fig:()=>figQ45([]),figS1:()=>figQ45(['垂直配置3']),stem:'「垂直配置 3」之內沒有任何元件，它在版面上最可能的用途是什麼？',opts:['儲存拍下的相片','令按鈕可以上下捲動','顯示 AI 的情緒結果','在兩個按鈕之間加入間距'],a:'D',why:'垂直配置3 夾在<b>垂直配置4（按鈕1）</b>和<b>垂直配置5（按鈕2）</b>之間，裏面空空的，作用就像一塊「隔板」，把兩個按鈕推開，加入<b>間距</b>（版面上兩個按鈕分開在左右兩邊）。',wrong:{A:'配置只負責排版，不能儲存相片；相片存在變數或圖像元件。',B:'要捲動須用垂直「捲動」配置。',C:'情緒結果在 Result 畫面顯示，而且空的配置不會顯示任何東西。'}});
+mc(6,{stem:'以下哪些元件加入 App 後，會列在工作面板下方的「不可見的元件」？<br>(1) 照相機 1　(2) 網路 1　(3) 清單顯示器 1',opts:['(1) 和 (2)','(1) 和 (3)','(2) 和 (3)','(1)、(2) 和 (3)'],a:'A',why:'照相機、網路<b>沒有畫面外觀</b>，屬不可見的元件。<b>清單顯示器</b>會在畫面上顯示一行行結果，是<b>看得見</b>的元件。',wrong:{B:'清單顯示器是可見元件。',C:'清單顯示器是可見元件，而且漏了照相機。',D:'清單顯示器是可見元件。'}});
+mc(7,{sim:'http',stem:'同學在「網路 1.網址」中把 createRecordByBase64Image <b>拼錯</b>了，其他設定全部正確。按下 Upload 後，伺服器最可能回傳哪個狀態碼？',opts:['200','401','404','500'],a:'C',why:'網址拼錯＝要求一個<b>不存在的地址</b>，伺服器「找不到」，回傳 <b>404 Not Found</b>（就像上網打錯網址見到的 404 頁）。',wrong:{A:'200 是成功，但網址錯了不可能成功。',B:'401 是通行證錯誤；這裏通行證是對的。',D:'500 是伺服器<b>自己</b>出錯，不是因為用戶打錯網址。'}});
+mc(8,{sim:'http',stem:'同學在「網路 1.請求標頭」中把 api_debug_token 的通行證 qwertyuiop <b>打錯</b>了，其他設定全部正確。伺服器最可能回傳哪個狀態碼？',opts:['200','401','404','500'],a:'B',why:'地址找到了，但<b>通行證</b>錯誤，伺服器不讓你進去：<b>401 Unauthorized（未授權）</b>。',wrong:{A:'通行證錯不會成功。',C:'網址正確，伺服器找得到，不是 404。',D:'伺服器本身沒有故障。'}});
+mc(9,{stem:'同學希望 Screen1 開啟時，「圖像 1」在拍照前不會顯示出來。他應在「當 Screen1.初始化」之內加入哪一句？',opts:['設 圖像 1.圖片 為 假','設 標籤 1.可見性 為 假','設 圖像 1.可見性 為 真','設 圖像 1.可見性 為 假'],a:'D',why:'控制「顯示／隱藏」的屬性是<b>可見性</b>：<b>假＝隱藏</b>，真＝顯示。對象要是<b>圖像 1</b>。',wrong:{A:'「圖片」屬性要放圖片檔或位址，不是真／假。',B:'改錯元件，隱藏了標籤 1。',C:'可見性為真＝顯示，與要求相反。'}});
+const figABC=()=>progABC;
+mc(10,{fig:figABC,stem:'用戶按下「按鈕 1」後，App 會先做甚麼？',opts:['立即把相片上傳到雲端','要求用戶允許 App 使用照相機','開啟 Result 畫面','顯示進度對話框'],a:'B',why:'程序 A（當 按鈕1.被點選）的<b>第一句</b>是「呼叫 Screen1.<b>要求允許權限</b>」，第二句才是拍照。',wrong:{A:'上傳是「按鈕 2」（Upload）的工作。',C:'開啟 Result 在程序 C，要等伺服器回應後才做。',D:'顯示進度對話框也在按鈕 2 的程式。'}});
+mc(11,{fig:figABC,stem:'拍照完成後，全域變數 result 儲存了甚麼？',opts:['相片的圖像位址','AI 分析出的情緒分數','雲端伺服器的網址','文字「not found」'],a:'A',why:'程序 B：「設置 全域 result 為 取得 <b>圖像位址</b>」，所以 result 存的是相片在手機中的<b>圖像位址</b>。',wrong:{B:'情緒結果存在全域 <b>emotion</b>（程序 C）。',C:'網址設定在「網路1.網址」，不在 result。',D:'「not found」是程序 C 取字典時的預設值，與 result 無關。'}});
+mc(12,{fig:figABC,stem:'程序 C「當 網路 1.取得文字」在甚麼時候執行？',opts:['用戶按下「按鈕 1」時','照相機拍攝完成時','Result 畫面開啟時','App 收到雲端伺服器傳回的回應時'],a:'D',why:'「網路1.<b>取得文字</b>」＝網路元件<b>收到伺服器的回應</b>時觸發，所以參數裏有回應代碼、回應內容。',wrong:{A:'按下按鈕 1 會觸發程序 A。',B:'拍攝完成會觸發程序 B。',C:'Result 畫面開啟是 Result 的初始化事件。'}});
+mc(13,{fig:figABC,stem:'如果伺服器傳回的 JSON 資料中<b>沒有</b> "emotions" 這個鍵，全域變數 emotion 的值會是甚麼？',opts:['空白文字','emotions','not found','程式停止運行'],a:'C',why:'「取得字典…中對應於鍵 “emotions” 的值，<b>如果沒找到則回傳</b> “not found”」。找不到鍵，就回傳預設值 <b>not found</b>。',wrong:{A:'已設定了預設值，所以不是空白。',B:'“emotions” 是要找的鍵名，不是值。',D:'正因為有「如果沒找到則回傳」，程式不會出錯停止。'}});
+const ctrQ=(n,o)=>mc(n,Object.assign({sim:'ctr',wide:true},o));
+ctrQ(14,{stem:'Ken 的計分 App：App 開啟後，「標籤 1」顯示甚麼？',opts:['0','標籤 1','沒有任何文字','1'],a:'A',why:'開啟時先「初始化全域變數 count 為 0」，然後「當 Screen1.<b>初始化</b>」把 count（0）放到標籤 1。',wrong:{B:'「標籤 1」只是元件名稱，初始化已改了它的文字。',C:'初始化事件已設定了文字。',D:'還未按過 +1。'}});
+ctrQ(15,{stem:'App 開啟後，用戶連續按「按鈕 1」三次，「標籤 1」顯示甚麼？',opts:['1','3','0','分數：3'],a:'B',why:'每按一次 count + 1：0 → 1 → 2 → <b>3</b>。按鈕 1 的程式只把 count <b>直接</b>放到標籤，沒有「分數：」。',wrong:{A:'按了三次，不是一次。',C:'按鈕 1 會改變 count。',D:'「分數：」只在按鈕 3 的程式出現。'}});
+ctrQ(16,{stem:'承上題，用戶再按「按鈕 3」一次，「標籤 1」顯示甚麼？',opts:['6','3','分數：3','分數：6'],a:'D',why:'按鈕 3：count = 3 × 2 = <b>6</b>，然後用合併文字顯示「<b>分數：</b>」+ 6。',wrong:{A:'漏了合併文字的「分數：」。',B:'未乘 2，也漏了「分數：」。',C:'未乘 2。'}});
+ctrQ(17,{stem:'承上題，用戶再按「按鈕 2」一次，「標籤 1」顯示甚麼？',opts:['0','分數：0','分數：6','沒有任何文字'],a:'C',why:'按鈕 2 只「設置 全域 count 為 0」，<b>沒有</b>「設 標籤1.文字」。變數變了，但<b>畫面沒有更新</b>，標籤仍顯示上一次的「分數：6」。',wrong:{A:'以為標籤會自動更新；變數改變不會自動改畫面。',B:'同上，而且按鈕 2 沒有合併「分數：」。',D:'按鈕 2 沒有清除標籤。'},trap:'<b>陷阱</b>：按鈕 2 只改了<b>變數</b>，沒有更新<b>標籤</b>！變數 count 現在其實是 0。'});
+ctrQ(18,{stem:'承上題，用戶再按「按鈕 1」一次，「標籤 1」顯示甚麼？',opts:['1','7','分數：1','分數：7'],a:'A',why:'上一題 count 已被設為 <b>0</b>（只是畫面沒顯示），所以 0 + 1 = <b>1</b>；按鈕 1 只顯示數字，沒有「分數：」。',wrong:{B:'以為 count 仍是 6，忘了按鈕 2 已把它設為 0。',C:'按鈕 1 沒有「分數：」。',D:'兩個錯誤都犯了。'}});
+const grQ=(n,o)=>mc(n,Object.assign({sim:'greet',wide:true},o));
+grQ(19,{stem:'Mary 的問候 App：用戶在 Screen1 輸入資料後按「按鈕 1」。Screen2 開啟後，「標籤 1」顯示甚麼？',opts:['Amy','你好，Amy','你好，name','你好，?'],a:'B',why:'Screen1 傳出字典 {"name": "Amy", "class": "3A"}。Screen2 取鍵 <b>"name"</b> → 找到 <b>Amy</b>，再合併「你好，」→「你好，Amy」。',wrong:{A:'漏了合併文字的「你好，」。',C:'"name" 是<b>鍵</b>，顯示的是它對應的<b>值</b>。',D:'"?" 只在找不到鍵時才出現；"name" 找得到。'}});
+grQ(20,{stem:'Screen2 開啟後，「標籤 2」顯示甚麼？',opts:['3A','班別','class','沒有資料'],a:'D',why:'Screen1 用的鍵是 <b>"class"</b>，Screen2 卻去找 <b>"班別"</b>。字典裏沒有 "班別" 這個鍵，於是回傳預設值「<b>沒有資料</b>」。',wrong:{A:'要用鍵 "class" 才取得 3A。',B:'"班別" 是要找的鍵名，不是值。',C:'"class" 是 Screen1 的鍵名，不是值。'},trap:'<b>陷阱</b>：兩個畫面的<b>鍵名不一致</b>（class ≠ 班別）。試按模擬器的「修正版」看看。'});
+grQ(21,{stem:'用戶在 Screen2 按下手機的返回鍵，會發生甚麼事？',opts:['開啟 Screen1','再次開啟 Screen2','「標籤 1」的文字被清除','沒有任何反應'],a:'A',why:'「當 Screen2.<b>按下返回</b>」之內是「開啟另一畫面 畫面名稱 “<b>Screen1</b>”」。',wrong:{B:'畫面名稱是 Screen1。',C:'程式沒有清除標籤。',D:'有事件處理返回鍵，所以有反應。'}});
+mc(22,{fig:()=>progResult,stem:'參考 AI 讀心術 Result 畫面的程式。「圖像 1」顯示的相片來自哪裏？',opts:['Result 畫面再次呼叫照相機拍下的相片','雲端伺服器傳回的 Base64 文字','Screen1 經「開啟其他畫面並傳值」傳來的字典中，鍵 "image" 的值','圖像 1 在元件屬性中預先設定的圖片'],a:'C',why:'Result 用「<b>取得初始值</b>」把 Screen1 傳來的字典存入 startValue，再取鍵 <b>"image"</b>。回看程序 C：鍵 "image" 的值是全域 result，即拍照得到的<b>圖像位址</b>。',wrong:{A:'Result 畫面沒有呼叫照相機。',B:'伺服器傳回的是 JSON 情緒結果，不是相片。',D:'程式在初始化時已經設定了圖片。'}});
+mc(23,{sim:'lv',simSet:'q23',wide:true,stem:'已知 emotionList 是 [ {"label": "Happy", "score": 0.75}, {"label": "Sad", "score": 0.25} ]。呼叫 updateListView 後，「清單顯示器 1」的<b>第二行</b>顯示甚麼？（計算結果以整數顯示）',opts:['Happy - 75%','Sad - 25%','Sad - 0.25%','Sad - 25'],a:'B',why:'第二個 item 是 <b>Sad</b>。合併文字四部分：label「Sad」＋「 - 」＋ score × 100 =「25」＋「%」→ <b>Sad - 25%</b>。',wrong:{A:'這是第一行。',C:'忘了 score × 100。',D:'漏了最後合併的「%」。'}});
+mc(24,{sim:'flow',wide:true,stem:'以下是 AI 讀心術 App 運作的部分步驟。正確的次序是？<br>(1) 呼叫 網路 1.執行 POST 文字請求，把相片資料傳送到雲端<br>(2) 照相機 1 拍下相片<br>(3) ImageBase64 把相片轉成 Base64 文字<br>(4) 當 網路 1.取得文字，解碼 JSON 並開啟 Result 畫面',opts:['(1) → (2) → (3) → (4)','(2) → (1) → (3) → (4)','(3) → (2) → (1) → (4)','(2) → (3) → (1) → (4)'],a:'D',why:'想像寄相片：先<b>拍照 (2)</b> → 把相片變成文字 <b>Base64 (3)</b> → <b>POST 寄出 (1)</b> → 收到回覆 <b>取得文字 (4)</b>。',wrong:{A:'未拍照，沒有相片可上傳。',B:'未轉成 Base64，相片不能放進「文字」請求。',C:'未拍照，沒有相片可轉換。'}});
+mc(25,{stem:'要把 Screen1 的資料傳到 Result 畫面並顯示出來，以下哪些說法正確？<br>(1) Screen1 可使用「開啟其他畫面並傳值」積木<br>(2) Result 可使用「取得初始值」積木接收資料<br>(3) Result 可直接用「取得 全域 result」讀取 Screen1 的全域變數 result',opts:['只有 (1)','(1) 和 (2)','(2) 和 (3)','(1)、(2) 和 (3)'],a:'B',why:'(1)(2) 是一對：一個「送」，一個「收」。(3) 錯：<b>全域變數只屬於它自己的畫面</b>，Result 看不到 Screen1 的變數，所以才要傳值。',wrong:{A:'漏了 (2)，沒有人接收資料。',C:'(3) 錯。',D:'(3) 錯。'},trap:'「全域」只是在<b>同一個畫面</b>內全域，不是整個 App 共用。'});
+
+/* ---------- 丙部 ---------- */
+const op=(n,o)=>Q.push(Object.assign({sec:'丙',type:'open'},{n},o));
+const libQ12=un=>lib([[E(`${dd('按鈕1')} .被點選`,''),un.includes(1)],[E(`${dd('按鈕2')} .被點選`,''),un.includes(2)],[E(`${dd('Screen1')} .初始化`,''),un.includes(3)],[SET('標籤1','文字',slot),un.includes(4)],[S('ct',`開啟另一畫面 畫面名稱 ${slot}`),un.includes(5)],[T('Hello'),un.includes(6)],[T('Bye'),un.includes(7)],[T('Screen2'),un.includes(8)]]);
+const helloPhones=`<div class="figrow"><div class="phone"><div class="bar">Screen1</div><div class="scr left"><span class="pbtn">打招呼</span><span class="pbtn">下一頁</span><span>（標籤1）</span></div></div><div style="align-self:center">按下「按鈕1」→</div><div class="phone"><div class="bar">Screen1</div><div class="scr left"><span class="pbtn">打招呼</span><span class="pbtn">下一頁</span><span>Hello</span></div></div><div style="align-self:center">按下「按鈕2」→</div><div class="phone"><div class="bar">Screen2</div><div class="scr"></div></div></div>`;
+op(1,{m:2,lv:'淺',one:true,stem:'試運用積木庫中的積木，為「問候 App」編寫程式：按下「按鈕 1」後，「標籤 1」顯示「Hello」。'+helloPhones,
+ body:()=>libQ12([2,3,5,7,8])+ans(E(`${dd('按鈕1')} .被點選`,SET('標籤1','文字',T('Hello')))),
+ why:'先問「<b>甚麼時候</b>？」→ 按下按鈕 1，所以用「當 按鈕1.被點選」；再問「<b>做甚麼</b>？」→ 改標籤 1 的文字，所以用「設 標籤1.文字 為」，接上 “Hello”。',
+ mark:['當 按鈕1.被點選 事件 <b>(1)</b>','設 標籤1.文字 為 “Hello” <b>(1)</b>'],trap:'不用的積木：按鈕2 事件、Screen1.初始化、開啟另一畫面（留給第 2 題）、“Bye”、“Screen2”。'});
+op(2,{m:2,lv:'淺',one:true,stem:'沿用第 1 題的積木庫編寫程式：按下「按鈕 2」後，開啟 Screen2 畫面。',
+ body:()=>libQ12([1,3,4,6,7])+ans(E(`${dd('按鈕2')} .被點選`,S('ct',`開啟另一畫面 畫面名稱 ${T('Screen2')}`))),
+ why:'甚麼時候？→ 按下<b>按鈕 2</b>。做甚麼？→ <b>開啟另一畫面</b>，畫面名稱填 “Screen2”。這裏不用傳資料，所以「開啟另一畫面」已足夠。',
+ mark:['當 按鈕2.被點選 事件 <b>(1)</b>','開啟另一畫面 畫面名稱 “Screen2” <b>(1)</b>'],trap:'畫面名稱要與畫面的名字<b>完全一樣</b>（Screen2，大小寫也要相同）。'});
+const MATCH=[['(i) 當 Screen1.初始化','B','畫面一開啟時'],['(ii) 當 按鈕 1.被點選','F','用戶按下畫面上的按鈕時'],['(iii) 當 照相機 1.拍攝完成','D','用戶拍好相片後'],['(iv) 當 網路 1.取得文字','C','收到雲端伺服器傳回的回應時'],['(v) 當 Screen1.按下返回','A','用戶按下手機的返回鍵時'],['(vi) 當 ImageBase641.AfterImageBase64','G','相片轉換成 Base64 文字後']];
+const RIGHT=['A. 用戶按下手機的返回鍵時','B. 畫面一開啟時','C. 收到雲端伺服器傳回的回應時','D. 用戶拍好相片後','E. 用戶在文字輸入盒輸入每一個字時','F. 用戶按下畫面上的按鈕時','G. 相片轉換成 Base64 文字後','H. 手機螢幕關閉時'];
+op(3,{m:6,lv:'中',one:true,stem:'把左欄的事件積木與右欄的觸發時機配對。每個字母最多使用一次，有部分字母不會用到。',
+ body:()=>`<table class="tbl match"><tr><th>事件積木</th><th>答案</th><th>觸發時機</th></tr>${RIGHT.map((r,i)=>`<tr><td>${MATCH[i]?MATCH[i][0]:''}</td><td>${MATCH[i]?`<span class="s1 fa big">${MATCH[i][1]}</span>`:''}</td><td>${r}</td></tr>`).join('')}</table>`,
+ why:'讀事件名稱就知道觸發時機：<b>初始化</b>＝開啟時；<b>被點選</b>＝按按鈕；<b>拍攝完成</b>＝拍好相片；<b>取得文字</b>＝收到伺服器回應；<b>按下返回</b>＝返回鍵；<b>AfterImageBase64</b>＝轉換成 Base64 之後（After＝之後）。',
+ mark:['每個正確配對 <b>(1)</b>，共 6 分'],trap:'E、H 是干擾項：本課沒有學過「輸入每一個字」或「螢幕關閉」的事件。'});
+op(4,{m:4,lv:'中',sim:'tom',stem:'Tom 為問候 App 寫了以下程式。用戶在「文字輸入盒 1」輸入 Tom，然後按下「按鈕 1」(Submit)。<br>(a) 「標籤 1」會顯示甚麼？(1 分)<br>(b) 指出程式的錯誤。(1 分)<br>(c) 說明如何修正，使「標籤 1」顯示「Hello Tom」。(2 分)',
+ body:()=>`<div class="box bans s1"><h3>參考答案</h3><p>(a) <b>Hello 文字輸入盒 1.文字</b></p><p>(b) 用了<b>文字積木</b> “文字輸入盒 1.文字”，把元件名稱當成普通文字。</p><p>(c) 刪除該文字積木；改用「文字輸入盒1」抽屜中的「<b>文字輸入盒1.文字</b>」積木，接到合併文字第二個插槽。</p></div>`,
+ why:'<b>紅色文字積木＝照字面顯示</b>，引號內寫甚麼就顯示甚麼；<b>綠色元件積木＝去拿裏面的內容</b>，即用戶打進去的字。所以要用元件積木。另外 “Hello ” 後面有<b>空格</b>，才會顯示「Hello Tom」而不是「HelloTom」。',
+ mark:['(a) Hello 文字輸入盒 1.文字 <b>(1)</b>','(b) 把元件名稱寫成文字積木 <b>(1)</b>','(c) 刪除文字積木 <b>(1)</b>；改用「文字輸入盒1.文字」積木 <b>(1)</b>']});
+op(5,{m:4,lv:'中',sim:'flow',stem:'參考 AI 讀心術「Upload」按鈕（按鈕 2）的程式，按次序描述用戶按下「按鈕 2」後，App 所做的四件事。',
+ fig:()=>progUpload,
+ body:()=>`<div class="box bans s1"><h3>參考答案</h3><p>① 顯示標題為「Uploading」的進度對話框（設 isLoading 為真）。</p><p>② 設定網路 1 的網址，即 AI 伺服器 (API) 的地址。</p><p>③ 設定請求標頭：Content-Type、Connection、api_debug_token。</p><p>④ 以 POST 傳送「image=」+ 相片的 Base64 文字（全域 byte）。</p></div>`,
+ why:'積木由<b>上至下</b>順序執行，照着積木逐塊描述即可。對應寄包裹：① 告訴用戶「寄緊」→ ② 寫收件地址 → ③ 貼貼紙 → ④ 寄出包裹。',
+ mark:['每項 <b>(1)</b>，共 4 分','次序錯誤，最多得 <b>2 分</b>']});
+op(6,{m:4,lv:'中',fig:()=>figRes,stem:'參考 AI 讀心術 Result 畫面的版面和元件清單。<br>(a) 為甚麼要把「清單顯示器 1」放在「垂直捲動配置 1」之內？(2 分)<br>(b) AI 讀心術 App 把相片傳到雲端伺服器分析，而不是在手機內分析。試寫出兩個原因。(2 分)',
+ body:()=>`<div class="box bans s1"><h3>參考答案</h3><p>(a) 情緒結果有很多項，超出手機畫面的高度；放在垂直捲動配置內，用戶可上下捲動查看全部結果。</p><p>(b) ① AI 模型龐大，手機毋須下載，節省儲存空間；② 雲端伺服器算力強，運算更快，亦減少手機耗電及發熱。</p></div>`,
+ why:'(a) 要答<b>兩層</b>：問題（結果太多，超出畫面）＋ 解決（可以捲動）。(b) 想想手機的限制：<b>儲存空間</b>、<b>運算能力</b>、<b>電量</b>、<b>發熱</b>；雲端正好補足這些。',
+ mark:['(a) 結果多、超出畫面 <b>(1)</b>；可上下捲動查看 <b>(1)</b>','(b) 任兩項各 <b>(1)</b>：模型大毋須下載／算力強運算快／省電少發熱／模型在雲端易更新']});
+op(7,{m:4,lv:'深',sim:'add',stem:'試運用積木庫中的積木，編寫一個「加法計算機」的程式。用戶在「文字輸入盒 1」和「文字輸入盒 2」輸入兩個數字，按下「按鈕 1」後，「標籤 1」顯示「答案：」及兩個數字的和。',
+ body:()=>lib([[E(`${dd('按鈕1')} .被點選`,''),0],[E(`${dd('Screen1')} .初始化`,''),1],[SET('標籤1','文字',slot),0],[V('tx',`合併文字 ${C(slot,slot)}`),0],[T('答案：'),0],[V('mt',`${slot} + ${slot}`),0],[V('mt',`${slot} × ${slot}`),1],[CG('文字輸入盒1','文字'),0],[CG('文字輸入盒2','文字'),0]])
+  +ans(E(`${dd('按鈕1')} .被點選`,SET('標籤1','文字',J(T('答案：'),V('mt',`${CG('文字輸入盒1','文字')} + ${CG('文字輸入盒2','文字')}`))))),
+ why:'先用 <b>+ 積木</b>把兩個數字<b>加起來</b>（12 + 30 = 42），再用<b>合併文字</b>把「答案：」和結果<b>接起來</b>。次序不能倒轉：如果把兩個文字輸入盒直接放進合併文字，只會把字接在一起，得到「1230」。試按右邊的模擬器比較。',
+ mark:['被點選事件及設標籤1.文字 <b>(1)</b>','合併文字 + “答案：” <b>(1)</b>','+ 積木 <b>(1)</b>','兩個文字輸入盒.文字放入 + 積木 <b>(1)</b>'],trap:'不用：當 Screen1.初始化、× 積木。「合併文字」是<b>接字</b>，「+」才是<b>相加</b>。'});
+op(8,{m:7,lv:'深',one:true,stem:'試運用積木庫中的積木，為「拍照 App」編寫程式：<br>(i) App 開啟時，「圖像 1」隱藏起來，不會顯示。<br>(ii) 用戶按下「按鈕 1」後，App 先要求使用照相機的權限，然後開啟照相機拍照。<br>(iii) 拍照完成後，「圖像 1」顯示剛拍下的相片，並且變為可見。',
+ body:()=>`<div class="qg"><div>${lib([[E(`${dd('Screen1')} .初始化`,''),0],[E(`${dd('按鈕1')} .被點選`,''),0],[E(`${dd('照相機1')} .拍攝完成 ${pm('圖像位址')}`,''),0],[SET('圖像1','可見性',slot),0],[SET('圖像1','可見性',slot),0],[SET('圖像1','圖片',slot),0],[V('lg',dd('真')),0],[V('lg',dd('假')),0],[G('圖像位址'),0],[S('cm',C(`呼叫 ${dd('Screen1')} .要求允許權限`,`權限名稱 ${slot}`)),0],[V('cg','權限 '+dd('照相機')),0],[S('cm',`呼叫 ${dd('照相機1')} .拍照`),0],[S('cm',C(`呼叫 ${dd('網路1')} .執行POST文字請求`,`文字 ${slot}`)),1],[SET('標籤1','文字',slot),1]])}</div><div>${ans(E(`${dd('Screen1')} .初始化`,SET('圖像1','可見性',V('lg',dd('假')))),E(`${dd('按鈕1')} .被點選`,S('cm',C(`呼叫 ${dd('Screen1')} .要求允許權限`,`權限名稱 ${V('cg','權限 '+dd('照相機'))}`))+S('cm',`呼叫 ${dd('照相機1')} .拍照`)),E(`${dd('照相機1')} .拍攝完成 ${pm('圖像位址')}`,SET('圖像1','圖片',G('圖像位址'))+SET('圖像1','可見性',V('lg',dd('真')))))}</div></div>`,
+ why:'三個要求剛好對應<b>三個事件</b>：(i) 開啟時 → <b>初始化</b>；(ii) 按按鈕 → <b>被點選</b>；(iii) 拍好相片 → <b>拍攝完成</b>。拍攝完成事件自帶參數「圖像位址」，用「取得 圖像位址」放進圖像1.圖片。',
+ mark:['初始化設 圖像1.可見性 為 假 <b>(1)</b>','要求允許權限 <b>(1)</b>','權限 照相機 <b>(1)</b>','之後才拍照 <b>(1)</b>','拍攝完成事件 <b>(1)</b>','圖片 = 取得 圖像位址 <b>(1)</b>','可見性 為 真 <b>(1)</b>'],trap:'不用：網路1.執行POST文字請求（不用上傳）、設 標籤1.文字。次序：<b>先權限，後拍照</b>。'});
+op(9,{m:7,lv:'深',sim:'lv',simSet:'c9',simStage:'s2',stem:'全域變數 emotionList 已存有：[ {"label": "Happy", "score": 0.5}, {"label": "Surprise", "score": 0.25}, {"label": "Sad", "score": 0.25} ]。試完成程序 updateListView：把每一種情緒以「情緒名稱 - 百分比%」的格式加入一個區域清單，最後顯示在「清單顯示器 1」。',
+ body:()=>lib([[BK('pc',`定義程序 ${dd('updateListView')}`,'執行',''),0],[BK('vr',`初始化區域變數 ${dd('listForShowingData')} 為 ${slot}`,'作用範圍',''),0],[V('ls','建立空清單'),0],[BK('ct',`對於任意 ${dd('item')} 清單 ${slot}`,'執行',''),0],[G('全域 emotionList'),0],[S('ls',C(`增加清單項目 清單 ${slot}`,`項目 ${slot}`)),0],[G('listForShowingData'),0],[G('listForShowingData'),0],[V('tx',`合併文字 ${C(slot,slot,slot,slot)}`),0],[DL(slot,slot,T('not found')),0],[DL(slot,slot,T('not found')),0],[G('item'),0],[G('item'),0],[T('label'),0],[T('score'),0],[T(' - '),0],[T('%'),0],[V('mt',`${slot} × ${slot}`),0],[N(100),0],[SET('清單顯示器1','元素',slot),0],[V('dc','建立空的字典'),1],[SET('標籤1','文字',slot),1]])+`<div class="s1"><div class="libt">參考答案</div>${progLV}</div>`,
+ why:'三步：① 準備一個<b>空清單</b>（初始化區域變數 為 建立空清單）；② 用<b>對於任意 item</b> 逐個情緒處理，把「label - score×100%」<b>加入</b>清單；③ 迴圈完成後，把整個清單設為<b>清單顯示器1.元素</b>。',
+ mark:['區域變數 = 建立空清單 <b>(1)</b>','對於任意 item 清單 取得 全域 emotionList <b>(1)</b>','增加清單項目到區域清單 <b>(1)</b>','合併文字取 label 及 “ - ” <b>(1)</b>','score × 100 <b>(1)</b>','接上 “%” <b>(1)</b>','設 清單顯示器1.元素 為 區域清單 <b>(1)</b>'],trap:'「設 清單顯示器1.元素」要放在迴圈<b>之後</b>，但仍在區域變數的<b>作用範圍之內</b>；放在作用範圍外就取不到 listForShowingData。不用：建立空的字典、設 標籤1.文字。'});
+
+/* ---------- 丁部 ---------- */
+const dq=(n,o)=>Q.push(Object.assign({sec:'丁',n,lv:'淺',type:'open',art:true},o));
+dq('a',{m:2,hl:['a1','a2'],stem:'(a) 根據文章，警方指人臉識別功能有哪兩種用法？(2 分)',body:()=>`<div class="box bans s1"><h3>參考答案</h3><p>① <b>回溯搜尋</b>：輸入疑犯面部特徵，在片段中追查行蹤。</p><p>② <b>實時追蹤</b>：輸入失蹤者相片，當事人出現時即時提示。</p></div>`,why:'答案就在第三段「人臉識別有兩種用法」之後（已在文章中標示）。寫出名稱再簡單說明做法。',mark:['回溯搜尋 <b>(1)</b>','實時追蹤 <b>(1)</b>']});
+dq('b',{m:3,hl:['b1','b2','b3','b4','b5','b6'],stem:'(b) 根據文章，警方提出了哪些措施來保障市民的私隱或數據安全？試列出三項。(3 分)',body:()=>`<div class="box bans s1"><h3>參考答案（任三項）</h3><p>只作法定用途／只拍攝公眾地方／調閱片段前須通過內部審批／參考私隱專員公署意見／一般片段 30 日內自動刪除／使用專用光纖網絡／商場鏡頭須經防火牆才可接入。</p></div>`,why:'第四段「私隱方面」開始全是措施（已標示）。注意「180 日」和「市民關注」<b>不是</b>保障措施，而是憂慮。',mark:['任三項，每項 <b>(1)</b>']});
+dq('c',{m:3,hl:['e2'],stem:'(c) 在「AI 讀心術」課堂中，我們知道人臉是「不可更換的生物特徵」。試解釋為甚麼人臉特徵數據外洩，會比密碼外洩更嚴重。(3 分)',body:()=>`<div class="box bans s1"><h3>參考答案</h3><p>密碼外洩後可以隨時更改；人臉是天生的生物特徵，不能更換；一旦外洩可被長期用來冒認身分或製作深偽，影響一生。</p></div>`,why:'用「<b>比較</b>」結構作答：密碼 → 可以改；人臉 → 改不了 → 所以後果是<b>長期</b>的。三分對應三個重點。',mark:['密碼可更改 <b>(1)</b>','人臉不能更換 <b>(1)</b>','外洩可被長期冒認、深偽或追蹤 <b>(1)</b>']});
+dq('d',{m:3,hl:[],stem:'(d) 假如你是「AI 讀心術」App 的開發者，App 需要把用戶的臉部相片傳送到雲端伺服器分析。試根據課堂所學，提出三項保障用戶私隱的做法。(3 分)',body:()=>`<div class="box bans s1"><h3>參考答案（任三項）</h3><p>使用 HTTPS 加密傳輸／先要求照相機權限並說明用途，取得同意才上傳／分析完成後刪除相片／保護 api_debug_token／數據不作他用。</p></div>`,why:'沿着相片的旅程想：<b>拍照前</b>（取得同意）→ <b>傳送中</b>（HTTPS 加密）→ <b>到達後</b>（分析完刪除、不作他用）→ <b>通行證</b>（保護 token）。',mark:['任三項，每項 <b>(1)</b>']});
+dq('e',{m:4,hl:['s1','e2','e3'],sim:'scale',stem:'(e) 你是否支持在商場等公眾地方廣泛使用 AI 人臉識別？試從「公共安全」和「個人私隱」兩方面作出評鑑，並說明你的立場。(4 分)',body:()=>`<div class="box bans s1"><h3>4 分答案結構</h3><p>① <b>立場</b>：我有條件地支持／支持／反對……</p><p>② <b>公共安全</b>：可更快尋回失蹤長者、協助破案。</p><p>③ <b>個人私隱</b>：人臉數據保存約 180 日，有被濫用或外洩風險。</p><p>④ <b>結論</b>：權衡兩者，例如須嚴格審批、限期刪除及獨立監察。</p></div>`,why:'<b>支持或反對均可得分</b>，重點是：有立場、<b>兩方面</b>都要談、最後有權衡的結論。只寫一面最多 2–3 分。',mark:['立場清晰 <b>(1)</b>','公共安全論點 <b>(1)</b>','個人私隱論點 <b>(1)</b>','權衡或提出條件 <b>(1)</b>']});
+
+/* ---------- 模擬器 ---------- */
+const SIM={};
+const ctr={count:0,label:'0',hot:'c-init',msg:'App 開啟：初始化全域變數 count 為 0 → 當 Screen1.初始化',call:'',timer:null};
+const CSTEPS=[['open',14],['b1'],['b1'],['b1',15],['b3',16],['b2',17],['b1',18]];
+const CANS={14:'0',15:'3',16:'分數：6',17:'分數：6',18:'1'};
+const ctrDo=a=>{const s=ctr;if(a==='open'){s.count=0;s.label='0';s.hot='c-init';s.msg='App 開啟：count = 0，初始化事件把 0 放到標籤1'}
+ else if(a==='b1'){s.count++;s.label=String(s.count);s.hot='c-b1';s.msg='按「+1」：count + 1，再設 標籤1.文字'}
+ else if(a==='b2'){s.count=0;s.hot='c-b2';s.msg='按「重設」：只把 count 設為 0 —— 標籤沒有更新！'}
+ else if(a==='b3'){s.count*=2;s.label='分數：'+s.count;s.hot='c-b3';s.msg='按「×2」：count × 2，再合併「分數：」'}};
+SIM.ctr=()=>`<div class="simt">Ken 的計分 App（可以按！）</div><div class="figrow"><div class="phone"><div class="bar">Screen1</div><div class="scr"><div class="big" style="font-size:1rem">${esc(ctr.label)}</div><div style="display:flex;gap:.25rem"><button class="pbtn big" data-act="ctr:b1">+1</button><button class="pbtn big" data-act="ctr:b2">重設</button><button class="pbtn big" data-act="ctr:b3">×2</button></div></div></div><div class="side"><div class="vars">count = ${ctr.count}<br>標籤1.文字 = ${esc(ctr.label)}</div><div class="log">${ctr.msg}</div><div class="call">${ctr.call}</div><div class="ctl"><button data-act="ctr:auto">▶ 按題目步驟自動播放</button><button data-act="ctr:to">跳到本題狀態</button><button data-act="ctr:open">重新開啟 App</button></div></div></div>${progCtr}`;
+const ctrTo=n=>{const end=CSTEPS.findIndex(x=>x[1]===n);CSTEPS.slice(0,end+1).forEach(x=>ctrDo(x[0]));ctr.call=`第 ${n} 題：標籤 1 顯示「${CANS[n]}」`};
+const ctrAuto=()=>{clearInterval(ctr.timer);let i=0;const tick=()=>{if(i>=CSTEPS.length){clearInterval(ctr.timer);return}const [a,n]=CSTEPS[i++];ctrDo(a);ctr.call=n?`第 ${n} 題：標籤 1 顯示「${CANS[n]}」`:`（繼續按「${a==='b1'?'+1':a}」……）`;paintSims()};tick();ctr.timer=setInterval(tick,1600)};
+
+const gr={scr:1,name:'Amy',cls:'3A',fix:false,dict:null,l1:'標籤1文字',l2:'標籤2文字',hot:'',msg:'在 Screen1 輸入資料，然後按「下一頁」。'};
+SIM.greet=()=>`<div class="simt">Mary 的問候 App（可以按！）</div><div class="figrow">${gr.scr===1?`<div class="phone"><div class="bar">Screen1</div><div class="scr left"><input class="pin" data-in="gname" value="${esc(gr.name)}" aria-label="文字輸入盒1"><input class="pin" data-in="gcls" value="${esc(gr.cls)}" aria-label="文字輸入盒2"><button class="pbtn big" data-act="gr:next">下一頁</button></div></div>`:`<div class="phone"><div class="bar">Screen2</div><div class="scr left"><div><b>標籤1：</b>${esc(gr.l1)}</div><div><b>標籤2：</b>${esc(gr.l2)}</div><button class="pbtn big" data-act="gr:back">◁ 返回鍵</button></div></div>`}<div class="side"><div class="vars">傳過去的字典：<br>${gr.dict?esc(JSON.stringify(gr.dict)):'（未傳）'}<br>Screen2 找的鍵：${gr.fix?'"class"':'"班別"'}</div><div class="log">${gr.msg}</div><div class="ctl"><button data-act="gr:fix" class="${gr.fix?'on':''}">${gr.fix?'✔ 修正版（鍵 = class）':'修正版：把 "班別" 改為 "class"'}</button><button data-act="gr:reset">重設</button></div></div></div>${progGreet(gr.fix)}`;
+
+const LVSETS={q23:[{label:'Happy',score:0.75},{label:'Sad',score:0.25}],c9:[{label:'Happy',score:0.5},{label:'Surprise',score:0.25},{label:'Sad',score:0.25}]};
+const lv={set:'q23',p:0,rows:[],shown:false,hot:'',msg:'按「下一步」開始執行 updateListView。'};
+const lvReset=s=>{Object.assign(lv,{set:s||lv.set,p:0,rows:[],shown:false,hot:'',msg:'按「下一步」開始執行 updateListView。'})};
+const lvStep=()=>{const d=LVSETS[lv.set];if(lv.p===0){lv.hot='u-init';lv.msg='初始化區域變數 listForShowingData 為 建立空清單 → []'}
+ else if(lv.p<=d.length){const it=d[lv.p-1],pc=Math.round(it.score*100);const str=`${it.label} - ${pc}%`;lv.rows.push({i:lv.p,label:it.label,score:it.score,pc,str});lv.hot='u-add';lv.msg=`第 ${lv.p} 個 item：${it.label} ＋ “ - ” ＋ ${it.score} × 100 = ${pc} ＋ “%” → 「${str}」，加入清單`}
+ else if(lv.p===d.length+1){lv.shown=true;lv.hot='u-set';lv.msg='迴圈完成：設 清單顯示器1.元素 為 listForShowingData，結果顯示在畫面上'}
+ else return;lv.p++};
+SIM.lv=()=>{const d=LVSETS[lv.set];return `<div class="simt">updateListView 逐步執行</div><div class="figrow"><div class="phone"><div class="bar">Result</div><div class="scr"><div>Your emotion result:</div><div class="lvw">${lv.shown?lv.rows.map(r=>`<div>${esc(r.str)}</div>`).join(''):'<div style="color:#888">（清單顯示器1 未有元素）</div>'}</div></div></div><div class="side"><div class="vars" style="font-size:.7rem">emotionList = ${esc(JSON.stringify(d))}<br>listForShowingData = ${lv.p>0?esc(JSON.stringify(lv.rows.map(r=>r.str))):'（未建立）'}</div><table class="tbl"><tr><th>item</th><th>label</th><th>score × 100</th><th>合併結果</th></tr>${lv.rows.map(r=>`<tr><td>第 ${r.i} 個</td><td>${r.label}</td><td>${r.score} × 100 = ${r.pc}</td><td><b>${esc(r.str)}</b></td></tr>`).join('')}</table><div class="log">${lv.msg}</div><div class="ctl"><button data-act="lv:step">下一步 ▶</button><button data-act="lv:reset">重來</button><button data-act="lv:q23" class="${lv.set==='q23'?'on':''}">乙部 Q23 資料</button><button data-act="lv:c9" class="${lv.set==='c9'?'on':''}">丙部 Q9 資料</button></div></div></div>${progLV}`};
+
+const FLOW=[['(2) 照相機1 拍下相片','當 照相機1.拍攝完成，得到相片的圖像位址。'],['(3) ImageBase64 轉成 Base64','相片（二進位資料）被翻譯成一長串文字，存入全域 byte。'],['(1) 網路1.執行POST文字請求','帶着請求標頭（Content-Type、Connection、api_debug_token），把 "image=" + Base64 寄出。'],['雲端伺服器 AI 分析','AI 模型在雲端判斷相片中的情緒；手機不用運算。'],['伺服器回應：200 + JSON','回應代碼 200（成功），回應內容是 JSON，例如 {"emotions":[{"label":"Happy","score":0.75},…]}'],['(4) 當 網路1.取得文字','收到回應 → 解碼 JSON 為字典 → 關閉進度對話框。'],['開啟其他畫面並傳值','把字典 {emotion, image} 傳給 Result 畫面。'],['Result 畫面','取得初始值 → 圖像1 顯示相片、清單顯示器1 顯示情緒結果。']];
+const fl={i:0};
+SIM.flow=()=>`<div class="simt">AI 讀心術 App 運作流程</div><div class="flow">${FLOW.map(([t],k)=>`${k?'<span class="ar">→</span>':''}<div class="nd ${k===fl.i?'now':k<fl.i?'past':''}">${k===fl.i?'▶ ':''}${t}</div>`).join('')}</div><div class="log" style="margin-top:.4rem">步驟 ${fl.i+1}／${FLOW.length}：${FLOW[fl.i][1]}</div><div class="ctl" style="margin-top:.3rem"><button data-act="fl:prev">◀ 上一步</button><button data-act="fl:next">下一步 ▶</button><button data-act="fl:reset">重來</button></div>`;
+
+const hp={url:true,tok:true,code:null};
+const CODES={200:'200 OK：成功，伺服器傳回分析結果。',401:'401 Unauthorized（未授權）：通行證 api_debug_token 錯誤，伺服器不讓你進去。',404:'404 Not Found（找不到）：網址錯誤，伺服器找不到這個地址，根本未檢查通行證。',500:'500 Internal Server Error：伺服器自己出錯（與用戶設定無關）。'};
+SIM.http=()=>`<div class="simt">狀態碼小實驗</div><div class="ctl"><button data-act="hp:url" class="${hp.url?'on':''}">網址：${hp.url?'✔ 正確':'✘ 拼錯'}</button><button data-act="hp:tok" class="${hp.tok?'on':''}">api_debug_token：${hp.tok?'✔ 正確':'✘ 打錯'}</button><button data-act="hp:go">⬆ Upload</button></div><div class="call" style="margin-top:.4rem">${hp.code?`伺服器回應代碼：${hp.code}<br><span style="font-weight:400;font-size:.8rem">${CODES[hp.code]}</span>`:''}</div><table class="tbl" style="margin-top:.4rem">${Object.entries(CODES).map(([k,v])=>`<tr><th>${k}</th><td>${v.split('：')[1]}</td></tr>`).join('')}</table>`;
+
+const tm={name:'Tom',fix:false,out:'標籤1文字'};
+SIM.tom=()=>`<div class="simt">Tom 的程式（可以按！）</div><div class="figrow"><div class="phone"><div class="bar">Screen1</div><div class="scr left"><input class="pin" data-in="tname" value="${esc(tm.name)}" aria-label="文字輸入盒1"><button class="pbtn big" data-act="tm:go">Submit</button><div><b>標籤1：</b>${esc(tm.out)}</div></div></div><div class="side"><div class="ctl"><button data-act="tm:fix" class="${tm.fix?'on':''}">${tm.fix?'✔ 修正版':'切換到修正版'}</button></div>${PR(tm.fix?'修正版（元件積木）':'Tom 的原本程式（文字積木）',E(`${dd('按鈕1')} .被點選`,SET('標籤1','文字',J(T('Hello '),tm.fix?CG('文字輸入盒1','文字'):T('文字輸入盒 1.文字')))))}</div></div>`;
+
+const ad={a:'12',b:'30',out:'答案：'};
+SIM.add=()=>`<div class="simt">合併文字 vs + 積木</div><div class="figrow"><div class="phone"><div class="bar">Screen1</div><div class="scr left"><input class="pin" data-in="aa" value="${esc(ad.a)}" aria-label="文字輸入盒1"><input class="pin" data-in="ab" value="${esc(ad.b)}" aria-label="文字輸入盒2"><div><b>標籤1：</b>${esc(ad.out)}</div></div></div><div class="side"><div class="ctl"><button data-act="ad:plus">✔ 先 + 再合併文字</button><button data-act="ad:join">✘ 直接合併文字</button></div><div class="log">「+」把數字<b>相加</b>；「合併文字」只把字<b>接在一起</b>。</div></div></div>`;
+
+const SAFE=['可更快尋回失蹤長者（如認知障礙症長者）','協助警方偵測及追查罪案','鏡頭覆蓋港鐵、機場等人多地方，有阻嚇作用'];
+const PRIV=['人臉特徵數據保存約 180 日，時間長','人臉不能更換，外洩後影響一生','接入更多鏡頭，增加網絡攻擊風險','市民在商場被持續識別，感到被監視'];
+const sc={L:[],R:[]};
+SIM.scale=()=>{const d=sc.R.length-sc.L.length,ang=Math.max(-18,Math.min(18,d*6));const verdict=d>0?'現在較重：個人私隱':d<0?'現在較重：公共安全':'兩邊平衡';return `<div class="simt">評鑑天秤：按論點放上天秤</div><div class="scale"><div class="beam" style="transform:rotate(${ang}deg)"></div><div class="pan l" style="transform:translateY(${-ang*1.2}px)"><b>公共安全</b>${sc.L.map(i=>`<div>${SAFE[i]}</div>`).join('')}</div><div class="pan r" style="transform:translateY(${ang*1.2}px)"><b>個人私隱</b>${sc.R.map(i=>`<div>${PRIV[i]}</div>`).join('')}</div></div><div class="call">${verdict}（公共安全 ${sc.L.length} 點 ／ 個人私隱 ${sc.R.length} 點）</div><div class="args" style="margin-top:.4rem"><div>${SAFE.map((t,i)=>`<button data-act="sc:L${i}" class="${sc.L.includes(i)?'used':''}">＋ ${t}</button>`).join('')}</div><div>${PRIV.map((t,i)=>`<button data-act="sc:R${i}" class="${sc.R.includes(i)?'used':''}">＋ ${t}</button>`).join('')}</div></div><div class="ctl"><button data-act="sc:reset">清空天秤</button></div>`};
+
+/* ---------- 狀態、導覽 ---------- */
+const PAGES=[{kind:'home',id:'home'},...Q.map(q=>Object.assign(q,{id:q.sec+q.n})),{kind:'sum',id:'sum'}];
+let cur=0,stage=0,onlyFlag=false;
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let done=new Set(ls.get('cs3-done')),flags=new Set(ls.get('cs3-flag'));
+const quick=q=>q.type==='fill'||q.type==='tf';
+const maxStage=q=>!q.sec?0:quick(q)?((q.wrong&&q.wrong.length)||q.trap?2:1):(q.wrong&&Object.keys(q.wrong).length)||q.trap||q.mark||(q.type==='fill'&&q.wrong&&q.wrong.length)?3:2;
+const LVL={'淺':'〔淺〕','中':'〔中〕','深':'〔深〕'};
+const secName={'甲':'甲部 填充及是非','乙':'乙部 選擇題','丙':'丙部 問答及編程','丁':'丁部 時事閱讀'};
+
+function navHTML(){let h=`<button class="pg ${cur===0?'cur':''}" data-go="0">🏠 首頁</button><button class="pg ${cur===PAGES.length-1?'cur':''}" data-go="${PAGES.length-1}">📋 答案總表</button>`;
+ for(const s of ['甲','乙','丙','丁']){h+=`<h4>${secName[s]}</h4><div class="grid">`;PAGES.forEach((p,i)=>{if(p.sec===s)h+=`<button class="q ${i===cur?'cur':''} ${done.has(p.id)?'done':''} ${flags.has(p.id)?'flag':''} ${onlyFlag&&!flags.has(p.id)?'hide':''}" data-go="${i}" aria-label="${s}部第${p.n}題">${p.n}</button>`});h+='</div>'}
+ return h+`<p class="hint" style="text-align:left">✓ 已講解　⚠ 全班易錯</p>`}
+
+function wrongHTML(q){if(q.type==='mc')return `<div class="box bwrong s3"><h3>錯誤選項分析</h3><ul>${Object.entries(q.wrong).map(([k,v])=>`<li><b>${k}：</b>${v}</li>`).join('')}</ul></div>`;
+ if(q.type==='fill'&&q.wrong.length)return `<div class="box bwrong s3"><h3>其他字詞為甚麼不對？</h3><ul>${q.wrong.map(v=>`<li>${v}</li>`).join('')}</ul></div>`;return ''}
+function cardHTML(q){
+ const head=`<div class="chead"><h2>${secName[q.sec].slice(0,2)} 第 ${q.n} 題</h2><span class="tag">${q.m} 分</span><span class="tag lv">${LVL[q.lv]}</span><button class="flagbtn ${flags.has(q.id)?'on':''}" data-act="flag">⚠ ${flags.has(q.id)?'已標記易錯':'標記全班易錯'}</button></div>`;
+ let main='',fig='';
+ if(q.type==='fill'){const parts=q.stem.split('＿');main=`<div class="bank">${BANK.map(w=>`<span class="${w===q.a?'hit':''} ${UNUSED.includes(w)&&q.n===12?'nu':''}">${w}</span>`).join('')}</div><div class="stem">${q.n}. ${parts[0]}<span class="blank"><span class="s1 fa">${q.a}</span></span>${parts[1]}</div>`}
+ else if(q.type==='tf'){main=`<div class="stem">${q.n}. ${q.stem}　( <span class="blank" style="min-width:2em"><span class="s1 fa big">${q.a}</span></span> )</div>`}
+ else if(q.type==='mc'){main=`<div class="stem">${q.n}. ${q.stem}</div><ol class="opts">${q.opts.map((o,i)=>{const L='ABCD'[i];return `<li class="${L===q.a?'ok':''}"><span class="L">${L}.</span><span>${o}</span>${L===q.a?'<span class="tick s1">✔ 正確</span>':''}</li>`}).join('')}</ol>`}
+ else{main=`<div class="stem">${q.stem}</div>${q.body?q.body():''}`}
+ const ansBox=q.type==='mc'?`<div class="box bans s1"><strong>答案：${q.a}</strong>　${q.opts['ABCD'.indexOf(q.a)]}</div>`:q.type==='tf'?`<div class="box bans s1"><strong>答案：${q.a}（${q.a==='T'?'正確':'錯誤'}）</strong></div>`:q.type==='fill'?`<div class="box bans s1"><strong>答案：${q.a}</strong></div>`:'';
+ const why=`<div class="box bwhy s2"><h3>為甚麼？</h3><p>${q.why}</p></div>`;
+ const more=wrongHTML(q)+(q.trap?`<div class="box btrap s3"><h3>⚠ 易錯提示</h3><p>${q.trap}</p></div>`:'')+(q.mark?`<div class="box bmark s3"><h3>評分要點</h3><ul>${q.mark.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'');
+ let reveal=ansBox+why+more;
+ if(quick(q))reveal=ansBox+why.replace('s2','s1')+more.replace(/ s3"/g,' s2"');
+ if(q.art)fig=article(q.hl);
+ else if(q.sim&&q.wide)fig=`<div class="sim" data-sim="${q.sim}"></div>`;
+ else if(q.fig)fig=`${q.figS1?`<div class="r-no">${q.fig()}</div>`:q.fig()}`;
+ let right=main+reveal;
+ if(q.sim&&!q.wide)right+=`<div class="sim ${q.simStage||''}" data-sim="${q.sim}" style="margin-top:.8rem"></div>`;
+ if(q.figS1)fig=`<div class="s0only">${q.fig()}</div><div class="s1">${q.figS1()}</div>`;
+ const body=q.one&&!fig?`<div>${right}</div>`:`<div class="qg${fig?'':' one'}">${fig?`<div>${fig}</div>`:''}<div>${right}</div></div>`;
+ return `<div class="card r${stage}" id="card">${head}${body}<div class="navbtns"><button data-act="prev">◀ 上一題</button><button class="pri" data-act="reveal">${stage<maxStage(q)?(quick(PAGES[cur])?['揭示答案及解釋','其他字詞／易錯']:['揭示答案','為甚麼？','更多分析'])[stage]+'（空格）':'下一題 ▶'}</button><button data-act="next">下一題 ▶</button></div><p class="hint">→ / ← 轉題　空格／Enter 逐步揭示　R 重設　A 全部顯示　F 全螢幕</p></div>`}
+
+function homeHTML(){const n={'淺':39,'中':43,'深':18};return `<div class="card home r0"><h1>中三電腦科 第一學期考試<br>對答案及講解</h1><p class="meta">瑪利諾中學 2026–2027 年度 · F.3/CL/T61 · 時限 60 分鐘 · 總分 100 分 · 課題：AI 讀心術（App Inventor）</p><div class="stats">${[['甲部 填充及是非',20],['乙部 選擇題',25],['丙部 問答及編程',40],['丁部 時事閱讀',15]].map(([t,m])=>`<div class="stat">${t}<b>${m} 分</b></div>`).join('')}</div><h3>深淺程度分佈</h3>${Object.entries(n).map(([k,v],i)=>`<div class="barrow"><span>${k}</span><div class="bar ${['','m','d'][i]}" style="width:${v*1.2}%"></div><span>${v} 分</span></div>`).join('')}<h3 style="margin-top:1rem">操作方法</h3><div class="keys"><span><kbd>→</kbd> <kbd>←</kbd></span><span>下一題／上一題</span><span><kbd>空格</kbd> <kbd>Enter</kbd></span><span>逐步揭示：答案 → 為甚麼 → 錯誤選項分析／評分要點</span><span><kbd>R</kbd></span><span>重設本題</span><span><kbd>A</kbd></span><span>一次過顯示全部</span><span><kbd>F</kbd></span><span>全螢幕</span></div><div class="navbtns"><button class="pri" data-go="1">開始講解 ▶</button><button data-go="${PAGES.length-1}">📋 答案總表</button><button data-act="clear">清除講解進度</button></div></div>`}
+
+function sumHTML(){const g=s=>`<div class="sumg">${Q.filter(q=>q.sec===s).map(q=>`<div><b>${q.n}</b>${q.a}</div>`).join('')}</div>`;
+ return `<div class="card r3"><div class="chead"><h2>📋 答案總表</h2></div><h3 class="sumh">甲部（20 分，每題 1 分）</h3>${g('甲')}<h3 class="sumh">乙部（25 分，每題 1 分）</h3>${g('乙')}<h3 class="sumh">丙部（40 分）</h3><ol class="summark">${Q.filter(q=>q.sec==='丙').map(q=>`<li>(${q.m} 分) ${q.mark.join('；')}</li>`).join('')}</ol><p class="summark">第 3 題配對：(i) B (ii) F (iii) D (iv) C (v) A (vi) G</p><h3 class="sumh">丁部（15 分）</h3><ul class="summark">${Q.filter(q=>q.sec==='丁').map(q=>`<li>(${q.n}) (${q.m} 分) ${q.mark.join('；')}</li>`).join('')}</ul></div>`}
+
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+function paintSims(){main.querySelectorAll('[data-sim]').forEach(el=>{el.innerHTML=SIM[el.dataset.sim]();const k={ctr:ctr.hot,greet:gr.hot,lv:lv.hot}[el.dataset.sim];if(k){const b=el.querySelector(`[data-k="${k}"]`);if(b)b.classList.add('hot')}})}
+function render(){const p=PAGES[cur];clearInterval(ctr.timer);
+ if(p.kind==='home')main.innerHTML=homeHTML();else if(p.kind==='sum')main.innerHTML=sumHTML();
+ else{if(p.simSet&&lv.set!==p.simSet)lvReset(p.simSet);main.innerHTML=cardHTML(p)}
+ const c=document.getElementById('card');if(c){c.querySelectorAll('.s0only').forEach(e=>e.style.display=stage>=1?'none':'')}
+ paintSims();nav.innerHTML=navHTML();const cb=nav.querySelector('.q.cur');if(cb)cb.scrollIntoView({block:'nearest'});window.scrollTo(0,0)}
+function setStage(s){const p=PAGES[cur];if(!p.sec)return;stage=Math.max(0,Math.min(maxStage(p),s));if(stage>=1&&!done.has(p.id)){done.add(p.id);ls.set('cs3-done',[...done])}
+ const c=document.getElementById('card');if(!c)return render();c.className='card r'+stage;c.querySelectorAll('.s0only').forEach(e=>e.style.display=stage>=1?'none':'');const b=c.querySelector('[data-act="reveal"]');if(b)b.textContent=stage<maxStage(p)?(quick(PAGES[cur])?['揭示答案及解釋','其他字詞／易錯']:['揭示答案','為甚麼？','更多分析'])[stage]+'（空格）':'下一題 ▶';nav.innerHTML=navHTML()}
+const order=()=>PAGES.map((p,i)=>i).filter(i=>!onlyFlag||!PAGES[i].sec||flags.has(PAGES[i].id));
+function go(i){if(i<0||i>=PAGES.length)return;cur=i;stage=0;render()}
+function step(d){const o=order();const n=d>0?o.find(i=>i>cur):[...o].reverse().find(i=>i<cur);if(n!==undefined)go(n)}
+function reveal(){const p=PAGES[cur];if(!p.sec){step(1);return}if(stage<maxStage(p))setStage(stage+1);else step(1)}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,p=PAGES[cur];
+ if(a==='prev')step(-1);else if(a==='next')step(1);else if(a==='reveal')reveal();
+ else if(a==='flag'){flags.has(p.id)?flags.delete(p.id):flags.add(p.id);ls.set('cs3-flag',[...flags]);t.classList.toggle('on');t.textContent='⚠ '+(flags.has(p.id)?'已標記易錯':'標記全班易錯');nav.innerHTML=navHTML()}
+ else if(a==='clear'){done.clear();ls.set('cs3-done',[]);nav.innerHTML=navHTML()}
+ else{const [k,v]=a.split(':');
+  if(k==='ctr'){clearInterval(ctr.timer);if(v==='auto'){ctrDo('open');ctrAuto();return}if(v==='to'){ctrTo(p.n)}else{ctrDo(v);ctr.call=''}}
+  if(k==='gr'){if(v==='next'){gr.dict={name:gr.name,class:gr.cls};gr.scr=2;gr.l1='你好，'+(gr.dict.name??'?');const key=gr.fix?'class':'班別';gr.l2=key in gr.dict?gr.dict[key]:'沒有資料';gr.hot='g-init';gr.msg=`按下「下一頁」→ 開啟其他畫面並傳值 → Screen2 初始化：找鍵 "name" ✔、找鍵 "${key}" ${key in gr.dict?'✔':'✘ 找不到 → 回傳「沒有資料」'}`}
+   else if(v==='back'){gr.scr=1;gr.hot='g-back';gr.msg='按下返回鍵 → 當 Screen2.按下返回 → 開啟另一畫面 "Screen1"'}
+   else if(v==='fix'){gr.fix=!gr.fix;gr.scr=1;gr.hot='';gr.msg=gr.fix?'已改為修正版：Screen2 改找鍵 "class"。再按「下一頁」試試。':'回到原本程式：Screen2 找鍵 "班別"。'}
+   else{Object.assign(gr,{scr:1,name:'Amy',cls:'3A',dict:null,hot:'',msg:'在 Screen1 輸入資料，然後按「下一頁」。'})}
+   if(v==='next')gr.hot='g-init'}
+  if(k==='lv'){if(v==='step')lvStep();else if(v==='reset')lvReset();else lvReset(v)}
+  if(k==='fl'){fl.i=v==='next'?Math.min(FLOW.length-1,fl.i+1):v==='prev'?Math.max(0,fl.i-1):0}
+  if(k==='hp'){if(v==='url')hp.url=!hp.url;else if(v==='tok')hp.tok=!hp.tok;else hp.code=!hp.url?404:!hp.tok?401:200;if(v!=='go')hp.code=null}
+  if(k==='tm'){if(v==='fix'){tm.fix=!tm.fix;tm.out='標籤1文字'}else tm.out=tm.fix?'Hello '+tm.name:'Hello 文字輸入盒 1.文字'}
+  if(k==='ad'){ad.out=v==='plus'?'答案：'+((+ad.a)+(+ad.b)):'答案：'+ad.a+ad.b}
+  if(k==='sc'){if(v==='reset'){sc.L=[];sc.R=[]}else{const side=v[0],i=+v.slice(1),arr=sc[side];arr.includes(i)?arr.splice(arr.indexOf(i),1):arr.push(i)}}
+  paintSims()}});
+document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const v=e.target.value;if(k==='gname')gr.name=v;if(k==='gcls')gr.cls=v;if(k==='tname')tm.name=v;if(k==='aa')ad.a=v;if(k==='ab')ad.b=v});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();step(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();step(-1)}
+ else if(k===' '||k==='Enter'){e.preventDefault();if(document.activeElement)document.activeElement.blur();reveal()}
+ else if(k==='r'||k==='R')setStage(0);else if(k==='a'||k==='A')setStage(3);else if(k==='f'||k==='F')full()});
+function full(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+let fs=22;
+document.getElementById('tBig').onclick=()=>{fs=Math.min(34,fs+2);document.documentElement.style.fontSize=fs+'px'};
+document.getElementById('tSmall').onclick=()=>{fs=Math.max(14,fs-2);document.documentElement.style.fontSize=fs+'px'};
+document.getElementById('tFull').onclick=full;
+document.getElementById('tNav').onclick=()=>{const w=document.getElementById('wrap');if(innerWidth<=1100)w.classList.toggle('open');else w.classList.toggle('collapsed')};
+document.getElementById('tFlag').onclick=e=>{onlyFlag=!onlyFlag;e.currentTarget.classList.toggle('on',onlyFlag);nav.innerHTML=navHTML()};
+let tsec=0,tRun=null;const tmEl=document.getElementById('tm');
+const tShow=()=>tmEl.textContent=String(Math.floor(tsec/60)).padStart(2,'0')+':'+String(tsec%60).padStart(2,'0');
+document.getElementById('tmGo').onclick=e=>{if(tRun){clearInterval(tRun);tRun=null;e.currentTarget.textContent='開始'}else{tRun=setInterval(()=>{tsec++;tShow()},1000);e.currentTarget.textContent='暫停'}};
+document.getElementById('tmRe').onclick=()=>{tsec=0;tShow()};
+render();
+}
+</script>
+</body>
+</html>
