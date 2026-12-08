@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中二電腦科上學期考試對答案</title>
+<style>
+:root{
+  --bg:#f4f6fa; --card:#ffffff; --ink:#1b2330; --sub:#5a6578; --line:#d9dfe8;
+  --accent:#1f5fbf; --accent-soft:#e6efff;
+  --ok:#137a3a; --ok-bg:#e3f6e9; --bad:#c0262d; --bad-bg:#fdeaea;
+  --warn:#9a5b00; --warn-bg:#fff4df; --note:#5b3aa8; --note-bg:#f1ecff;
+  --hl:#fff27a; --shadow:0 4px 18px rgba(20,30,60,.08);
+  --ev:#f6b026; --ctl:#ff8a2f; --mo:#4b9ee0; --lk:#9a5fcf;
+}
+body.dark{
+  --bg:#12161d; --card:#1c222c; --ink:#eef2f8; --sub:#a9b3c4; --line:#333c4a;
+  --accent:#7fb0ff; --accent-soft:#22314a;
+  --ok:#6fe39a; --ok-bg:#163423; --bad:#ff8a8f; --bad-bg:#3d1c1f;
+  --warn:#ffc46b; --warn-bg:#3a2c12; --note:#c9b5ff; --note-bg:#2a2340;
+  --hl:#6b5e00; --shadow:0 4px 18px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC","Heiti TC",sans-serif;font-size:22px;line-height:1.6;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 22px 0;box-shadow:var(--shadow);z-index:5}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.htitle{font-weight:700;font-size:22px;flex:1;min-width:280px}
+.htitle small{display:block;font-weight:400;font-size:16px;color:var(--sub)}
+.hbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 14px;font-size:17px}
+.hbtn:hover{border-color:var(--accent)}
+.hbtn.on{background:var(--note-bg);border-color:var(--note);color:var(--note);font-weight:700}
+.prog{display:flex;align-items:center;gap:12px;padding:8px 0 10px;font-size:17px;color:var(--sub)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+main{flex:1;overflow-y:auto;padding:24px 22px 40px;scroll-behavior:smooth}
+.card{max-width:1180px;margin:0 auto;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:26px 34px 30px;border:1px solid var(--line)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:16px;padding:2px 12px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
+.tag.lv{font-weight:700}
+.star{margin-left:auto;border:1px solid var(--line);background:none;color:var(--sub);border-radius:10px;font-size:17px;padding:4px 12px}
+.star.on{color:#b07800;border-color:#d9a400;background:#fff6d6}
+body.dark .star.on{background:#3a3010;color:#ffd35c}
+.qtitle{display:flex;gap:14px;font-size:28px;font-weight:700;line-height:1.5}
+.qn{color:var(--accent);flex:none}
+.qbody{margin:14px 0 6px 0}
+.opts{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.opts li{display:flex;gap:12px;align-items:center;padding:8px 16px;border:2px solid var(--line);border-radius:12px;font-size:24px;transition:all .3s}
+.opts .L{font-weight:700;width:1.5em;flex:none}
+.opts .mk{margin-left:auto;font-weight:700;font-size:26px}
+.opts li.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);font-weight:700}
+.opts li.bad{border-color:var(--line);color:var(--bad);opacity:.85}
+.opts li.bad .tx{text-decoration:line-through}
+.rv{display:none;margin-top:22px;border-radius:14px;padding:16px 22px;border-left:8px solid}
+.rv h3{margin:0 0 8px;font-size:24px}
+.card.s1 .r1,.card.s2 .r1,.card.s3 .r1{display:block}
+.card.s2 .r2,.card.s3 .r2{display:block}
+.card.s3 .r3{display:block}
+.r1{background:var(--ok-bg);border-color:var(--ok)} .r1 h3{color:var(--ok)}
+.r2{background:var(--accent-soft);border-color:var(--accent)} .r2 h3{color:var(--accent)}
+.r3{background:var(--warn-bg);border-color:var(--warn)} .r3 h3{color:var(--warn)}
+.rv.pop{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ans{font-size:26px;font-weight:700;color:var(--ok)}
+.ans ul,.ans ol{margin:4px 0;padding-left:1.4em}
+.tnote{display:none;margin-top:22px;border-radius:14px;padding:14px 22px;background:var(--note-bg);border:2px dashed var(--note);color:var(--ink)}
+.tnote h3{margin:0 0 6px;color:var(--note);font-size:20px}
+body.teacher .tnote{display:block}
+.wrong{list-style:none;padding:0;margin:10px 0 0}
+.wrong li{padding:6px 0;border-top:1px dashed var(--line)}
+.wrong b.x{color:var(--bad)} .wrong b.v{color:var(--ok)}
+.blank{display:inline-block;min-width:5em;border-bottom:3px solid var(--ink);text-align:center;font-weight:700;color:var(--ok);padding:0 .3em;transition:all .3s}
+.blank.fill{animation:pop .4s ease}
+table.mt{border-collapse:collapse;margin:8px 0;font-size:22px}
+table.mt td,table.mt th{border:1px solid var(--line);padding:6px 18px;text-align:center}
+table.mt th{background:var(--bg)}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.wordbank span{border:2px solid var(--line);border-radius:8px;padding:2px 12px;font-family:"Times New Roman",serif}
+footer{background:var(--card);border-top:1px solid var(--line);padding:10px 22px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.nbtn{border:none;border-radius:12px;padding:12px 26px;font-size:22px;font-weight:700;background:var(--line);color:var(--ink)}
+.nbtn.main{background:var(--accent);color:#fff;min-width:240px}
+body.dark .nbtn.main{color:#0b1a33}
+.nbtn:disabled{opacity:.4;cursor:default}
+.keys{font-size:14px;color:var(--sub);width:100%;text-align:center}
+/* CoSpaces 積木 */
+.prog-area{display:inline-flex;flex-direction:column;gap:2px;padding:14px;border-radius:12px;background:#f6f7f9;border:1px solid #e2e5ea}
+body.dark .prog-area{background:#e9ecf1}
+.blk{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:19px;padding:7px 14px;border-radius:6px;white-space:nowrap;width:max-content;transition:box-shadow .2s, transform .2s}
+.blk.two{flex-direction:column;align-items:flex-start;gap:6px}
+.blk .ln{display:flex;align-items:center;gap:8px}
+.mo{background:var(--mo)} .lk{background:var(--lk)} .ev{background:var(--ev)} .ctl{background:var(--ctl)}
+.fld{background:rgba(0,0,0,.16);border-radius:99px;padding:1px 14px;font-weight:700}
+.dd{border:2px solid rgba(255,255,255,.85);border-radius:4px;padding:0 8px}
+.cblk{display:flex;flex-direction:column;width:max-content;transition:box-shadow .2s}
+.cblk>.ch{color:#fff;font-weight:700;font-size:19px;padding:7px 14px;border-radius:6px 6px 6px 0;display:flex;gap:8px;align-items:center;width:max-content;min-width:130px}
+.cblk>.cb{border-left:18px solid;padding:3px 0 3px 0;display:flex;flex-direction:column;gap:2px;min-height:26px}
+.cblk>.cm{color:#fff;font-weight:700;font-size:19px;padding:4px 14px;width:130px}
+.cblk>.cf{height:16px;width:130px;border-radius:0 0 6px 6px}
+.cblk.ev>.ch,.cblk.ev>.cf,.cblk.ev>.cm{background:var(--ev)} .cblk.ev{background:none} .cblk.ev>.cb{border-color:var(--ev)}
+.cblk.ctl>.ch,.cblk.ctl>.cf{background:var(--ctl)} .cblk.ctl{background:none} .cblk.ctl>.cb{border-color:var(--ctl)}
+.hatblk{background:var(--ev);color:#fff;font-weight:700;font-size:19px;padding:12px 22px;border-radius:14px 14px 6px 6px;width:max-content}
+.run{box-shadow:0 0 0 4px #ffde00,0 0 18px 4px rgba(255,200,0,.8)!important;transform:translateX(4px)}
+.cblk.runc>.ch{box-shadow:0 0 0 4px #ffde00}
+/* 視覺化 */
+.vizbox{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.vizbox h4{margin:0 0 10px;font-size:21px}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.vbtn{border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:10px;padding:6px 16px;font-size:19px;font-weight:700}
+.vbtn:hover{background:var(--accent-soft)}
+.vbtn:disabled{opacity:.4}
+.vgrid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.readout{font-size:22px;margin-top:6px}
+.readout b{color:var(--accent);font-size:26px}
+.log{margin:10px 0 0;padding-left:1.3em;font-size:20px}
+.sum{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--ok-bg);color:var(--ink);font-size:21px;border:2px solid var(--ok)}
+svg{max-width:100%;height:auto}
+svg text{fill:var(--ink);font-family:inherit}
+.dot{fill:var(--ink)}
+.svgline{stroke:var(--ink)}
+.counter{display:grid;gap:8px;font-size:21px;min-width:250px}
+.counter div{border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+.counter b{font-size:26px;color:var(--accent)}
+.hoverdemo{display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+.target{width:190px;height:190px;border-radius:18px;border:3px dashed var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:80px;user-select:none;transition:all .2s;position:relative}
+.target span{font-size:18px}
+.target.in{border-color:var(--ok);background:var(--ok-bg)}
+.bubble{position:absolute;top:-24px;right:-120px;background:#fff;color:#111;border:3px solid #333;border-radius:18px;padding:4px 18px;font-size:28px;font-weight:700}
+.ifblk{display:flex;flex-direction:column;width:max-content}
+.ifblk .ih{background:var(--ev);color:#fff;font-weight:700;font-size:19px;padding:8px 14px;border-radius:6px 6px 6px 0}
+.ifblk .ib{border-left:18px solid var(--ev);padding:3px 0;min-height:30px}
+.ifblk .im{background:var(--ev);color:#fff;font-weight:700;font-size:19px;padding:4px 14px;width:160px}
+.ifblk .if_{background:var(--ev);height:14px;width:160px;border-radius:0 0 6px 6px}
+.ifblk .lab{display:block;font-size:16px;margin-top:2px}
+.cards17{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 10px}
+.c17{width:200px;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:19px;background:var(--card);position:relative}
+.c17 .L{display:inline-block;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:700;line-height:38px;margin-right:6px}
+body.dark .c17 .L{color:#0b1a33}
+.c17 .st{position:absolute;top:-16px;right:10px;background:var(--ok);color:#fff;border-radius:99px;font-size:15px;padding:0 10px;opacity:0;transition:opacity .3s}
+body.dark .c17 .st{color:#0b1a33}
+.c17.arr .st{opacity:1}
+.c17.arr{border-color:var(--ok)}
+details.art{border:1px solid var(--line);border-radius:12px;padding:8px 18px;margin:10px 0;background:var(--bg)}
+details.art summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.art p{margin:10px 0;font-size:21px;line-height:1.85}
+.art .pn{display:inline-block;min-width:2.6em;font-size:15px;color:#fff;background:var(--sub);border-radius:6px;text-align:center;margin-right:8px}
+mark.mk{background:none;color:inherit;transition:background .4s}
+mark.mk sup{display:none;font-weight:700;color:var(--ok);margin-left:2px}
+mark.mk.on{background:var(--hl);border-bottom:3px solid var(--ok);font-weight:700}
+mark.mk.on sup{display:inline}
+.attdemo{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap}
+.stagebox{position:relative;width:240px;height:240px;border-bottom:4px solid var(--sub);overflow:visible}
+.rab{position:absolute;bottom:0;left:40px;font-size:130px;line-height:1}
+.girl{position:absolute;bottom:105px;left:85px;font-size:64px;line-height:1}
+.hopping .rab,.hopping .girl.att{animation:hop .8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-60px)}}
+.seg{display:inline-flex;border:2px solid var(--accent);border-radius:10px;overflow:hidden}
+.seg button{border:none;background:var(--card);color:var(--accent);padding:6px 14px;font-size:18px;font-weight:700}
+.seg button.on{background:var(--accent);color:#fff}
+body.dark .seg button.on{color:#0b1a33}
+/* 總覽 */
+.modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:none;z-index:20;align-items:flex-start;justify-content:center;padding:30px 16px;overflow:auto}
+.modal.open{display:flex}
+.mbox{background:var(--card);border-radius:18px;padding:20px 26px;max-width:1150px;width:100%;box-shadow:var(--shadow)}
+.mtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mtop h2{margin:0;font-size:26px;flex:1}
+.filters{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-size:18px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.tile{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card);text-align:left;color:var(--ink);font-size:17px;line-height:1.4}
+.tile:hover{border-color:var(--accent)}
+.tile.cur{border-color:var(--accent);background:var(--accent-soft)}
+.tile b{font-size:22px;color:var(--accent);margin-right:6px}
+.tile .tm{display:block;color:var(--sub);font-size:14px;margin-top:4px}
+.tile .st{color:#c08a00;float:right}
+.empty{color:var(--sub);padding:12px}
+@media (max-width:700px){body{font-size:19px}.qtitle{font-size:23px}.card{padding:18px}.nbtn.main{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="htitle">瑪利諾中學 2026-27 上學期考試．中二電腦科．試卷講解<small>CoSpaces／Delightex．360 影片．閱讀理解</small></div>
+    <button class="hbtn" id="bOv">☰ 題目總覽 (O)</button>
+    <button class="hbtn" id="bT">🔒 教師備註：關</button>
+    <button class="hbtn" id="bTheme">🌙 深色</button>
+    <button class="hbtn" id="bFs">⛶ 全螢幕 (F)</button>
+  </div>
+  <div class="prog"><span id="pTxt">第 1 / 33 題</span><div class="bar"><i id="pBar"></i></div><span id="pPart"></span></div>
+</header>
+<main id="main"><div class="card" id="card"></div></main>
+<footer>
+  <button class="nbtn" id="bPrev">◀ 上一題</button>
+  <button class="nbtn main" id="bRev">顯示答案</button>
+  <button class="nbtn" id="bReset">↺ 重設本題</button>
+  <button class="nbtn" id="bNext">下一題 ▶</button>
+  <div class="keys">鍵盤：← → 切換題目．空白鍵 逐步揭曉．R 重設本題．F 全螢幕．O 題目總覽</div>
+</footer>
+<div class="modal" id="ov"><div class="mbox">
+  <div class="mtop"><h2>題目總覽</h2><button class="hbtn" id="bOvClose">✕ 關閉 (Esc)</button></div>
+  <div class="filters">
+    <span>部分：</span><div class="seg" id="fPart"></div>
+    <span>程度：</span><div class="seg" id="fLv"></div>
+    <div class="seg" id="fStar"><button data-v="0" class="on">全部題目</button><button data-v="1">★ 只看已標記</button></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</div></div>
+
+<script>
+"use strict";
+const IMG = {"ic0": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAE4AAABGCAIAAADtmzUnAAAQqElEQVR42u1baXPcuNFGNw7eMyRnRrfX9l7Z7P//H6m8tbu1VXGytiVZc2gO3iRIAO8HSops3SPFqUrCD66S5BniQTee7n66AcYY8t/xIPmvef4H9T/xYTd/ZYxRSs3n87Ozs81ms1wuWykBgDL2nDf1pHBFDEAAYLvvIcZoY4xWChE9zzs4PPz22289z7Ms654vvWX1bdtmWXZ8fPzhw4f1el3kue/7nu8jPtcFzDUO3BoqIURr0rZtXhRpmjLGyqqybXtnZyeOY875XZ+C6wxsjJFSnp6e/uUvf9lsNkEQDMNwd3c3Ho3sezfsn9/Qb/vdf9VaX+IEAgSesWuybfMsOz8/Pz05KfJ8f3//559/Pnr1ilJ661LZ57ulzxeLX3/5ZXG++OnPPx8eHvq+7ziOEOKRJv3MR29boDYXUK+ZdRu8QIgxJgrD8WQSx/G7d+9OP31inPtBEEcx0Huhdl23XC4/fPx4fn7+448//vDDD2E4RKTXT9pzHfif22AIAb0tK8KlYzDkAee9JZRSq+Xy+Ph4MBgIKu6DKqU8PTmZzaa26/z555+HwyGl9GU50BjQxhBjgBBANABbn/7rVrMta3dvr2ma33799eTk5PvvvxdCPGDV1XrVNE0URZ7r3eXxz2NgY4yBa4EOCCHPfgsQIgSPRzFjLEvTuqp837+5eHadeOezeSPl9z9MuOD40I73HNN1ndEaECilFL/cHWOMNlpr3XVKK6W0Vp0yxCAAUkoRKGWUsatt3RI0AOciDKMoik5PT8/OzqI4ZjdC4z9/Vkplec4YCwYDAHx4s41p6jpN06ZphBB+4DuO+9kLDFFaNU3TNE2WZmWZS9k2jTRGU0qF4EII1/X8IPA8j3MOAFtbGAEsIcIoWiwWy9Wq5/nbofZpg+o6xpjo3/qgQ2pdVdV8Pt+s18IS+/sH4wlFAG2M6roeYVlVZVk2dV0UeVVVbdu1bau1pohccMaY67qe53u+7zoOF9yyLEtY1+38pKcPFk1d30qi7ItsBgDgcXFFa11V1fn5+enpCUVKCFi2ZYzu2q4o8tVqnSRJb3MCwBkVXDBGOecIQAjRRiulVqvVfL4gQDzXdRwniqIojl3HdV2X9f/z8YABLhZ/x0e2z/XatququsjzLM0AYb1eB4OgqqpWtnmeZXneypYy5nHOGLOEEJaFCAiIiIQYrXSnlJSyaZq2bY0xdV2vVqu2bT3PC8MoCAIuBEUkL8SObGs6LasyTTdJsknTBACm0zNjtG07RmspJQHieX4wGHi+b3EhLMEoI0AIMX2qZIzp6Uq2sirLLM/qsiyKoiwrIUSRl+OdyXAwcByXUiSAz8e7PdQiz5MkyfNCSgkAq+Wyla0fBL7vu64bhmEURcMwCgKfM46IBMBorbW6OiZAwBCitarrJkuTPM/Xm3W6SauyqqsqzdLDw8PJzo5jO4wBuTMimH8h1J7DsizbbJKmaS6MXJZaa6R0PJ4cvXp1eHgohMUoRUQCdwZPIAQRHdu2hBiNxru7e4vFYrVaTadnnz590sYQgDAMAz/gQjwzzrM7FgB3BjljtNay6zabzWa9rqryeqlQFEWWpU3TaEMopfggkfYRhhKklBCCiLt7u4PBwPPc2WyWJskHpfLR6ODwMAyjO6oWeKRh2b0p123Ea4yUsi6LoiyqulJKXf9T28oizzfrdTZKLMERAYDe6nO3vgYRhbAAMFJxp1TbtlLKJE1dz7csmyLi7Sz1KLRPdmCtVJ5nq+Uy3WzqqlZKX4+0spGbzYafnjqO49g2BgMusDesMUZp1XWd1hqRcsYQ8QubAyJHZJRSRMaY1noxX2RpSpHaliU4F5aFt+eS8PJQlVJpms3n8zTLuq79YjuV6ooiV0oJIQaDAaVswBhclg1SyjzL2rYVwgoGAyEEGHNz3YBoWRbjnBBQnZrNpmmaJMnGD3wuhLnzSMD9gNkTy3+ttC6LfLVayaYBAMb5Rcp+KTEAQNvK1Wp1cnxi247ruhxRa91KuVquzj6dZlnmB8Hr128Gg4GwrNvrJwBEHA6HOzs7hJAsS+u6qcoqCAZfI9gYYy7yR6WNIZ7vc2EBAKUUEbu21Vr3EhQiuK4nLAEIBIgxuirL6Ww6m06Pjz9maRYEvtZ6PJns7Oz4fnBr3Q8AjLEwihjnRT40COJxSsjLBRsgXAjf9znnxhhEShmliG3bKtUBIGOcUmrb1mAwsCyrZ+Y0S6fT6WI2Wy1XZVlIKW3H1cY4ti2EZQlxVzbaK2NC8E7rrwsVgHMxmezYtqOVIgCI0LOLUtpoDUCQMgSgjHIuLCGKosjz/OT4+P0f/8jSNE2Ttm27rvt0elJVJRCiDRmNRrZt92jhc8NSSi3bYoxpo5FSAnD3WX2AhZ/iwAAAIISI4zgMw6tvx0uCvf4jIUQZXRXlcrlcLBZ//OMf07OzHmRv581m0zQSAAEQKcajkS2sW6gVEQlSpJqYZ9bx7MnqOADeKwhfaA1aN3WzWCze//HHYj6bTs/quu5P+5XoUZZFnzkbYhDpaDSil05y86WUwL8nB74fKhBSVNV8Nv344f3Hjx+yNCnL8mYNqZQq8nxmCCFAKW1lE0Wx67rkpTWtfxlUY4zWZVHMZrPZbJZsNvUdtfJl0Vsuz89d19VaC2FZlnUztXiKJmkeD9VcCF5boeyUqqsqTdPjjx8+vP9jeb5omrqvZu7al67riiL/dHqa5zkhpFNdEASe6z5VrzRGk3sVXHbrSeslzKcC1Z0qimK1PJ/NZu/fv59NZ2VZKqXu15B7lkqSTVWVjDEgZDwew2Tiet6TWifmoTWzmx/Qxmitt7BrXVfL5fnHDx+mZ2fT6VmP87FdCSnbtp1NzxCgLEtE5ELc04C59SxoY64z32POqgGjweCTmyhSbjab2XS6WCyyLNvikGdZxvnCEBJF0c7OLuFPlfyfkgPDpRr1VGIAAIpUcGHZjmVZjLEHXfeW1TAmLMu2rL43gU9R//VlI+jRMhoQAkgQCT7ZqrZtj8bjSjaMUa11kmx6feyRO4WIURQdHBxMJrvxaMw5h6esAchFew8eH2yAENyicQRAOPd8bzQa6a4ry1JKqXWhVPcgWgDknAnLiuJ4PJ7Ecex6HqH4rE7OIxz4QgPZIgWjlHqeR5E6lo0Axpj5fJZnWd+8uMeeQvDhMBwMh6/fvDk8OgqCgeu6iPik/isAkHs7tuyOjt52TU+glLm+77ou51xrrbXu2rau667r7lofY8zz/IPDw739/Tdv3oRxzBgH8uw88AWzJXOb1/QiDwAEg+DNm2/7vV6tVuv1Wt8WeBjjYTg8evXNdz/8sLu753kuQ4pfbezjCfMXl8C+qAo0gOAijMJDddRr34SQZJNora4aRwDAOQ+j+Ojo8PWbt/t7+/5ggABf0KEmBD4/6luXrFtC1YRopYwxiKgvMzi8Xo4gcs79IBiPJ8aYPM/rqm5b2XMyAFDKLNuOomiyszsajWzXZYjmsh7U/ZZorYy5gqqN6XVjpLRvcMDXUferquw6JQS3LBv6BP0L8yL6no8ELNvqP5KmSZqmrZSc88FwGEXR69evj46OwigWjGljtFZKaaK1bFvZNHXTdFIqrbXq/1FI0fP8wWDguC5n7EncuT3UPC/qurZtKwiIsO2b2TkAMEp937dtm1JqtJ7P58SQoshdzzs8PNrZ3f3mm9fRaEQpbdtWKdXIppFStV1VlkVZ5FleV1XbdZ3qVNe1bWtZ1v7ePkW0LMsw9jWsCsZI2SSb9UrrKKwmOzu31pm9YgKIcRTjd+j5Puc8TdMgCN5++108Hg0HQ8G5lM1quUySZD6bpWkqWykb2UopW9m1ndLKaG2MIQTiOJ6Mx4xRSil8pfYUAGOs67r1at1UNWOMIlq2jbeuAEBYYjweM0aFEEVeuJ67v3/g+j6ntO/KKaWbpplNp7PZrK6rXpe5PlkDAI7tcCEs2xaWxRh9auTf1qoAlmVzLrquS5LE833HcShj4q52KCBQcF13PBoNBwPGuW3brG/PASBljucNVGc7DiL2yL+omillwhKe6wohKKVbxN3tg43jOMPhMMuyzXo9m571DDkcDm8O+uFlHBbCogPUxvSRBi5G0ginNPA8xtje/n5VVUgx2Wzatv0i77Rs2w/83ne2iDnPsaoVxXHbdUqr9Wo1m80AUWkdRqFg/MKTry0IAIAiA345iYAXqRwhgCiEAEr39w/qqkJE2UilsuvTG4ho27YfBLZtI1L4anEVCSGUuq47mYyN0YiYJsmn09OqLGXThGHo+z4gwucRHwlRd8ynGEI4pWEY7uzsEkOKPK/rSkp5nd48z4/CyHVdutVg5/YOfJG++sEeY8Ph8O/v/j49OyuKoq6rZm9PTSZCWFyIvuN2l7+ZS0VKdV3XdXVdU0pd1w2jsKzKLMtaKY0xACiENRgO49HYcRy21bju80Z8AWjfETVmZ3e3lxHyPD85OUnTdBhGwzAcBAHl/IKBejXkGrVqY5RSsq7TNMnzfLNJyqJo21Zwsbe3RwhJNhulFOPMdhzHdhhjW48DsueMuwEhCkAwxtDd2dkRnC9Xy/Vy1chmcX5eVlWapb7nCyEsIRjnvWXhcsBUG9N1XdM0VVXmWV7XVVU3FJFzHoYh5wwpNcaURcG58H3f9VzO2daTXM/VgSlA3yB0PY8xZjuO7/lZnmVp2kp5Pp+fkwVjTAhh2TZFpBQBwGijtFZKNU0jpWxbCYCUou+5g8HQdV0/CBhj/bTXcrnsSyXX9YAy/Fz+/zdI3hTRdpy+SVeWZZalWZpmWV5VZdd1/ZjENVUayKXqBQCWbXuu6zjuYDgIgoFt21wIQsyhOuraVgjRtl0cxZ7n4XYC9ctChT50MMYotRw7jCKjdSvbsiqLPD9fnqdJ2jR1UzedUpRS27Zt2xmGw1E8GoaRbduUogGgAADQlzjjyURrbVl2XddxHPu+v7VJX76RAVetJEpMP0gKpG9MeJ7Xj3H01wu4sIQQnuf29cDFIbwMTnAZTD3PG4/HUkrP88Tz5nnYbSPn+kLgfwlTCyEYo7ZtK6201n2VCwSQ0r7w7J+r6xrm8/rJdRzBmdaGUtpfCTE3Rs4vyFxrYzTR5gnqvlJKKYUvd4EMkQpBr8aD4ZrqdalT3ynKAwDn4uqHW6dfe6xaa32ROT8Eta/u+7FGrRT5V92Vu/jeftzbvJhaZozWXSuV6tj9NzL6/DuKorIs1+vV0dHRZ62hl5psN+ZL9fI5122+lKFJ3TRt1zmu+8DlE855HMdKqTRJP0vUAV66/3o1cUe2E5xvkwqIMqquG6WU+yBUIcQ3r15JKZfL86IshSUoZS/tu/oqMewrm+dM7F9/2q7NkjRJNhRxPB4/DPXg8DBJ09PT0+OPH2zH9vzgZS9l9Fcb4JIaAMC8BFStVJ7nf//b35LNZn9vL4qiW/Nkdp3rHMfZ3d0dj8f/99e/Cst68/at53pXo+IvglTdbPxtPYbQj4xpfT6f//bbb6fHx6NR/KeffrJt+wEG7mvC8Xj8448/Zmn62y+/rFfryc4kjkfD4fDxd8Xulo4vFBR4iePeN9oX80WaJtPpNEvTMAr/9NNPBwcHd5U+cDMQ5Xn+7t2733//XUrJhRgOh4Nh2E9jPHuN+nL0AC5GorcEbpq62SSbZL3uZ8z3dnffvn17eHTkuu6jbjqS/91K/s94/h/Z1mN4XN7k+wAAAABJRU5ErkJggg==", "ic1": "data:image/png;base64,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", "ic2": "data:image/png;base64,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", "ic3": "data:image/png;base64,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", "rabbit": "data:image/jpeg;base64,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"};
+
+/* ---------- 小工具 ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let runId = 0;
+function anim(dur, step, done, alive){
+  const run = runId, t0 = performance.now();
+  function f(now){
+    if(run !== runId) return;
+    if(alive && !alive()) return;
+    const p = Math.min(1, (now - t0) / (dur * 1000));
+    step(p);
+    if(p < 1) requestAnimationFrame(f); else if(done) done();
+  }
+  requestAnimationFrame(f);
+}
+function later(ms, fn){ const run = runId; setTimeout(()=>{ if(run===runId) fn(); }, ms); }
+const ease = p => p<.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+
+/* ---------- CoSpaces 積木 ---------- */
+const F = t => `<span class="fld">${t}</span>`;
+const D = t => `<span class="dd">${t} ⌄</span>`;
+const blk = (c, inner, attr='') => `<div class="blk ${c}" ${attr}>${inner}</div>`;
+const cblk = (c, head, body, attr='') => `<div class="cblk ${c}" ${attr}><div class="ch">${head}</div><div class="cb">${body}</div><div class="cf"></div></div>`;
+const mv = (s, who, m, dir, attr='') => blk('mo', `在 ${F(s)} 秒內移动 ${F(who+' ⌄')} ${F(m)} 米 ${D(dir)}`, attr);
+const area = inner => `<div class="prog-area">${inner}</div>`;
+
+/* ---------- 閱讀理解文章 ---------- */
+const ART_TITLE = '青山醫院推 VR 社交認知訓練 助患者拆解情緒表情修復社交「晶片」';
+const ART = [
+ '精神病或伴隨社交認知功能受損，令患者社交有困難，青山醫院過往提供的社交認知訓練，多靠影片進行，{{r1:對患者而言較沉悶}}；院方於今年開始利用虛擬實境（VR）進行相關訓練，當患者戴上 VR 眼鏡，便可於不同的模擬社交情境中，與高度像真的模擬人物互動，學習觀察及分辨他人的情緒與微表情，同時學習區分客觀事實與主觀猜測，提升社交認知技巧。',
+ '青山醫院副顧問醫生（兒童及青少年精神科）黎鎮麟指，精神病患者猶如大腦負責處理社交訊息的「晶片」運作受損，容易錯判不同人際關係情景或他人行為，又或不懂社交潛規則，較難接受他人意見，以致在現實社交面對很多困難。',
+ '他續指，社交認知主要包含「情緒知覺」、「心智解讀」及「歸因風格」三大範疇。情緒知覺是指透過他人的面部表情、語氣及身體語言推測對方情緒的能力；心智解讀則是易地而處，理解他人想法、意圖與感受的能力；至於歸因風格，就是分析日常及社交事件成因的傾向。',
+ '黎強調，{{r5:藥物治療雖能助精神病患者穩定情緒或改善專注力，但對其提升社交認知的幫助較為間接，必須配合系統化訓練才能有效修復患者的社交「晶片」}}。',
+ '青山醫院 2013 年起引入傳統社交認知訓練，透過不同影片讓患者知悉社交情景，並進行小組討論。{{r3:為提升患者治癒動機}}，更在今年 7 月進一步將 VR 技術融入訓練當中，讓患者可以沉浸式感受不同情境。院方以 360 度全景拍攝技術製作 9 段貼近香港日常生活的社交情景影片，涵蓋職場、校園及朋友相處等場景。',
+ '青山醫院職業治療部門經理曾美兒指出，{{r1:傳統紙筆或平面影片訓練較為沉悶}}，{{r2:且難以讓患者反覆體驗}}；透過佩戴 VR 眼鏡，{{r4:患者可置身於高像真度的「安全練習場」中反覆練習}}，觀察高興、悲哀、憤怒、害怕、羞愧、厭惡及驚訝 7 大情緒的微表情變化，同時學習區分客觀事實與主觀猜測，並理解歸因他人、歸因自己與歸因環境三種模式的利弊。',
+ '參與訓練的服務使用者 Franco 是雙相情緒病患者，於 1998 年首次發病，接受職業輔導時被轉介至該訓練。他分享指，自己以往與人相處時較為主觀，有時難以察覺自己的言行是否影響到正在工作的同伴。',
+ '在接受 VR 社交認知訓練後，Franco 認為自己{{q1:頭腦變得更清晰}}，學會了{{q2:凡事「實事求是」}}，{{q3:在面對突發社交情況時不再隨便猜測或妄下定論}}，而是{{q4:先觀察證據、理清思緒}}，{{q5:減少負面情緒}}。',
+ '院方又表示，現時 VR 訓練已恆常化，並推展至不同精神科組別，團隊正籌備為期約 1 至 2 年的完整隨機對照研究，以收集更全面的臨床數據，長遠期望在資源許可下將 VR 訓練擴展至兒童及青少年服務，甚至探討結合人工智能（AI）生成更多元化的訓練場景。'
+];
+function article(prefix){
+  const ps = ART.map((p,i)=>'<p><span class="pn">第'+(i+1)+'段</span>'+
+    p.replace(/\{\{(\w)(\d):(.*?)\}\}/g, (m,k,n,t)=> k===prefix ? `<mark class="mk" data-n="${n}">${t}<sup>${n}</sup></mark>` : t)+'</p>').join('');
+  return `<details class="art" open><summary>📰 文章原文：${ART_TITLE}（節錄於 2026 年 11 月 23 日 HK01 新聞）— 按此摺疊／展開</summary>${ps}</details>`;
+}
+function hlArticle(card, s){
+  const ms = $$('mark.mk', card);
+  if(s>=1){ ms.forEach(m=>{ const n=+m.dataset.n; later(n*350, ()=>m.classList.add('on')); }); }
+  else ms.forEach(m=>m.classList.remove('on'));
+}
+
+/* =========================================================
+   題目資料
+   ========================================================= */
+const Q = [];
+
+/* ---------------- 甲部 ---------------- */
+Q.push({id:1, part:'甲部', marks:10, lv:'淺', short:'中英詞彙配對',
+ title:'將「英文詞彙」列表中的詞語，與「中文詞彙」配對，並填寫在英文詞彙欄的空格內。',
+ body:`<div class="wordbank">${['Virtual reality','Collision','Gallery','Environment','Library','Characters','Building','Images','Duplicate','Material'].map(w=>`<span>${w}</span>`).join('')}</div>
+ <table class="mt"><tr><th></th><th>中文詞彙</th><th>英文詞彙</th></tr>
+ ${[['a','庫','Library'],['b','圖片','Images'],['c','畫廊','Gallery'],['d','建築物件','Building'],['e','虛擬實境','Virtual reality'],['f','材質','Material'],['g','環境','Environment'],['h','碰撞','Collision'],['i','複製','Duplicate'],['j','人物','Characters']].map(r=>`<tr><td>(${r[0]})</td><td>${r[1]}</td><td><span class="blank" data-a="${r[2]}"></span></td></tr>`).join('')}</table>`,
+ answer:'見上表綠色答案（每格 1 分，共 10 分）',
+ why:`<p>這些都是 CoSpaces／Delightex 介面上真實會見到的字眼，記住它們在介面哪裏，就容易記住意思：</p>
+ <ul>
+ <li><b>庫 Library</b>：編輯畫面左下角的按鈕，所有 3D 模型（人物、動物、建築物件等）都放在「庫」裏。</li>
+ <li><b>圖片 Images</b>：「上傳」區內的圖片分類，可以放入自己的相片或網上圖片。</li>
+ <li><b>畫廊 Gallery</b>：公開分享作品的地方，可以欣賞別人的空間。</li>
+ <li><b>建築物件 Building</b>：「庫」裏的其中一個分類，有立方體、球體、文字面板等基本形狀。</li>
+ <li><b>虛擬實境 Virtual reality（VR）</b>：戴上 VR 眼鏡，好像身處另一個世界。</li>
+ <li><b>材質 Material</b>：點擊物件後用來改顏色、改質感（例如木紋、金屬）。</li>
+ <li><b>環境 Environment</b>：改天空、地面和背景（例如沙漠、星空）。</li>
+ <li><b>碰撞 Collision</b>：物件能否被撞到，剔除後就可以「穿過」（見第 7 題）。</li>
+ <li><b>複製 Duplicate</b>：把同一件物件多造一件出來。</li>
+ <li><b>人物 Characters</b>：「庫」裏放各種角色的分類。</li></ul>`,
+ mistakes:`<ul><li><b>Images（圖片）與 Gallery（畫廊）</b>容易混淆：Gallery 是「作品展覽廳」，不是一張張圖片。</li>
+ <li><b>Library（庫）與 Building（建築物件）</b>：Library 是整個倉庫，Building 只是倉庫入面其中一格。</li>
+ <li>英文串錯字（例如 Enviroment、Charactor），改卷時要留意。</li></ul>`,
+ note:'每格 1 分，共 10 分。（備註：試卷上 Q1 標示「12 分」，但甲部只有 10 分，10 格每格 1 分。）'
+});
+
+/* ---------------- 乙部 ---------------- */
+Q.push({id:2, part:'乙部', marks:2, lv:'淺', short:'離地高度的軸',
+ title:'在 Delightex 的空間座標系中，代表「向上升起或向下降落（離地高度）」的是哪一條軸？',
+ opts:[['A','紅色軸（X 軸）'],['B','綠色軸（Y 軸）'],['C','藍色軸（Z 軸）'],['D','黃色軸（W 軸）']], ans:'C',
+ answer:'C　藍色軸（Z 軸）',
+ why:`<p>在 Delightex 裏，地面是由 <b>X（紅）</b> 和 <b>Y（綠）</b> 兩條軸組成，好像一張平放的地圖；<b>Z（藍）</b> 是垂直向上的那一條，所以控制離地高度。</p>`,
+ wrong:{A:'X 軸（紅）是地面上「左右」的方向，不會改變高度。',B:'Y 軸（綠）是地面上「前後」的方向，同樣是平放在地上。',D:'根本沒有「W 軸」！3D 空間只有 X、Y、Z 三條軸。'},
+ mistakes:`<ul><li>數學課畫 2D 圖時 Y 軸是「向上」，所以很多同學以為 Y 軸是高度。但在 Delightex 的 3D 空間，<b>高度是 Z 軸</b>。</li><li>記法：<b>Z 軸 ＝ 藍色 ＝ 天空的顏色 ＝ 向上</b>。</li></ul>`,
+ note:'答 C 得 2 分。'});
+
+Q.push({id:3, part:'乙部', marks:2, lv:'淺', short:'360° 天空背景',
+ title:'在 Delightex 的「環境」介面中，用來生成 360 度全景天空背景的功能稱為什麼？',
+ opts:[['A','Skybox（天空盒）'],['B','Scene Tree（場景樹）'],['C','Info Box（資訊方塊）'],['D','CoBlocks']], ans:'A',
+ answer:'A　Skybox（天空盒）',
+ why:`<p>Skybox 就像一個巨大的盒子把整個場景包住，盒子內壁貼上天空圖片，所以無論你望向哪個方向，四周都是天空，形成 360 度全景背景。</p>`,
+ wrong:{B:'Scene Tree 是列出場景內所有物件的清單，方便選取物件，不是背景。',C:'Info Box 是彈出來顯示文字資訊的方塊。',D:'CoBlocks 是 CoSpaces 的積木編程工具，用來寫程式。'},
+ mistakes:`<ul><li>只記得「天空」兩個字而亂選。記住關鍵：<b>Sky（天空）＋ box（盒）</b>。</li></ul>`,
+ note:'答 A 得 2 分。'});
+
+Q.push({id:4, part:'乙部', marks:2, lv:'淺', short:'固定物件跟隨移動',
+ title:'當需要將路牌文字固定在木路牌上，或把武器裝備在角色手上隨主體移動時，應使用哪項工具？',
+ opts:[['A','Offset（軸心偏移）'],['B','Link / Attach（連結 / 黏合）'],['C','Hide（隱藏）'],['D','Teleport（傳送點）']], ans:'B',
+ answer:'B　Link / Attach（連結 / 黏合）',
+ why:`<p>Attach 會把一件物件「黏」在另一件物件上。之後主體移動、轉動，被黏上去的物件會<b>一齊跟着動</b>，例如武器永遠留在角色手上。</p>`,
+ wrong:{A:'Offset 是改變物件的「軸心」位置（物件繞哪一點旋轉），不會令兩件物件黏在一起。',C:'Hide 只會令物件看不見，與跟隨移動無關。',D:'Teleport 是把角色或鏡頭瞬間傳送到另一個位置。'},
+ mistakes:`<ul><li>與「組合（Group）」混淆。Group 是把幾件物件當成一件來編輯；Attach 強調「跟住主體一齊動」。第 18–20 題會再講。</li></ul>`,
+ note:'答 B 得 2 分。'});
+
+Q.push({id:5, part:'乙部', marks:2, lv:'淺', short:'迴圈不卡住其他程式',
+ title:'在編寫駱駝商隊無盡巡邏程式時，為了確保迴圈動作不會卡住其他程式同時運行，應使用哪個控制積木？',
+ opts:[['A','暫停 1 秒（Wait）'],['B','重啟場景（Restart Scene）'],['C','平行運行（Run parallel）'],['D','結束專案（End Project）']], ans:'C',
+ answer:'C　平行運行（Run parallel）',
+ why:`<p>「永遠」迴圈是不會完結的，排在它下面的積木永遠等不到執行。<b>平行運行</b>就像開兩條行車線：駱駝巡邏在一條線一直行，其他程式在另一條線<b>同時</b>運行，互不阻礙。</p>`,
+ wrong:{A:'Wait 只是停一停再繼續，迴圈依然會卡住後面的程式。',B:'Restart Scene 會把整個場景重新開始，巡邏也會被打斷。',D:'End Project 會直接結束整個作品。'},
+ mistakes:`<ul><li>以為「加暫停」可以讓其他程式有時間運行，其實程式仍然是一句接一句執行，排在後面的程式還是要等。</li></ul>`,
+ note:'答 C 得 2 分。'});
+
+Q.push({id:6, part:'乙部', marks:2, lv:'淺', short:'不受地心吸力的鏡頭',
+ title:'攝影機的「鏡頭位移」設定中，哪一種模式可以讓玩家自由移動、搖頭，且「不受地心吸力影響」（可配合 Q 及 E 鍵上下移動）？',
+ opts:[['A','固定視圖'],['B','位置固定'],['C','走路'],['D','飛翔']], ans:'D',
+ answer:'D　飛翔',
+ why:`<p>「飛翔」模式就像戴上隱形翼：可以前後左右移動、轉頭，還可以用 Q／E 鍵向上或向下飛，不會被地心吸力拉回地面。</p>`,
+ wrong:{A:'固定視圖：鏡頭完全不動，玩家不能移動也不能轉頭。',B:'位置固定：可以轉頭四圍望，但站在原地不能移動。',C:'走路：可以移動，但會受地心吸力影響，只能在地面行走，不能升空。'},
+ mistakes:`<ul><li>選「走路」：走路也可以自由移動，但題目重點是「<b>不受地心吸力影響</b>」和「<b>Q、E 上下移動</b>」，只有飛翔做到。</li></ul>`,
+ note:'答 D 得 2 分。'});
+
+Q.push({id:7, part:'乙部', marks:2, lv:'淺', short:'攝影機穿過物件',
+ title:'若要允許攝影機以透明的形態像空氣般穿過物件，我們應剔除哪個屬性？',
+ body:'<p>答：<span class="blank" data-a="碰撞（Collision）" style="min-width:10em"></span></p>',
+ answer:'碰撞（Collision）',
+ why:`<p>「碰撞」打剔時，物件就像一道實牆，攝影機行到面前會被擋住。把碰撞<b>剔除</b>後，系統不再計算撞擊，攝影機就可以像空氣一樣穿過去。</p>`,
+ mistakes:`<ul><li>答「隱藏」：隱藏是令物件<b>看不見</b>，但看不見不等於可以穿過。題目要的是「穿過」，所以是碰撞。</li><li>答「透明」：題目中的「透明」只是形容，不是屬性名稱。</li></ul>`,
+ note:'答「碰撞」或「Collision」得 2 分。'});
+
+Q.push({id:8, part:'乙部', marks:4, lv:'淺', short:'圖示配對',
+ title:'把以下各項配對起來。',
+ body:`<svg viewBox="0 0 640 330" class="q8svg" style="width:640px">
+  ${[0,1,2,3].map(i=>`<image href="${IMG['ic'+i]||''}" x="40" y="${15+i*78}" width="64" height="64"/><circle cx="150" cy="${47+i*78}" r="9" class="dot"/>`).join('')}
+  ${['旋轉物件','調較高度','調較大小','調較位置'].map((t,i)=>`<circle cx="420" cy="${47+i*78}" r="9" class="dot"/><text x="445" y="${56+i*78}" font-size="26">${t}</text>`).join('')}
+  <g class="q8lines"></g></svg>`,
+ answer:'旋轉圖示 → 旋轉物件；四方向箭咀 → 調較位置；上下箭咀 → 調較高度；四角放大 → 調較大小',
+ why:`<ul><li><b>彎曲箭咀圍住物件</b>：表示「轉」，所以是旋轉物件。</li><li><b>上下左右四個箭咀</b>：可以向四面八方推動，所以是在地面上調較位置。</li><li><b>只有上、下兩個箭咀</b>：只能升或降，所以是調較高度（Z 軸，見第 2 題）。</li><li><b>四角向外的箭咀</b>：向外拉開＝放大，所以是調較大小。</li></ul>`,
+ mistakes:`<ul><li>「四方向箭咀」和「上下箭咀」最易調轉。記住：<b>四個方向＝位置（平面移動）</b>；<b>只有上下＝高度</b>。</li></ul>`,
+ note:'每條正確連線 1 分，共 4 分。',
+ onStage(s, card){
+  const g = $('.q8lines', card); if(!g) return;
+  g.innerHTML = '';
+  if(s<1) return;
+  [[0,0],[1,3],[2,1],[3,2]].forEach(([a,b],k)=>{
+    const y1=47+a*78, y2=47+b*78;
+    const L = document.createElementNS('http://www.w3.org/2000/svg','line');
+    L.setAttribute('x1',150);L.setAttribute('y1',y1);L.setAttribute('x2',420);L.setAttribute('y2',y2);
+    L.setAttribute('stroke-width','4'); L.setAttribute('class','svgline');
+    const len = Math.hypot(270, y2-y1);
+    L.style.strokeDasharray = len; L.style.strokeDashoffset = len;
+    g.appendChild(L);
+    later(k*450, ()=>anim(.5, p=>{ L.style.strokeDashoffset = len*(1-p); }));
+  });
+ }});
+
+Q.push({id:9, part:'乙部', marks:2, lv:'淺', short:'更改顏色',
+ title:'若要更改物件的顏色，應點擊哪個選項？',
+ body:'<p>答：<span class="blank" data-a="材質（Material）" style="min-width:10em"></span></p>',
+ answer:'材質（Material）',
+ why:`<p>在 Delightex 點擊物件後，顏色和質感（例如木、金屬、玻璃）都放在「<b>材質</b>」選項裏。想改顏色，就要先打開材質。</p>`,
+ mistakes:`<ul><li>答「顏色」或「Colour」：介面上沒有一個叫「顏色」的獨立選項，顏色是在「材質」入面揀的。</li></ul>`,
+ note:'答「材質」或「Material」得 2 分。'});
+
+Q.push({id:10, part:'乙部', marks:2, lv:'淺', short:'say 還是 think',
+ title:'點擊「說或想（Speech）」功能後，應選擇「say」還是「think」來讓角色說話？',
+ body:'<p>答：<span class="blank" data-a="say" style="min-width:6em"></span></p>',
+ answer:'say',
+ why:`<p><b>say</b> 會在角色頭上顯示「對話氣泡」，代表角色<b>講出口</b>；<b>think</b> 顯示的是一粒粒小圓點連着的「思考雲」，代表角色<b>心裏想</b>，別人聽不到。題目問「說話」，所以選 say。</p>`,
+ mistakes:`<ul><li>兩個都會顯示文字，所以容易以為沒分別。分辨方法：看氣泡形狀，<b>對話氣泡＝say，思考雲＝think</b>。</li></ul>`,
+ note:'答 say 得 2 分。'});
+
+Q.push({id:11, part:'乙部', marks:2, lv:'中', short:'SIFT 的 S 和 I',
+ title:'在事實查證（Fact Check）的「SIFT 法則」中，英文字母 S 和 I 分別代表什麼？',
+ body:'<p>S：<span class="blank" data-a="Stop（停下來）" style="min-width:10em"></span>　　I：<span class="blank" data-a="Investigate（調查來源）" style="min-width:12em"></span></p>',
+ answer:'S ＝ Stop（停下來）；I ＝ Investigate the source（調查來源）',
+ why:`<p>SIFT 是看到網上消息時的四個步驟：</p><ol><li><b>S – Stop 停下來</b>：先別急着相信或轉發。</li><li><b>I – Investigate the source 調查來源</b>：誰發佈的？可靠嗎？</li><li><b>F – Find better coverage 尋找更好的報道</b>：其他可靠媒體有沒有報道？</li><li><b>T – Trace claims 追溯原文</b>：找出最原本的出處。</li></ol>`,
+ mistakes:`<ul><li>S 答成 Search（搜尋）：第一步不是搜尋，而是<b>先停下來</b>。</li><li>I 答成 Information 或 Internet：I 是動詞 <b>Investigate（調查）</b>。</li></ul>`,
+ note:'S（Stop／停下來）1 分；I（Investigate／調查來源）1 分。中文或英文均可。'});
+
+Q.push({id:12, part:'乙部', marks:2, lv:'中', short:'WASD 漫遊',
+ title:'在電腦端進行第一人稱漫遊操作時，使用哪四個鍵盤按鍵控制前、左、後、右移動？',
+ body:`<div style="display:grid;grid-template-columns:repeat(3,70px);gap:8px;margin:8px 0">
+  <span></span><div class="kbd" style="border:3px solid var(--line);border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700"><span class="blank" data-a="W" style="min-width:1.5em;border:none"></span></div><span></span>
+  ${['A','S','D'].map(k=>`<div style="border:3px solid var(--line);border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700"><span class="blank" data-a="${k}" style="min-width:1.5em;border:none"></span></div>`).join('')}</div>`,
+ answer:'W、A、S、D（W 前、A 左、S 後、D 右）',
+ why:`<p>W、A、S、D 四個鍵在鍵盤左邊排成一個「倒 T 字」，形狀和方向鍵一樣：上面的 W 是前，下面一排 A、S、D 分別是左、後、右。左手按 WASD，右手用滑鼠轉視角，是電腦遊戲最常見的操作。</p>`,
+ mistakes:`<ul><li>次序寫錯：題目問「前、左、後、右」，對應 <b>W、A、S、D</b>。</li><li>答方向鍵 ↑←↓→：題目問的是四個「字母」按鍵。</li></ul>`,
+ note:'答 W、A、S、D 得 2 分。'});
+
+Q.push({id:13, part:'乙部', marks:2, lv:'中', short:'變數的作用',
+ title:'在程式編寫中，「變數（Variable）」的作用是什麼？',
+ answer:'就像一個貼有標籤的盒子，用來存放並隨時修改或更新數據（例如記錄玩家得分 Score）。',
+ why:`<p>想像一個貼上「Score」標籤的盒子：遊戲開始時放入 0，每找到一件寶物就把盒子入面的數字加 1。程式隨時可以<b>打開盒子看數值</b>，也可以<b>改變數值</b>。這就是變數。</p>
+ <div class="vizbox"><h4>📦 示範：變數 Score</h4><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+ <div style="border:4px solid var(--accent);border-radius:12px;padding:6px 26px;text-align:center"><div style="font-size:16px;color:var(--sub)">標籤：Score</div><div class="q13v" style="font-size:52px;font-weight:700;color:var(--accent)">0</div></div>
+ <button class="vbtn q13a">💎 找到寶物（Score + 1）</button><button class="vbtn q13r">↺ 重設為 0</button><span class="q13m" style="font-size:20px"></span></div></div>`,
+ mistakes:`<ul><li>只答「存放數據」：要寫出變數可以<b>隨時修改／更新</b>，才是完整答案。</li><li>與「常數」混淆：常數是固定不變的，變數會變。</li></ul>`,
+ note:'需提及「存放數據」及「可修改／更新」，答得完整得 2 分；只答其一酌情給 1 分。',
+ mount(card){
+  let v=0; const out=$('.q13v',card), m=$('.q13m',card);
+  $('.q13a',card).onclick=()=>{ v++; out.textContent=v; m.textContent = v===3 ? '✔ Score == 3 成立，過關！（連繫第 16 題）' : ''; };
+  $('.q13r',card).onclick=()=>{ v=0; out.textContent=0; m.textContent=''; };
+ }});
+
+Q.push({id:14, part:'乙部', marks:2, lv:'中', short:'2D 與 3D 座標',
+ title:'2D 繪圖與 3D 建模在座標軸上有什麼分別？',
+ answer:'2D 只有長度和闊度（X、Y 軸）；3D 包含長、闊、高（X、Y、Z 軸）。',
+ why:`<p>2D 就像畫在紙上的圖，只有兩條軸（X、Y），所以是平的。3D 多了一條 <b>Z 軸</b>，代表高度（或深度），物件才有立體感，可以從不同角度觀看。</p>
+ <svg viewBox="0 0 560 200" style="width:560px">
+  <text x="20" y="24" font-size="20" font-weight="700">2D</text>
+  <line x1="40" y1="170" x2="210" y2="170" stroke="#d33" stroke-width="4"/><text x="215" y="176" font-size="20">X</text>
+  <line x1="40" y1="170" x2="40" y2="40" stroke="#2a2" stroke-width="4"/><text x="34" y="34" font-size="20">Y</text>
+  <rect x="70" y="100" width="90" height="60" fill="none" stroke-width="3" class="svgline"/>
+  <text x="300" y="24" font-size="20" font-weight="700">3D</text>
+  <line x1="340" y1="170" x2="510" y2="170" stroke="#d33" stroke-width="4"/><text x="515" y="176" font-size="20">X</text>
+  <line x1="340" y1="170" x2="420" y2="110" stroke="#2a2" stroke-width="4"/><text x="425" y="108" font-size="20">Y</text>
+  <line x1="340" y1="170" x2="340" y2="40" stroke="#36c" stroke-width="4"/><text x="334" y="34" font-size="20">Z</text>
+  <g fill="none" stroke-width="3" class="svgline"><rect x="370" y="110" width="70" height="50"/><rect x="395" y="90" width="70" height="50"/><line x1="370" y1="110" x2="395" y2="90"/><line x1="440" y1="110" x2="465" y2="90"/><line x1="440" y1="160" x2="465" y2="140"/><line x1="370" y1="160" x2="395" y2="140"/></g>
+ </svg>`,
+ mistakes:`<ul><li>只答「3D 比較立體」：要寫出<b>軸的數目</b>（2 條 vs 3 條）或 <b>X、Y vs X、Y、Z</b>，這題問的是座標軸。</li></ul>`,
+ note:'2D（X、Y）與 3D（X、Y、Z）的分別寫得清楚得 2 分。'});
+
+Q.push({id:15, part:'乙部', marks:2, lv:'中', short:'背景音格式',
+ title:'在 Delightex 載入沙漠呼嘯風聲作為「背景音」時，支援下列哪一種聲音檔案格式？',
+ opts:[['A','.obj'],['B','.stl'],['C','.mp3'],['D','.jpg']], ans:'C',
+ answer:'C　.mp3',
+ why:`<p>只有 <b>.mp3</b> 是聲音檔案。看副檔名就知道檔案類型：</p>`,
+ wrong:{A:'.obj 是 3D 模型檔案（可以上載 3D 物件）。',B:'.stl 也是 3D 模型檔案（常用於 3D 打印）。',D:'.jpg 是圖片檔案。'},
+ mistakes:`<ul><li>.obj 和 .stl 在上載 3D 模型時見過，所以覺得「眼熟」就揀。記住：聲音 → .mp3、.wav；圖片 → .jpg、.png；3D 模型 → .obj、.stl。</li></ul>`,
+ note:'答 C 得 2 分。'});
+
+Q.push({id:16, part:'乙部', marks:2, lv:'中', short:'雙等號 ==',
+ title:'在過關判定的程式邏輯中，使用雙等號 If [Score == 3] 來檢驗玩家是否找齊 3 件寶物，其中的雙等號（==）代表什麼？',
+ opts:[['A','數學加法'],['B','邏輯比較（檢驗是否等於）'],['C','刪除變數'],['D','隱藏物件']], ans:'B',
+ answer:'B　邏輯比較（檢驗是否等於）',
+ why:`<p><b>==</b> 是在「問問題」：「Score 是不是等於 3？」答案只有「是（真）」或「否（假）」。如果是，就執行過關的程式。</p><p>要分清：單一個 <b>=</b> 是「把數值放入變數」（Score = 0），雙等號 <b>==</b> 是「比較是否相等」。</p>`,
+ wrong:{A:'加法用 +，不是 ==。',C:'== 只是比較，不會改變或刪除變數。',D:'與隱藏物件完全無關。'},
+ mistakes:`<ul><li>以為 == 和 = 意思一樣。可以這樣記：<b>一個 = 是「放」，兩個 == 是「問」</b>。</li></ul>`,
+ note:'答 B 得 2 分。'});
+
+Q.push({id:17, part:'乙部', marks:5, lv:'中', short:'插入建築物件步驟',
+ title:'依序排列插入建築物件的步驟。（只需寫出英文字母）',
+ body:`<div class="cards17">${[['A','編輯大小和顏色。'],['B','從列表中選擇您想要的物件，例如面板（Text panel）、球體（ellipsoid）或圓柱體（cylinder）。'],['C','選擇建築物件（Building）分類。'],['D','將所選物件拖曳到您的場景中。'],['E','點擊庫（Library）。']].map(c=>`<div class="c17" data-l="${c[0]}"><span class="st"></span><span class="L">${c[0]}</span>${c[1]}</div>`).join('')}</div>`,
+ answer:'E → C → B → D → A',
+ why:`<p>想像去超級市場買東西：</p><ol><li><b>E 點擊庫</b>：先走入超級市場（打開倉庫）。</li><li><b>C 選擇建築物件分類</b>：去對的貨架。</li><li><b>B 選擇物件</b>：從貨架揀出想要的貨品。</li><li><b>D 拖曳到場景</b>：放入購物車（放進你的世界）。</li><li><b>A 編輯大小和顏色</b>：物件已經在場景裏，才可以修改。</li></ol>`,
+ mistakes:`<ul><li>把 A 放在前面：物件<b>未放入場景之前</b>是不能編輯大小和顏色的，所以 A 一定是最後一步。</li><li>B 和 C 調轉：要先選「分類」，列表才會出現物件讓你選。</li></ul>`,
+ note:'每格 1 分，共 5 分（按位置逐格對答案）。',
+ onStage(s, card){
+  const box = $('.cards17', card); if(!box) return;
+  const order = s>=1 ? ['E','C','B','D','A'] : ['A','B','C','D','E'];
+  const cards = $$('.c17', box);
+  const first = new Map(cards.map(c=>[c, c.getBoundingClientRect()]));
+  order.forEach((l,i)=>{ const c = box.querySelector(`.c17[data-l="${l}"]`); box.appendChild(c); c.classList.toggle('arr', s>=1); $('.st',c).textContent = '步驟 '+(i+1); });
+  cards.forEach(c=>{ const a=first.get(c), b=c.getBoundingClientRect(); const dx=a.left-b.left, dy=a.top-b.top;
+    c.style.transition='none'; c.style.transform=`translate(${dx}px,${dy}px)`;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ c.style.transition='transform .8s cubic-bezier(.3,.8,.3,1)'; c.style.transform=''; })); });
+ }});
+
+Q.push({id:18, part:'乙部', marks:2, lv:'中', short:'Attach 的目的',
+ title:'連結（Attach）功能的主要目的是什麼？',
+ answer:'快速合併不同的物件',
+ why:`<p>Attach 會把一件物件「黏」在另一件主體物件上。黏好之後，<b>主體移動或轉動，被連結的物件就會跟着一齊動</b>，好像真的連成一體。</p>
+ <p>例子：第 4 題武器跟着角色的手；第 19 題女孩跟着白兔跳。</p>
+ <table class="mt"><tr><th></th><th>連結 Attach</th><th>組合 Group（第 20 題）</th></tr>
+ <tr><td>做法</td><td>把物件黏到「主體」上</td><td>把幾件物件包成一組</td></tr>
+ <tr><td>重點</td><td>被連結物件<b>跟隨主體</b>移動（主體動畫、程式移動時都會跟）</td><td>方便<b>一次過選取、移動、編輯</b></td></tr>
+ <tr><td>例子</td><td>騎士騎馬、武器在手</td><td>用幾個方塊砌成一間屋</td></tr></table>`,
+ mistakes:`<ul><li>Attach 和 Group 都是「把物件放在一起」，所以容易混淆。分辨重點：<b>Attach 有主從關係（跟住主體動）；Group 是平等地綁成一組</b>。</li></ul>`,
+ note:'參考答案：「快速合併不同的物件」得 2 分。答「令物件跟隨另一物件一齊移動」亦應接受。'});
+
+Q.push({id:19, part:'乙部', marks:2, lv:'中', short:'女孩騎白兔',
+ title:'若想製作一個女孩騎在巨型白兔上的場景，但女孩看來卻似是浮在空中靜止不動，而非騎在白兔上。下圖為所製的動畫，建議如何改善之。',
+ body:`<img src="${IMG.rabbit||''}" alt="女孩與白兔動畫的四個畫面" style="max-width:100%;border-radius:10px;border:1px solid var(--line)">`,
+ answer:'把女孩連結（Attach）到白兔的背部',
+ why:`<p>白兔在播放跳躍動畫，但女孩只是「放」在白兔上面，兩者沒有任何關係，所以白兔跳上跳落，女孩卻留在原位，看起來像浮在半空。把女孩<b>連結（Attach）</b>到白兔背部後，女孩就會跟着白兔一齊上下移動。</p>
+ <div class="vizbox"><h4>🐇 示範：未連結 vs 已連結</h4>
+ <div class="attdemo"><div class="stagebox hopping q19a"><div class="rab">🐇</div><div class="girl">👧</div></div>
+ <div><div class="seg q19seg"><button data-v="0" class="on">未連結（原本）</button><button data-v="1">已連結 Attach</button></div>
+ <p class="q19t" style="font-size:20px">白兔在跳，女孩卻停在原位 → 好像浮在空中。</p></div></div></div>`,
+ mistakes:`<ul><li>答「把女孩放低一點」或「調較位置」：位置再準，白兔一跳，女孩還是會脫離白兔。問題不在位置，而是兩者<b>沒有連結</b>。</li><li>答「組合（Group）」：組合主要方便一齊編輯，不能令女孩跟隨白兔的動畫。</li></ul>`,
+ note:'答出「連結／Attach 女孩到白兔（背部）」得 2 分。',
+ mount(card){
+  const g=$('.q19a .girl',card), t=$('.q19t',card);
+  $$('.q19seg button',card).forEach(b=>b.onclick=()=>{
+    $$('.q19seg button',card).forEach(x=>x.classList.toggle('on',x===b));
+    const on=b.dataset.v==='1'; g.classList.toggle('att',on);
+    t.textContent = on ? '女孩已連結到白兔背部 → 跟着白兔一齊跳，像真的騎在上面。' : '白兔在跳，女孩卻停在原位 → 好像浮在空中。';
+  });
+ }});
+
+Q.push({id:20, part:'乙部', marks:2, lv:'中', short:'組合多個物件',
+ title:'如果要將多個物件組合成一個，方便同時移動和編輯，應該使用哪個功能？',
+ body:'<p>答：<span class="blank" data-a="組合（Group）" style="min-width:10em"></span></p>',
+ answer:'組合（Group）',
+ why:`<p>例如用幾個方塊和一個三角柱砌成一間屋，如果每次都要逐件移動就很麻煩。選取所有物件後按「<b>組合</b>」，它們就變成一個整體，一次過就可以移動、轉動或複製整間屋。</p>`,
+ mistakes:`<ul><li>答「連結（Attach）」：連結強調「跟隨主體」（見第 18 題的比較表）；題目重點是「<b>組合成一個，方便同時編輯</b>」，所以是 Group。</li><li>答「複製」：複製會多造一件，不是把物件合成一件。</li></ul>`,
+ note:'答「組合」或「Group」得 2 分。'});
+
+/* 21 */
+Q.push({id:21, part:'乙部', marks:4, lv:'中', short:'移動程式：時間與距離',
+ title:'閱讀以下程式。',
+ body:`${area(mv(2,'Casual boy',3,'往前','data-i="0"')+mv(1,'Casual boy',5,'往後','data-i="1"')+mv(3,'Casual boy',1,'往前','data-i="2"'))}
+ <p>(a) 空間播放時，「Causal boy」會在 <span class="blank" data-a="6"></span> 秒後停止移動。（2 分）</p>
+ <p>(b) 當它停止時，它現在的位置與原本的位置相距 <span class="blank" data-a="1"></span> 米。（2 分）</p>`,
+ answer:'(a) 6 秒　(b) 1 米',
+ why:`<p><b>(a)</b> 三塊積木是<b>一塊接一塊</b>執行的，所以時間要相加：2 + 1 + 3 = <b>6 秒</b>。</p>
+ <p><b>(b)</b> 往前記作「+」，往後記作「−」：+3 − 5 + 1 = <b>−1</b>，即停在原位後面 1 米。題目問「相距」多少米，距離不分方向，所以答 <b>1 米</b>。</p>
+ <div class="vizbox q21"></div>`,
+ mistakes:`<ul><li>(a) 只看最後一塊積木答 3 秒，或以為三塊同時執行。</li><li>(b) 把米數全部相加：3 + 5 + 1 = 9 米。這是「總共行了多少米」，不是「與原位相距多少米」。</li><li>(b) 答 −1 米：距離不會是負數。</li></ul>`,
+ note:'(a) 6 秒 2 分；(b) 1 米 2 分。',
+ mount(card){ vizQ21($('.q21',card), card); }});
+
+/* 22 */
+Q.push({id:22, part:'乙部', marks:4, lv:'深', short:'永遠＋重複',
+ title:'閱讀以下程式。描述「Causal boy」重覆運行的一系列動作。（需清楚列明每個動作、秒數及重覆次數）',
+ body: area(cblk('ctl','永遠',
+   blk('lk',`${F('Casual boy ⌄')} 說 ${F('“ 嗨! ”')} ${F(2)} 秒`,'data-k="say"')+
+   cblk('ctl',`重複 ${F(2)} times`, mv(0.5,'Casual boy',1,'向上','data-k="up"')+mv(0.5,'Casual boy',1,'向下','data-k="down"'),'data-k="rep"'),'data-k="fe"')),
+ answer:`<ol><li>Casual boy 說「嗨!」2 秒</li><li>用 0.5 秒（半秒）向上移動 1 米</li><li>用 0.5 秒向下移動 1 米</li><li>上下移動重複 2 次</li></ol>以上整組動作會<b>永遠</b>不斷重複。`,
+ why:`<p>這個程式有<b>兩層迴圈</b>：</p><ul><li><b>外層「永遠」</b>：包住所有積木，做完一輪又重新開始，永不停止。</li><li><b>內層「重複 2 times」</b>：只包住「向上」和「向下」兩塊，所以上下彈兩次。</li></ul>
+ <p>所以一輪是：說「嗨!」2 秒 → 上 → 下 → 上 → 下（每下 0.5 秒），一輪共 2 + 4 × 0.5 = <b>4 秒</b>，然後再說「嗨!」，如此類推。</p>
+ <div class="vizbox q22"></div>`,
+ mistakes:`<ul><li>漏寫「重複 2 次」或寫成「說嗨也重複 2 次」：「說」積木在內層迴圈<b>外面</b>，每輪只說一次。</li><li>秒數寫錯：0.5 秒不是 1 秒。</li><li>漏寫方向（向上／向下）或距離（1 米）。</li></ul>`,
+ note:'說「嗨」2 秒（1 分）；半秒向上移動 1 米（1 分）；半秒向下移動 1 米（1 分）；上下移動重複兩次（1 分）。',
+ mount(card){ vizQ22($('.q22',card), card); }});
+
+/* 23 */
+const ifQ23 = `<div class="ifblk"><div class="ih">當鼠標位於 ${F('Casual boy ⌄')}<span class="lab">是：</span></div><div class="ib">${blk('lk',`${F('Casual boy ⌄')} 說 ${F('“ 你好 ”')} ${F(2)} 秒`,'data-b="yes"')}</div><div class="im">否：</div><div class="ib">${blk('lk',`${F('Casual boy ⌄')} 說 ${F('“ 再見 ”')} ${F(2)} 秒`,'data-b="no"')}</div><div class="if_"></div></div>`;
+Q.push({id:23, part:'乙部', marks:3, lv:'中', short:'當鼠標位於',
+ title:'閱讀以下程式。下列哪項描述是正確的？',
+ body: area(ifQ23),
+ opts:[['A','點擊「Causal boy」，「Causal boy」會說 "你好" 2 秒。'],['B','點擊「Causal boy」，「Causal boy」會說 "再見" 2 秒。'],['C','當鼠標位於「Causal boy」，「Causal boy」會說 "你好" 2 秒。'],['D','當鼠標位於「Causal boy」，「Causal boy」會說 "再見" 2 秒。']], ans:'C',
+ answer:'C',
+ why:`<p>這是一個「如果…是／否」的條件積木，條件是「<b>鼠標是否位於</b> Casual boy 上」：</p><ul><li>是（鼠標在角色上）→ 執行上面一格：說「你好」2 秒。</li><li>否（鼠標不在角色上）→ 執行下面一格：說「再見」2 秒。</li></ul>
+ <div class="vizbox"><h4>🖱️ 試試看：把滑鼠移到角色上，再移開</h4><div class="hoverdemo"><div class="target q23t">🧑<span>Casual boy</span><div class="bubble q23b">再見</div></div><div class="q23p">${area(ifQ23)}</div></div><p class="q23m" style="font-size:20px;margin-top:30px">現在鼠標<b>不在</b>角色上 → 執行「否」→ 說「再見」</p></div>`,
+ wrong:{A:'程式裏沒有「點擊」事件，條件是「鼠標位於」，所以 A、B 都不對。',B:'同上，沒有點擊事件；而且「再見」是「否」的結果。',D:'鼠標位於角色時條件成立，執行的是「是」那一格，即說「你好」，不是「再見」。'},
+ mistakes:`<ul><li>把「當鼠標位於」當成「點擊」：鼠標「位於」只是把滑鼠移到角色上面（hover），不用按下去。</li><li>是／否兩格調轉：<b>上面一格是「是」，下面一格是「否」</b>。</li></ul>`,
+ note:'答 C 得 3 分。',
+ mount(card){
+  const t=$('.q23t',card), b=$('.q23b',card), m=$('.q23m',card), p=$('.q23p',card);
+  const set=on=>{ t.classList.toggle('in',on); b.textContent= on?'你好':'再見';
+    $('[data-b="yes"]',p).classList.toggle('run',on); $('[data-b="no"]',p).classList.toggle('run',!on);
+    m.innerHTML = on ? '鼠標<b>位於</b>角色上 → 條件成立，執行「是」→ 說「你好」' : '現在鼠標<b>不在</b>角色上 → 執行「否」→ 說「再見」'; };
+  t.addEventListener('mouseenter',()=>set(true)); t.addEventListener('mouseleave',()=>set(false));
+  t.addEventListener('touchstart',e=>{ e.preventDefault(); set(!t.classList.contains('in')); },{passive:false});
+  set(false);
+ }});
+
+/* 24 */
+const q24blk = blk('mo two', `<div class="ln">旋轉 ${F('Dog ⌄')} ${D('順时针')} by ${F('360°')}</div><div class="ln">使用半徑 ${F(3)} 公尺在 ${F(3)} 秒。</div>`);
+Q.push({id:24, part:'乙部', marks:3, lv:'中', short:'繞圈旋轉',
+ title:'閱讀以下程式。下列哪項描述是正確的？',
+ body: area(q24blk),
+ opts:[['A','「Dog」會在 3 秒內，以 3 公尺為半徑的圓形，順時針旋轉 1 個圈。'],['B','「Dog」會在 3 秒內，以 3 公尺為半徑的圓形，逆時針旋轉 1 個圈。'],['C','「Dog」會在 1 秒內，以 3 公尺為半徑的圓形，順時針旋轉 1 個圈。'],['D','「Dog」會在 3 秒內，以 1 公尺為半徑的圓形，順時針旋轉 1 個圈。']], ans:'A',
+ answer:'A',
+ why:`<p>逐個數值對應積木：</p><ul><li><b>順时针</b> → 順時針</li><li><b>360°</b> → 剛好轉 1 個圈</li><li><b>半徑 3 公尺</b> → 圓形的半徑是 3 米</li><li><b>在 3 秒</b> → 用 3 秒完成</li></ul><p>四項全部吻合的只有 A。</p>
+ <div class="vizbox q24"></div>`,
+ wrong:{B:'積木選的是「順时针」，不是逆時針。',C:'時間是 3 秒，不是 1 秒。',D:'半徑是 3 公尺，不是 1 公尺（D 把「1 個圈」的 1 誤當成半徑）。'},
+ mistakes:`<ul><li>積木有兩個「3」，容易混淆：一個是<b>半徑（公尺）</b>，一個是<b>時間（秒）</b>。看清楚數字後面的單位。</li></ul>`,
+ note:'答 A 得 3 分。',
+ mount(card){ vizQ24($('.q24',card)); }});
+
+/* 25 */
+Q.push({id:25, part:'乙部', marks:3, lv:'深', short:'重複移動的距離',
+ title:'閱讀以下程式。點擊播放後，「Causal girl」最終位置與最初位置的距離是多少？',
+ body: area(cblk('ctl',`重複 ${F(2)} times`, mv(1,'Casual girl',3,'往前','data-i="f"')+mv(1,'Casual girl',4,'向左','data-i="l"'))),
+ opts:[['A','7 米。'],['B','8 米。'],['C','9 米。'],['D','10 米。']], ans:'D',
+ answer:'D　10 米',
+ why:`<p>重複 2 次，所以總共：<b>往前 3 + 3 = 6 米</b>，<b>向左 4 + 4 = 8 米</b>。</p>
+ <p>「往前」和「向左」互相垂直，起點、終點和轉角組成一個<b>直角三角形</b>：兩條直角邊是 6 米和 8 米，起點到終點的直線就是斜邊。</p>
+ <p>用勾股定理（畢氏定理）：√(6² + 8²) = √(36 + 64) = √100 = <b>10 米</b>。也可以記：6-8-10 就是 3-4-5 三角形放大兩倍。</p>
+ <div class="vizbox q25"></div>`,
+ wrong:{A:'7 米 = 3 + 4，只計了一次，忘記「重複 2 times」，而且把兩個方向直接相加。',B:'8 米只是向左的總距離，漏了往前的 6 米。',C:'9 米沒有根據，可能是估計出來的。'},
+ mistakes:`<ul><li>把所有米數相加：3 + 4 + 3 + 4 = 14 米。這是「總共行了多少米」，但題目問的是起點和終點的<b>直線距離</b>。</li><li>忘記「重複 2 times」，只計一輪。</li><li>「往前」和「向左」方向不同，不能直接相加，要用直角三角形計。</li></ul>`,
+ note:'答 D 得 3 分。',
+ mount(card){ vizQ25($('.q25',card)); }});
+
+/* 26 */
+const P26 = {
+ hat: '<div class="hatblk">▶ 當播放被點擊</div>',
+ spin: v=>blk('mo',`在 ${F(1)} 秒內用 ${D('順时针')} ${F('360°')} 轉動 ${F('Dog ⌄')}`),
+ panel: (a,b)=>blk('lk two',`<div class="ln">顯示帶有名稱的信息面板 ${F(a)}</div><div class="ln">文本 ${F(b)}</div><div class="ln">圖片 ${D('無圖像')}</div>`),
+ act: inner=>cblk('ev',`激活 ${F('Dog ⌄')}`, inner),
+ run: blk('lk',`設置一個驅動 ${D('Dog')} 到 ${D('Run')} 的循環`),
+ forever: inner=>cblk('ctl','永遠', inner),
+ orbit: blk('mo two',`<div class="ln">旋轉 ${F('Dog ⌄')} ${D('順时针')} by ${F('360°')}</div><div class="ln">使用半徑 ${F(2)} 公尺在 ${F(1)} 秒。</div>`)
+};
+Q.push({id:26, part:'乙部', marks:10, lv:'深', short:'Dog 程式設計',
+ title:'設計程式令角色「Dog」滿足以下條件：<br>(i) 將「Dog」設定至奔跑動作，自轉一圈後，再繞一圈奔跑，並不斷重複。<br>(ii) 當點擊「Dog」，信息面板將會彈出來，並顯示標題「你好嗎？」及文字「很好！」。',
+ body:`<p style="font-size:20px;color:var(--sub)">提示：你需要使用以下全部程式，並注意先後次序。</p>
+ <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">${P26.hat}${P26.spin()}${P26.panel('“  ”','“  ”')}${P26.act('')}${P26.run}${P26.forever('')}${P26.orbit}</div>`,
+ answer:'見下面逐塊砌好的程式（按「砌下一塊」）。<div class="vizbox q26"></div>',
+ why:`<p>整個程式由「當播放被點擊」開始，下面分成兩部分，各有分工：</p>
+ <ul><li><b>「激活 Dog」</b>：負責條件 (ii)。它不會即時執行，而是「等待」玩家點擊 Dog，被點擊時才執行裏面的「顯示帶有名稱的信息面板」，彈出「你好嗎？」／「很好！」。</li>
+ <li><b>「永遠」迴圈</b>：負責條件 (i)。先「設置一個驅動 Dog 到 Run 的循環」令 Dog 做奔跑動作，再「在 1 秒內…轉動 Dog」自轉一圈，再「旋轉 Dog…使用半徑 2 公尺」繞一圈奔跑，然後不斷重複。</li></ul>
+ <p>為甚麼「激活」要放在「永遠」<b>上面</b>？因為「永遠」迴圈不會完結，放在它下面的積木永遠不會被執行（同第 5 題的道理）。</p>`,
+ mistakes:`<ul><li>把「激活 Dog」放在「永遠」下面 → 點擊 Dog 不會有反應。</li><li>把「信息面板」放在「永遠」裏面 → 面板會不停彈出，而不是點擊才出現。</li><li>「自轉」和「繞圈」次序調轉：題目要求「<b>自轉一圈後，再繞一圈</b>」。</li><li>信息面板的標題和文字調轉：標題是「你好嗎？」，文本是「很好！」。</li></ul>`,
+ note:'激活 2 分；顯示（信息面板，內容正確）2 分；永遠 2 分；設置（Run）2 分；自轉 1 分；繞圈奔跑 1 分。共 10 分。',
+ mount(card){ vizQ26($('.q26',card)); }});
+
+/* ---------------- 丙部 ---------------- */
+Q.push({id:27, part:'丙部', marks:3, lv:'中', short:'完美提示詞公式',
+ title:'「完美提示詞公式」包含哪三個核心元素？',
+ answer:'角色設定（Role）、具體任務（Task）、格式要求（Format）',
+ why:`<p>給 AI 的指令越清楚，得到的答案越好。三個元素回答三個問題：</p>
+ <ul><li><b>角色設定 Role</b>：AI 要扮演誰？</li><li><b>具體任務 Task</b>：要 AI 做甚麼？</li><li><b>格式要求 Format</b>：答案要用甚麼形式？</li></ul>
+ <p>例子：「你是一位<u>絲綢之路導遊</u>（角色），請介紹敦煌、吐魯番和撒馬爾罕三個城市（任務），用<u>表格</u>列出每個城市的特色，每格不多於 20 字（格式）。」</p>`,
+ mistakes:`<ul><li>答「問題、答案、例子」等自創元素。</li><li>Role 答成「規則（Rule）」：R 代表 <b>Role 角色</b>。</li></ul>`,
+ note:'角色設定（Role）1 分；具體任務（Task）1 分；格式要求（Format）1 分。'});
+
+Q.push({id:28, part:'丙部', marks:1, lv:'深', short:'360° 相機鏡頭',
+ title:'許多小型 360° 相機是透過哪一種鏡頭來拍攝四周極寬闊的範圍？',
+ body:'<p>答：<span class="blank" data-a="魚眼鏡頭" style="min-width:8em"></span></p>',
+ answer:'魚眼鏡頭（Fisheye lens／超廣角鏡頭）',
+ why:`<p>魚眼鏡頭是向外凸出的鏡頭，可以拍到 180 度或以上的範圍，好像魚的眼睛一樣看得很闊。小型 360° 相機通常前後各有一個魚眼鏡頭，兩邊的畫面合起來（拼接）就成為 360° 全景。</p>`,
+ mistakes:`<ul><li>答「長焦鏡頭」或「變焦鏡頭」：這些是用來拍遠處的，拍攝範圍反而更窄。</li></ul>`,
+ note:'答「魚眼鏡頭」或「超廣角鏡頭」得 1 分。'});
+
+Q.push({id:29, part:'丙部', marks:2, lv:'中', short:'AI 幻覺查核',
+ title:'面對「AI 幻覺（AI Hallucination）」現象，下列哪一種做法最能有效進行事實查核？',
+ opts:[['A','完全相信 AI 的自信語氣，直接複製貼上作為功課'],['B','只要 AI 給出的數據看起來很複雜就代表正確'],['C','利用搜尋引擎交叉比對來源、留意知識庫時效性及運用常理判斷'],['D','要求 AI 再重複回答一次相同的問題以作確認']], ans:'C',
+ answer:'C',
+ why:`<p>「AI 幻覺」是指 AI 很有自信地說出錯誤或虛構的內容。要查證，就要用 <b>AI 以外</b>的方法：找其他可靠來源交叉比對、留意 AI 的資料是否過時、再用常理判斷是否合理。</p>`,
+ wrong:{A:'AI 語氣自信不代表內容正確，產生幻覺時一樣會很自信。',B:'數據看起來複雜，不代表是真的，AI 可以虛構看似專業的數字。',D:'同一個 AI 再答一次，可能再錯一次，甚至給出另一個錯誤答案。用<b>同一個來源</b>核對自己，不算查證。'},
+ mistakes:`<ul><li>選 D：問多一次好像是「確認」，但真正的查證要用<b>不同的、獨立的來源</b>（連繫第 11 題 SIFT 法則）。</li></ul>`,
+ note:'答 C 得 2 分。'});
+
+Q.push({id:30, part:'丙部', marks:2, lv:'深', short:'拼接不好',
+ title:'如果製作 360° 影片時「拼接（Stitching）」做得不好，畫面可能會出現什麼問題？',
+ answer:'可能會見到接縫，或者物件變形。',
+ why:`<p>360° 相機的兩個魚眼鏡頭各拍一半畫面（見第 28 題），「拼接」就是把兩半畫面縫合成一個完整的球形畫面。如果拼接得不好：</p>
+ <ul><li>兩半畫面交界會出現明顯的<b>接縫線</b>；</li><li>剛好在交界位置的人或物件會被<b>切開、錯位或變形</b>（例如手臂斷開、物件重影）。</li></ul>
+ <svg viewBox="0 0 560 170" style="width:560px">
+  <rect x="10" y="20" width="250" height="130" rx="8" fill="none" stroke-width="3" class="svgline"/><rect x="290" y="20" width="250" height="130" rx="8" fill="none" stroke-width="3" class="svgline"/>
+  <text x="70" y="15" font-size="17">拼接良好：看不到接縫</text><text x="355" y="15" font-size="17">拼接不好：接縫＋錯位</text>
+  <line x1="135" y1="20" x2="135" y2="150" stroke="#999" stroke-dasharray="4 6" stroke-width="2"/>
+  <rect x="95" y="70" width="80" height="50" fill="#4b9ee0"/>
+  <line x1="415" y1="20" x2="415" y2="150" stroke="#c0262d" stroke-width="4"/>
+  <rect x="375" y="62" width="40" height="50" fill="#4b9ee0"/><rect x="415" y="80" width="40" height="44" fill="#4b9ee0"/>
+ </svg>`,
+ mistakes:`<ul><li>答「畫面模糊」或「沒有聲音」：模糊多數是對焦或解像度問題，不是拼接問題。拼接問題集中在<b>兩個畫面交界的位置</b>。</li></ul>`,
+ note:'答出「接縫」或「物件變形／錯位」其中一項，表達清楚得 2 分。'});
+
+Q.push({id:31, part:'丙部', marks:2, lv:'中', short:'今日的 AI',
+ title:'根據《Content Forge AI 基礎理論》，「今日的 AI」主要能做到下列哪三項工作？',
+ opts:[['A','維修電腦硬體、運送包裹、烹飪食物'],['B','撰寫文章、編寫程式、設計測驗'],['C','替代人類參加運動比賽、進行外科手術、駕駛飛機'],['D','預測彩票號碼、閱讀人類大腦思想、製造實體機器人']], ans:'B',
+ answer:'B',
+ why:`<p>今日常用的生成式 AI（例如聊天機械人）擅長處理<b>文字和資訊</b>：寫文章、寫程式、出題目。它們沒有身體，主要在電腦裏面處理內容。</p>`,
+ wrong:{A:'這些是需要實體動手的工作，聊天式 AI 自己做不到。',C:'參加運動比賽、獨立做手術、駕駛飛機都超出今日 AI 的能力，仍需人類負責。',D:'彩票是隨機的，沒有人能預測；AI 也不能閱讀人腦的思想。'},
+ mistakes:`<ul><li>被科幻電影影響，以為 AI 無所不能。記住：今日的 AI 主要是「<b>生成內容</b>」的工具。</li></ul>`,
+ note:'答 B 得 2 分。'});
+
+/* ---------------- 丁部 ---------------- */
+Q.push({id:32, part:'丁部', marks:5, lv:'淺', short:'Franco 的五個轉變',
+ title:'雙相情緒病患者 Franco 在接受 VR 社交認知訓練後，在處事和情緒上有哪五方面的轉變？',
+ body: article('q'),
+ answer:`<ol><li>自覺頭腦變得清晰</li><li>學會凡事「實事求是」</li><li>面對突發社交情況不再隨便猜測或妄下定論</li><li>會先觀察證據、理清思緒</li><li>減少負面情緒</li></ol><span style="font-size:20px">全部出自第 8 段（原文已用黃色標示及編號）</span>`,
+ why:`<p>題目有關鍵字「<b>接受訓練後</b>」，所以要找描述 Franco「之後」的段落 → 第 8 段開頭就是「在接受 VR 社交認知訓練後」。這一句用逗號分開了五個轉變，剛好是五分。</p>
+ <p><b>答閱讀理解的技巧：</b></p><ol><li>先在題目圈出關鍵字（例如「接受訓練後」「五方面」）。</li><li>在原文找出對應段落，用筆圈出關鍵句。</li><li>每一點只寫一個獨立的意思，不要重複，也不要把兩點合成一點。</li></ol>`,
+ mistakes:`<ul><li>抄第 7 段「以往與人相處時較為主觀」：這是訓練<b>之前</b>的情況，不是轉變。</li><li>把第 3 點和第 4 點合成一點（「不再猜測，而是先觀察證據」），結果只得四點。</li><li>寫醫院的做法（例如 VR 眼鏡、360 度影片），而不是 Franco 本人的轉變。</li></ul>`,
+ note:'每項 1 分，共 5 分。意思正確即可，不必一字不差。',
+ onStage(s,card){ hlArticle(card,s); }});
+
+Q.push({id:33, part:'丁部', marks:5, lv:'淺', short:'引入 VR 的五個原因',
+ title:'青山醫院為何在 2013 年推出的傳統訓練基礎上，進一步引入 VR 技術進行社交認知訓練？試根據文章歸納出五個原因。',
+ body: article('r'),
+ answer:`<ol><li>傳統紙筆或平面影片訓練較為沉悶（第 1／6 段）</li><li>傳統訓練難以讓患者反覆體驗（第 6 段）</li><li>希望提升患者的治癒動機（第 5 段）</li><li>讓患者置身於高像真度的「安全練習場」中反覆練習（第 6 段）</li><li>單靠藥物治療對提升社交認知的幫助較為間接，必須配合系統化訓練（第 4 段）</li></ol>`,
+ why:`<p>這題要「<b>歸納</b>」，即答案分散在不同段落，要自己整理。可以從兩個角度去找：</p>
+ <ul><li><b>傳統方法的缺點</b>：沉悶（第 1、6 段）、難以反覆體驗（第 6 段）。</li><li><b>VR 的好處／醫院的目標</b>：提升治癒動機（第 5 段）、高像真「安全練習場」可反覆練習（第 6 段）、藥物幫助間接，需要系統化訓練（第 4 段）。</li></ul>
+ <p>原文中第 1 段和第 6 段都提到「沉悶」，但只算<b>一個原因</b>，不能當兩點。</p>`,
+ mistakes:`<ul><li>「沉悶」寫兩次當兩分。</li><li>寫第 9 段的未來計劃（擴展至兒童服務、結合 AI），這些是將來的打算，不是引入 VR 的原因。</li><li>直接抄整段，沒有分點，改卷時難以給分。</li></ul>`,
+ note:'每項 1 分，共 5 分。重複的意思只計一次。',
+ onStage(s,card){ hlArticle(card,s); }});
+
+/* =========================================================
+   互動視覺化
+   ========================================================= */
+function vizQ21(el, card){
+  const segs=[{t0:0,d:2,a:0,b:3,lab:'① +3'},{t0:2,d:1,a:3,b:-2,lab:'② −5'},{t0:3,d:3,a:-2,b:-1,lab:'③ +1'}];
+  const X=m=>380+m*80;
+  let ticks=''; for(let m=-4;m<=4;m++) ticks+=`<line x1="${X(m)}" y1="84" x2="${X(m)}" y2="96" class="svgline" stroke-width="2"/><text x="${X(m)}" y="120" font-size="20" text-anchor="middle">${m>0?'+'+m:m}</text>`;
+  el.innerHTML=`<h4>▶ 逐步模擬（每按一次「下一步」執行一塊積木）</h4>
+   <div><div class="q21prog"></div><div style="margin-top:10px">
+   <svg viewBox="0 0 760 210" style="width:100%;max-width:1000px"><line x1="40" y1="90" x2="720" y2="90" class="svgline" stroke-width="3"/>${ticks}
+    <text x="380" y="140" font-size="16" text-anchor="middle" fill="currentColor">原位</text>
+    <text x="720" y="70" font-size="20" text-anchor="end">往前 →</text><text x="40" y="70" font-size="20">← 往後</text>
+    <g class="arrs"></g><text class="boy" x="${X(0)}" y="80" font-size="54" text-anchor="middle">🧍</text></svg>
+   <div class="readout">時間：<b class="t">0.0</b> 秒　　位置：<b class="pos">0</b> 米</div></div></div>
+   <div class="vbtns"><button class="vbtn st">▶ 下一步</button><button class="vbtn al">⏩ 全部播放</button><button class="vbtn rs">↺ 重設</button></div>
+   <ol class="log"></ol><div class="sum" style="display:none">⏱ 停止時間 = 2 + 1 + 3 = <b>6 秒</b>　　📍 位置 = +3 − 5 + 1 = −1 → 與原位相距 <b>1 米</b></div>`;
+  $('.q21prog',el).innerHTML = area(mv(2,'Casual boy',3,'往前','data-i="0"')+mv(1,'Casual boy',5,'往後','data-i="1"')+mv(3,'Casual boy',1,'往前','data-i="2"'));
+  const boy=$('.boy',el), tt=$('.t',el), pp=$('.pos',el), arrs=$('.arrs',el), log=$('.log',el), sum=$('.sum',el);
+  let i=0, busy=false, tok=0;
+  const fmt=v=>{ v=Math.round(v*10)/10; return (v>0?'+':'')+v; };
+  function reset(){ tok++; i=0; busy=false; boy.setAttribute('x',X(0)); tt.textContent='0.0'; pp.textContent='0'; arrs.innerHTML=''; log.innerHTML=''; sum.style.display='none'; $$('.blk',el).forEach(b=>b.classList.remove('run')); }
+  function step(cb){
+    if(busy||i>=3) return; busy=true; const s=segs[i], my=tok, k=i;
+    $$('.blk',el).forEach((b,j)=>b.classList.toggle('run',j===k));
+    const y=150+k*22, ns='http://www.w3.org/2000/svg';
+    const ln=document.createElementNS(ns,'line'); ln.setAttribute('y1',y); ln.setAttribute('y2',y); ln.setAttribute('x1',X(s.a)); ln.setAttribute('x2',X(s.a));
+    ln.setAttribute('stroke',['#1f5fbf','#c0262d','#137a3a'][k]); ln.setAttribute('stroke-width',5); arrs.appendChild(ln);
+    const lt=document.createElementNS(ns,'text'); lt.setAttribute('y',y+5); lt.setAttribute('font-size',18); lt.textContent=s.lab; arrs.appendChild(lt);
+    anim(s.d, p=>{ const m=s.a+(s.b-s.a)*p; boy.setAttribute('x',X(m)); ln.setAttribute('x2',X(m)); lt.setAttribute('x',X(Math.max(s.a,s.b))+8); tt.textContent=(s.t0+s.d*p).toFixed(1); pp.textContent=fmt(m); },
+      ()=>{ busy=false; i++; const li=document.createElement('li'); li.innerHTML=`第 ${k+1} 塊：第 ${s.t0}–${s.t0+s.d} 秒，位置 ${fmt(s.a)} → <b>${fmt(s.b)}</b> 米`; log.appendChild(li);
+        if(i>=3){ sum.style.display='block'; $$('.blk',el).forEach(b=>b.classList.remove('run')); } if(cb) cb(); }, ()=>my===tok);
+  }
+  $('.st',el).onclick=()=>step();
+  $('.al',el).onclick=()=>{ if(i>=3) reset(); const go=()=>{ if(i<3) step(go); }; if(!busy) go(); };
+  $('.rs',el).onclick=reset;
+}
+
+function vizQ22(el){
+  const acts=[{k:'say',d:2},{k:'up',d:.5,n:1},{k:'down',d:.5,n:1},{k:'up',d:.5,n:2},{k:'down',d:.5,n:2}];
+  el.innerHTML=`<h4>▶ 動畫模擬（側面看）</h4><div class="vgrid">
+   <div class="q22prog"></div>
+   <svg viewBox="0 0 260 300" style="width:260px"><line x1="20" y1="260" x2="240" y2="260" class="svgline" stroke-width="3"/>
+    <line x1="40" y1="260" x2="40" y2="110" stroke="#36c" stroke-width="2" stroke-dasharray="5 5"/><text x="46" y="256" font-size="15">0 米</text><text x="46" y="116" font-size="15">1 米</text>
+    <line x1="34" y1="120" x2="46" y2="120" stroke="#36c" stroke-width="3"/>
+    <g class="bub" style="display:none"><rect x="150" y="20" width="90" height="46" rx="16" fill="#fff" stroke="#333" stroke-width="3"/><text x="195" y="52" font-size="24" text-anchor="middle" font-weight="700" style="fill:#111">嗨!</text></g>
+    <text class="boy" x="130" y="255" font-size="70" text-anchor="middle">🧍</text></svg>
+   <div class="counter"><div>外層「永遠」：第 <b class="rd">0</b> 輪</div><div>內層「重複 2 times」：<b class="rp">—</b></div><div>正在執行：<b class="nw" style="font-size:22px">—</b></div><div style="font-size:18px;color:var(--sub)">一輪 = 2 + 0.5 × 4 = 4 秒</div></div></div>
+   <div class="vbtns"><button class="vbtn pl">▶ 播放</button><button class="vbtn nx">⏭ 下一個動作</button><button class="vbtn rs">↺ 重設</button></div>`;
+  $('.q22prog',el).innerHTML = area(cblk('ctl','永遠',
+   blk('lk',`${F('Casual boy ⌄')} 說 ${F('“ 嗨! ”')} ${F(2)} 秒`,'data-k="say"')+
+   cblk('ctl',`重複 ${F(2)} times`, mv(0.5,'Casual boy',1,'向上','data-k="up"')+mv(0.5,'Casual boy',1,'向下','data-k="down"'))));
+  const boy=$('.boy',el), bub=$('.bub',el), rd=$('.rd',el), rp=$('.rp',el), nw=$('.nw',el), pl=$('.pl',el);
+  let idx=0, round=0, h=0, playing=false, busy=false, tok=0;
+  const setH=v=>{ h=v; boy.setAttribute('y',255-140*v); };
+  const names={say:'說「嗨!」2 秒',up:'0.5 秒向上 1 米',down:'0.5 秒向下 1 米'};
+  function act(cb){
+    if(busy) return; busy=true; const my=tok;
+    if(idx===0) round++;
+    const a=acts[idx]; rd.textContent=round; rp.textContent = a.n ? `第 ${a.n} / 2 次` : '—（未進入）'; nw.textContent=names[a.k];
+    $$('[data-k]',el).forEach(b=>b.classList.toggle('run', b.dataset.k===a.k));
+    bub.style.display = a.k==='say' ? '' : 'none';
+    anim(a.d, p=>{ if(a.k==='up') setH(ease(p)); if(a.k==='down') setH(1-ease(p)); },
+      ()=>{ busy=false; idx=(idx+1)%acts.length; if(cb) cb(); }, ()=>my===tok);
+  }
+  function loop(){ if(playing) act(loop); }
+  pl.onclick=()=>{ playing=!playing; pl.textContent = playing ? '⏸ 暫停' : '▶ 播放'; if(playing && !busy) loop(); };
+  $('.nx',el).onclick=()=>{ if(!playing) act(); };
+  $('.rs',el).onclick=()=>{ tok++; playing=false; busy=false; idx=0; round=0; setH(0); pl.textContent='▶ 播放'; rd.textContent=0; rp.textContent='—'; nw.textContent='—'; bub.style.display='none'; $$('[data-k]',el).forEach(b=>b.classList.remove('run')); };
+}
+
+function vizQ24(el){
+  const cx=210, cy=210, r=150; let grid='';
+  for(let k=0;k<=8;k++){ grid+=`<line x1="${10+k*50}" y1="10" x2="${10+k*50}" y2="410" style="stroke:var(--line)" stroke-width="1"/><line x1="10" y1="${10+k*50}" x2="410" y2="${10+k*50}" style="stroke:var(--line)" stroke-width="1"/>`; }
+  const circ=2*Math.PI*r;
+  el.innerHTML=`<h4>▶ 俯視圖動畫（每格 = 1 米）</h4><div class="vgrid">
+   <svg viewBox="0 0 420 420" style="width:420px">${grid}
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" style="stroke:var(--sub)" stroke-width="2" stroke-dasharray="6 6"/>
+    <circle class="trace" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1f5fbf" stroke-width="6" transform="rotate(-90 ${cx} ${cy})" style="stroke-dasharray:${circ};stroke-dashoffset:${circ}"/>
+    <circle cx="${cx}" cy="${cy}" r="6" fill="#c0262d"/><text x="${cx+10}" y="${cy+24}" font-size="17">圓心</text>
+    <line x1="${cx}" y1="${cy}" x2="${cx+r}" y2="${cy}" stroke="#c0262d" stroke-width="3"/><text x="${cx+30}" y="${cy-8}" font-size="18" style="fill:#c0262d" font-weight="700">半徑 3 公尺</text>
+    <text x="${cx+r*0.78}" y="${cy-r*0.8}" font-size="30">↻</text>
+    <text class="dog" x="${cx}" y="${cy-r+14}" font-size="40" text-anchor="middle">🐕</text></svg>
+   <div class="counter"><div>時間：<b class="t">0.0</b> / 3 秒</div><div>已轉：<b class="ag">0</b>° / 360°</div><div>方向：<b>順時針 ↻</b></div><div>半徑：<b>3</b> 公尺</div></div></div>
+   <div class="vbtns"><button class="vbtn pl">▶ 播放（3 秒）</button><button class="vbtn rs">↺ 重設</button></div>`;
+  const dog=$('.dog',el), tr=$('.trace',el), t=$('.t',el), ag=$('.ag',el); let tok=0;
+  const set=p=>{ const th=-Math.PI/2+p*2*Math.PI; dog.setAttribute('x',cx+r*Math.cos(th)); dog.setAttribute('y',cy+r*Math.sin(th)+14); tr.style.strokeDashoffset=circ*(1-p); t.textContent=(3*p).toFixed(1); ag.textContent=Math.round(360*p); };
+  $('.pl',el).onclick=()=>{ const my=++tok; anim(3, set, null, ()=>my===tok); };
+  $('.rs',el).onclick=()=>{ tok++; set(0); };
+}
+
+function vizQ25(el){
+  const S=40, X=mx=>40+(mx+9)*S, Y=my=>40+(7-my)*S;
+  const pts=[[0,0],[0,3],[-4,3],[-4,6],[-8,6]];
+  let grid=''; for(let x=-9;x<=1;x++) grid+=`<line x1="${X(x)}" y1="${Y(7)}" x2="${X(x)}" y2="${Y(-1)}" style="stroke:var(--line)"/>`;
+  for(let y=-1;y<=7;y++) grid+=`<line x1="${X(-9)}" y1="${Y(y)}" x2="${X(1)}" y2="${Y(y)}" style="stroke:var(--line)"/>`;
+  el.innerHTML=`<h4>▶ 俯視圖（每格 = 1 米；↑ 往前，← 向左）</h4><div class="vgrid">
+   <div class="q25prog"></div>
+   <svg viewBox="0 0 560 400" style="width:560px">${grid}
+    <g class="segs"></g><g class="tri" style="display:none">
+     <line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(6)}" stroke="#137a3a" stroke-width="4" stroke-dasharray="8 6"/>
+     <line x1="${X(0)}" y1="${Y(6)}" x2="${X(-8)}" y2="${Y(6)}" stroke="#137a3a" stroke-width="4" stroke-dasharray="8 6"/>
+     <line x1="${X(0)}" y1="${Y(0)}" x2="${X(-8)}" y2="${Y(6)}" stroke="#c0262d" stroke-width="6"/>
+     <text x="${X(0)+8}" y="${Y(3)}" font-size="18" font-weight="700" style="fill:#137a3a">往前共 6 米</text>
+     <text x="${X(-4)}" y="${Y(6)-10}" font-size="18" font-weight="700" text-anchor="middle" style="fill:#137a3a">向左共 8 米</text>
+     <text x="${X(-5)}" y="${Y(0)+30}" font-size="21" font-weight="700" style="fill:#c0262d">直線距離 10 米</text></g>
+    <circle cx="${X(0)}" cy="${Y(0)}" r="8" fill="#1f5fbf"/><text x="${X(0)-14}" y="${Y(0)+30}" font-size="17">起點</text>
+    <text class="girl" x="${X(0)}" y="${Y(0)+12}" font-size="36" text-anchor="middle">👧</text></svg>
+   <div class="counter"><div>重複：<b class="rp">—</b></div><div>往前共：<b class="fw">0</b> 米</div><div>向左共：<b class="lf">0</b> 米</div></div></div>
+   <div class="vbtns"><button class="vbtn st">▶ 下一步</button><button class="vbtn al">⏩ 全部播放</button><button class="vbtn rs">↺ 重設</button></div>
+   <div class="sum" style="display:none">直角三角形：√(6² + 8²) = √(36 + 64) = √100 = <b>10 米</b>　→ 答案 D</div>`;
+  $('.q25prog',el).innerHTML = area(cblk('ctl',`重複 ${F(2)} times`, mv(1,'Casual girl',3,'往前','data-i="f"')+mv(1,'Casual girl',4,'向左','data-i="l"')));
+  const girl=$('.girl',el), segs=$('.segs',el), tri=$('.tri',el), sum=$('.sum',el), rp=$('.rp',el), fw=$('.fw',el), lf=$('.lf',el);
+  let i=0, busy=false, tok=0;
+  function reset(){ tok++; i=0; busy=false; segs.innerHTML=''; tri.style.display='none'; sum.style.display='none'; girl.setAttribute('x',X(0)); girl.setAttribute('y',Y(0)+12); rp.textContent='—'; fw.textContent=0; lf.textContent=0; $$('.blk',el).forEach(b=>b.classList.remove('run')); }
+  function step(cb){
+    if(busy||i>=4) return; busy=true; const my=tok, k=i, a=pts[k], b=pts[k+1];
+    $$('.blk',el).forEach((bk,j)=>bk.classList.toggle('run', j===k%2)); rp.textContent=`第 ${Math.floor(k/2)+1} / 2 次`;
+    const ns='http://www.w3.org/2000/svg', ln=document.createElementNS(ns,'line');
+    ln.setAttribute('x1',X(a[0]));ln.setAttribute('y1',Y(a[1]));ln.setAttribute('x2',X(a[0]));ln.setAttribute('y2',Y(a[1]));ln.setAttribute('stroke','#1f5fbf');ln.setAttribute('stroke-width',5); segs.appendChild(ln);
+    anim(1, p=>{ const mx=a[0]+(b[0]-a[0])*p, my2=a[1]+(b[1]-a[1])*p; ln.setAttribute('x2',X(mx)); ln.setAttribute('y2',Y(my2)); girl.setAttribute('x',X(mx)); girl.setAttribute('y',Y(my2)+12); },
+     ()=>{ busy=false; i++; fw.textContent=b[1]; lf.textContent=-b[0];
+       if(i>=4){ tri.style.display=''; sum.style.display='block'; $$('.blk',el).forEach(x=>x.classList.remove('run')); }
+       if(cb) cb(); }, ()=>my===tok);
+  }
+  $('.st',el).onclick=()=>step();
+  $('.al',el).onclick=()=>{ if(i>=4) reset(); const go=()=>{ if(i<4) step(go); }; if(!busy) go(); };
+  $('.rs',el).onclick=reset;
+}
+
+function vizQ26(el){
+  const steps=[
+   ['hat','▶ 當播放被點擊','程式的起點：按播放後開始執行下面所有積木。','起點'],
+   ['act','激活 Dog','等待玩家點擊 Dog；被點擊時才執行裏面的積木。（條件 ii）','2 分'],
+   ['panel','顯示帶有名稱的信息面板','放在「激活」裏面：彈出標題「你好嗎？」、文本「很好！」。','2 分'],
+   ['fe','永遠','令裏面的動作不斷重複。（條件 i「不斷重複」）','2 分'],
+   ['run','設置一個驅動 Dog 到 Run 的循環','令 Dog 做奔跑（Run）動作。','2 分'],
+   ['spin','在 1 秒內用 順时针 360° 轉動 Dog','Dog 原地自轉一圈。','1 分'],
+   ['orb','旋轉 Dog 順时针 by 360° 使用半徑 2 公尺','Dog 以 2 公尺為半徑繞一圈奔跑。','1 分']];
+  const w=(k,h)=>`<div class="pc" data-s="${k}">${h}</div>`;
+  const prog = w('hat',P26.hat) +
+    w('act', cblk('ev',`激活 ${F('Dog ⌄')}`, w('panel',P26.panel('“ 你好嗎？ ”','“ 很好！ ”')))) +
+    w('fe', cblk('ctl','永遠', w('run',P26.run)+w('spin',P26.spin())+w('orb',P26.orbit)));
+  el.innerHTML=`<h4>🧱 逐塊砌好程式</h4><div class="vgrid"><div class="prog-area" style="min-width:560px;min-height:200px">${prog}</div>
+   <ol class="log" style="flex:1;min-width:300px;font-weight:400;color:var(--ink)"></ol></div>
+   <div class="vbtns"><button class="vbtn st">🧱 砌下一塊</button><button class="vbtn al">⏩ 全部砌好</button><button class="vbtn rs">↺ 重設</button></div>
+   <div class="sum" style="display:none;font-weight:400">完成！得分：激活 2 ＋ 顯示 2 ＋ 永遠 2 ＋ 設置 2 ＋ 自轉 1 ＋ 繞圈 1 ＝ <b>10 分</b></div>`;
+  const pcs=$$('.pc',el), log=$('.log',el), sum=$('.sum',el); let i=0;
+  const show=(k,on)=>{ const p=el.querySelector(`.pc[data-s="${k}"]`); p.style.visibility=on?'visible':'hidden'; if(on){ p.style.animation='none'; void p.offsetWidth; p.style.animation='pop .45s ease'; } };
+  function reset(){ i=0; pcs.forEach(p=>{p.style.visibility='hidden'; p.style.animation='none';}); log.innerHTML=''; sum.style.display='none'; }
+  function step(){ if(i>=steps.length) return; const s=steps[i]; show(s[0],true);
+    $$('.pc',el).forEach(p=>{ const b=p.firstElementChild; if(b) b.classList.remove('run'); });
+    const li=document.createElement('li'); li.innerHTML=`<b>${s[1]}</b>（${s[3]}）— ${s[2]}`; log.appendChild(li);
+    i++; if(i>=steps.length) sum.style.display='block'; }
+  // 子積木隱藏時，C 形外框仍需顯示：只隱藏 .pc 本身
+  $('.st',el).onclick=step;
+  $('.al',el).onclick=()=>{ while(i<steps.length) step(); };
+  $('.rs',el).onclick=reset;
+  reset();
+}
+
+/* =========================================================
+   主程式
+   ========================================================= */
+let cur = Math.min(Math.max(0, store.get('f2cl_cur',0)), Q.length-1);
+let stage = 0;
+let stars = new Set(store.get('f2cl_stars',[]));
+const lvCls = {淺:'#137a3a',中:'#9a5b00',深:'#c0262d'};
+const card=$('#card');
+
+function render(){
+  runId++; stage=0;
+  const q=Q[cur];
+  let opts='';
+  if(q.opts) opts = `<ul class="opts">${q.opts.map(([l,t])=>`<li data-l="${l}"><span class="L">${l}.</span><span class="tx">${t}</span><span class="mk"></span></li>`).join('')}</ul>`;
+  let wrong='';
+  if(q.wrong) wrong = `<ul class="wrong"><li><b class="v">✓ ${q.ans}</b>：正確答案（見上面解釋）</li>${Object.entries(q.wrong).map(([l,t])=>`<li><b class="x">✗ ${l}</b>：${t}</li>`).join('')}</ul>`;
+  card.className='card';
+  card.innerHTML = `
+   <div class="qhead"><span class="tag">${q.part}</span><span class="tag">${q.marks} 分</span><span class="tag lv" style="color:${lvCls[q.lv]};border-color:${lvCls[q.lv]}">程度：${q.lv}</span>
+     <button class="star ${stars.has(q.id)?'on':''}" id="bStar">${stars.has(q.id)?'★ 已標記需要再講':'☆ 標記為需要再講'}</button></div>
+   <div class="qtitle"><span class="qn">${q.id}.</span><div>${q.title}</div></div>
+   <div class="qbody">${q.body||''}${opts}</div>
+   <section class="rv r1"><h3>✅ 答案</h3><div class="ans">${q.answer}</div></section>
+   <section class="rv r2"><h3>💡 點解係呢個答案？</h3>${q.why}${q.wrong?'<h3 style="margin-top:14px;font-size:21px">逐個選項看</h3>'+wrong:''}</section>
+   <section class="rv r3"><h3>⚠️ 常見錯誤</h3>${q.mistakes}</section>
+   <section class="tnote"><h3>🔒 教師備註：評分重點</h3>${q.note}</section>`;
+  $('#bStar').onclick=toggleStar;
+  if(q.mount) q.mount(card);
+  updateChrome();
+  $('#main').scrollTop=0;
+  store.set('f2cl_cur',cur);
+  setStage(0,true);
+}
+function setStage(s, silent){
+  stage=s; const q=Q[cur];
+  card.classList.remove('s1','s2','s3'); if(s>0) card.classList.add('s'+s);
+  // 選擇題
+  $$('.opts li',card).forEach(li=>{
+    const ok = li.dataset.l===q.ans;
+    li.classList.toggle('ok', s>=1 && ok); li.classList.toggle('bad', s>=1 && !ok);
+    $('.mk',li).textContent = s>=1 ? (ok?'✓':'✗') : '';
+  });
+  // 填充空位
+  $$('.qbody .blank',card).forEach((b,k)=>{
+    if(s>=1){ if(!b.textContent){ later(k*160, ()=>{ b.textContent=b.dataset.a; b.classList.add('fill'); }); } }
+    else { b.textContent=''; b.classList.remove('fill'); }
+  });
+  if(q.onStage) q.onStage(s, card);
+  if(!silent && s>0){ const sec=$('.r'+s, card); sec.classList.remove('pop'); void sec.offsetWidth; sec.classList.add('pop');
+    later(60, ()=>{ const m=$('#main'); const top=sec.getBoundingClientRect().top - m.getBoundingClientRect().top + m.scrollTop - 90; m.scrollTo({top: s===1 && top<m.clientHeight*.5 ? m.scrollTop : top, behavior:'smooth'}); }); }
+  const labels=['顯示答案 ␣','顯示解釋 ␣','顯示常見錯誤 ␣','✓ 全部已顯示'];
+  $('#bRev').textContent=labels[s]; $('#bRev').disabled = s>=3;
+}
+function reveal(){ if(stage<3) setStage(stage+1); }
+function go(n){ if(n<0||n>=Q.length) return; cur=n; render(); }
+function updateChrome(){
+  $('#pTxt').textContent=`第 ${cur+1} / ${Q.length} 題`;
+  $('#pBar').style.width=((cur+1)/Q.length*100)+'%';
+  $('#pPart').textContent=Q[cur].part;
+  $('#bPrev').disabled = cur===0; $('#bNext').disabled = cur===Q.length-1;
+}
+function toggleStar(){
+  const id=Q[cur].id; stars.has(id)?stars.delete(id):stars.add(id); store.set('f2cl_stars',[...stars]);
+  const b=$('#bStar'); b.classList.toggle('on',stars.has(id)); b.textContent=stars.has(id)?'★ 已標記需要再講':'☆ 標記為需要再講';
+}
+
+/* 總覽 */
+const flt={part:'全部',lv:'全部',star:'0'};
+function mkSeg(id,key,vals){ const s=$(id); s.innerHTML=vals.map(v=>`<button data-v="${v}" class="${v===flt[key]?'on':''}">${v}</button>`).join('');
+  $$('button',s).forEach(b=>b.onclick=()=>{ flt[key]=b.dataset.v; $$('button',s).forEach(x=>x.classList.toggle('on',x===b)); drawTiles(); }); }
+mkSeg('#fPart','part',['全部','甲部','乙部','丙部','丁部']);
+mkSeg('#fLv','lv',['全部','淺','中','深']);
+$$('#fStar button').forEach(b=>b.onclick=()=>{ flt.star=b.dataset.v; $$('#fStar button').forEach(x=>x.classList.toggle('on',x===b)); drawTiles(); });
+function drawTiles(){
+  const list=Q.filter(q=>(flt.part==='全部'||q.part===flt.part)&&(flt.lv==='全部'||q.lv===flt.lv)&&(flt.star==='0'||stars.has(q.id)));
+  $('#tiles').innerHTML = list.length ? list.map(q=>`<button class="tile ${Q[cur].id===q.id?'cur':''}" data-i="${Q.indexOf(q)}">${stars.has(q.id)?'<span class="st">★</span>':''}<b>${q.id}</b>${q.short}<span class="tm">${q.part}．${q.marks} 分．<span style="color:${lvCls[q.lv]}">${q.lv}</span></span></button>`).join('') : '<div class="empty">沒有符合條件的題目。</div>';
+  $$('#tiles .tile').forEach(t=>t.onclick=()=>{ closeOv(); go(+t.dataset.i); });
+}
+function openOv(){ drawTiles(); $('#ov').classList.add('open'); }
+function closeOv(){ $('#ov').classList.remove('open'); }
+$('#bOv').onclick=openOv; $('#bOvClose').onclick=closeOv;
+$('#ov').addEventListener('click',e=>{ if(e.target.id==='ov') closeOv(); });
+
+/* 按鈕 */
+$('#bPrev').onclick=()=>go(cur-1);
+$('#bNext').onclick=()=>go(cur+1);
+$('#bRev').onclick=reveal;
+$('#bReset').onclick=()=>render();
+function setTeacher(on){ document.body.classList.toggle('teacher',on); const b=$('#bT'); b.classList.toggle('on',on); b.textContent= on?'🔓 教師備註：開':'🔒 教師備註：關'; }
+$('#bT').onclick=()=>setTeacher(!document.body.classList.contains('teacher'));
+function setTheme(dark){ document.body.classList.toggle('dark',dark); $('#bTheme').textContent = dark?'☀️ 淺色':'🌙 深色'; store.set('f2cl_dark',dark); }
+$('#bTheme').onclick=()=>setTheme(!document.body.classList.contains('dark'));
+function toggleFs(){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }catch(e){} }
+$('#bFs').onclick=toggleFs;
+
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key;
+  if($('#ov').classList.contains('open')){ if(k==='Escape'||k==='o'||k==='O'){ e.preventDefault(); closeOv(); } return; }
+  if(k==='ArrowRight'||k==='PageDown'){ e.preventDefault(); go(cur+1); }
+  else if(k==='ArrowLeft'||k==='PageUp'){ e.preventDefault(); go(cur-1); }
+  else if(k===' '||k==='Enter'){ e.preventDefault(); if(document.activeElement) document.activeElement.blur(); reveal(); }
+  else if(k==='r'||k==='R'){ render(); }
+  else if(k==='f'||k==='F'){ toggleFs(); }
+  else if(k==='o'||k==='O'){ openOv(); }
+});
+// 防止按鈕被聚焦後，空白鍵觸發兩次
+document.addEventListener('mouseup',e=>{ if(e.target.closest('button')) e.target.closest('button').blur(); });
+
+setTheme(!!store.get('f2cl_dark',false));
+render();
+</script>
+</body>
+</html>
