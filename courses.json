@@ -2,7 +2,7 @@
  "ok": true,
  "canDelete": true,
  "canEdit": true,
- "generated": "2026-12-08 13:48:00",
+ "generated": "2026-12-29 13:12:00",
  "courses": [
   {
    "grade": "中一",
@@ -157,6 +157,17 @@
    "tags": "考試,對答案,講解,互動",
    "uploader": "Johnathan",
    "updated": "2026-12-08 13:48"
+  },
+  {
+   "grade": "中三",
+   "unit": "App Inventor 2 編程",
+   "topic": "App Inventor 入門",
+   "title": "App 工場 · App Inventor 入門",
+   "link": "F3/App 工場.html",
+   "desc": "三節課，每節 70 分鐘，配合課本第 1–2 課（App Inventor 2 入門篇、數學運算和變量）。沿裝配線逐站完成任務：找元件、認識工作面板、拖放模塊並在模擬手機即時執行、變量追蹤、全域與區域變數、介面配置；跟步驟製作「使用者你好」、圓形面積計算機及滑桿版計算機三個 App。每節附檢查站、快手挑戰及完成證書；老師模式有倒數計時、答案及教學提示。",
+   "tags": "互動,活動,練習",
+   "uploader": "Johnathan",
+   "updated": "2026-12-29 13:12"
   }
  ]
 }
