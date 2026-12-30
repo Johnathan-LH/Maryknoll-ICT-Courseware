@@ -2,7 +2,7 @@
  "ok": true,
  "canDelete": true,
  "canEdit": true,
- "generated": "2026-12-29 14:10:00",
+ "generated": "2026-12-30 22:30:00",
  "courses": [
   {
    "grade": "中一",
@@ -168,6 +168,17 @@
    "tags": "互動,活動,練習",
    "uploader": "Johnathan",
    "updated": "2026-12-29 14:10"
+  },
+  {
+   "grade": "中一",
+   "unit": "數據與圖表",
+   "topic": "用 Canva 製作數學圖表",
+   "title": "小食部闖關",
+   "link": "F1/小食部闖關.html",
+   "desc": "一節課學會用 Canva 把調查數據變成圖表和百分比。六關：登入 Canva、計算百分比（內置計算機）、選擇合適圖表、跟着真實畫面製作圓形圖和棒形圖、找出誤導的圖表、自製招牌圖。設老師模式及完成證書，進度存在學生的裝置。",
+   "tags": "互動,活動,練習,遊戲",
+   "uploader": "Johnathan",
+   "updated": "2026-12-30 22:30"
   }
  ]
 }
